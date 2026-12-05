@@ -1,0 +1,29 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+**/build/
+.cxx/
+**/.cxx/
+local.properties
+captures/
+*.iml
+.idea/
+.kotlin/
+
+# Third-party sources fetched by scripts/fetch-llama-cpp.sh (pinned tag + commit)
+third_party/llama.cpp/
+
+# Model weights are never committed (scripts/fetch-default-model.sh downloads and verifies them)
+*.gguf
+app/src/full/assets/models/
+
+# Signing material stays private
+keystore.properties
+*.keystore
+*.jks
+*.p12
+
+# Built APKs (distributed separately, never committed)
+dist/
+*.apk
+*.aab
