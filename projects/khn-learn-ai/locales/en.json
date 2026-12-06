@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "KHN LEARN AI",
+    "NSPhotoLibraryUsageDescription": "KHN LEARN AI only accesses your photos when you pick an image for an assistant to analyse.",
+    "NSCameraUsageDescription": "KHN LEARN AI uses the camera so you can photograph an exercise or a document to explain.",
+    "NSMicrophoneUsageDescription": "KHN LEARN AI uses the microphone so you can talk to the voice assistant.",
+    "NSSpeechRecognitionUsageDescription": "KHN LEARN AI transcribes your voice for the conversation with the voice assistant."
+  },
+  "android": {
+    "app_name": "KHN LEARN AI"
+  }
+}
