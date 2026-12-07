@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import type { AssistantId } from '@shared/contracts';
+
 import { getDb } from '@/db/client';
 import { getCourse, getQuestions, listCourses } from '@/db/content';
 import { getProgress, getXpOverview, listAttempts, listBadges, usageSecondsToday } from '@/db/learning';
@@ -7,6 +9,8 @@ import { getControls, listMemory } from '@/db/people';
 import { getDeck, listCards, listDecks, listDueCards, listSheets, getSheet } from '@/db/revision';
 import type { Learner } from '@/db/types';
 import { qk } from '@/lib/query';
+import { fetchAssistantsStatus } from '@/services/chat';
+import { listConversations } from '@/services/family';
 import { loadDashboard, loadProfileStats } from '@/services/learning';
 
 /** Local (SQLite) reads wrapped in React Query: cached, refreshed after writes. */
@@ -64,3 +68,15 @@ export const useUsageToday = (learnerId: string | null) =>
   useQuery({ queryKey: qk.usage(learnerId), queryFn: () => usageSecondsToday(getDb(), learnerId as string), enabled: !!learnerId });
 
 export const useProfileStats = (learnerId: string) => useQuery({ queryKey: qk.profile(learnerId), queryFn: () => loadProfileStats(learnerId) });
+
+/** Assistants switched off by an administrator (server; refreshed every few minutes). */
+export const useAssistantsStatus = (enabled: boolean) =>
+  useQuery({ queryKey: qk.assistantsStatus, queryFn: fetchAssistantsStatus, enabled, staleTime: 5 * 60_000, retry: 1 });
+
+/** Conversation history (server, needs a connection). */
+export const useConversations = (learnerId: string | null, assistantId?: AssistantId, enabled = true) =>
+  useQuery({
+    queryKey: qk.conversations(learnerId, assistantId),
+    queryFn: () => listConversations(learnerId as string, assistantId),
+    enabled: !!learnerId && enabled,
+  });

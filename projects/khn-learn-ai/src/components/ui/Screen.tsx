@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { HeaderHeightContext } from 'expo-router/react-navigation';
+import { useContext, type ReactElement, type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,7 +10,6 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import type { ReactElement } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/theme/ThemeProvider';
@@ -46,6 +46,8 @@ export function Screen({
 }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  // Screens under a navigation header: the keyboard offset must include it (iOS).
+  const headerHeight = useContext(HeaderHeightContext) ?? 0;
 
   const inner = [
     styles.inner,
@@ -77,6 +79,7 @@ export function Screen({
       testID={testID}
       style={[styles.fill, { backgroundColor: colors.background }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? headerHeight : 0}
     >
       {body}
       {footer ? (

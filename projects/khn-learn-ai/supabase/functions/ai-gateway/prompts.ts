@@ -131,6 +131,12 @@ export function chatSystemPrompt(input: ChatPromptInput): string {
       `Conversation practice: talk with the learner in ${languageName(context.practiceLanguage)}, at their level. After your reply, add a short section titled "Corrections" written in ${languageName(audience.locale)} that lists the learner's mistakes (quote → correction → rule), or says that everything was correct.`,
     );
   }
+  if (assistantId === 'voice' && context?.practiceLanguage && context.practiceLanguage !== audience.locale) {
+    // The answer is read aloud with a ${practiceLanguage} voice: keep it entirely in that language.
+    parts.push(
+      `Spoken practice: the learner practises ${languageName(context.practiceLanguage)}. Answer only in ${languageName(context.practiceLanguage)}, with simple words suited to their level, even if they write in another language. If they make a mistake, first repeat the correct sentence naturally, in one short sentence.`,
+    );
+  }
   const mem = memoryBlock(memory);
   if (mem) parts.push(mem);
   if (context?.courseTitle || context?.lessonExcerpt) {

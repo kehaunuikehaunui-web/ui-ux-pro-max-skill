@@ -32,6 +32,7 @@ export default function AppLayout() {
         <Stack.Screen name="lesson/[id]" options={{ title: '' }} />
         <Stack.Screen name="quiz/[courseId]" options={{ title: t('quiz.title'), gestureEnabled: false }} />
         <Stack.Screen name="chat/[assistant]" options={{ title: '' }} />
+        <Stack.Screen name="chat/history" options={{ title: t('chat.history') }} />
         <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
         <Stack.Screen name="tools/create-course" options={{ title: t('home.createCourse') }} />
         <Stack.Screen name="tools/summarize" options={{ title: t('tools.summarizeTitle') }} />

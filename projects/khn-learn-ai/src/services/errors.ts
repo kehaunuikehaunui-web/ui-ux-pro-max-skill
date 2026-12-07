@@ -42,6 +42,7 @@ const CODE_TO_KEY = {
   assistant_disabled: 'errors.assistantDisabled',
   rate_limited_child: 'errors.rateLimitedChild',
   file_too_large: 'errors.fileTooLarge',
+  camera_permission: 'errors.cameraPermission',
 } as const;
 
 export function errorCode(error: unknown): string {

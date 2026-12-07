@@ -38,6 +38,7 @@ export const qk = {
   conversations: (learnerId: string | null, assistantId?: string) => ['conversations', learnerId, assistantId ?? null] as const,
   messages: (conversationId: string | null) => ['messages', conversationId] as const,
   assistantsConfig: ['assistantsConfig'] as const,
+  assistantsStatus: ['assistantsConfig', 'status'] as const,
   admin: (section: string) => ['admin', section] as const,
 };
 
