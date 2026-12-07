@@ -6,9 +6,12 @@ const config = getDefaultConfig(__dirname);
 // expo-sqlite on web runs SQLite compiled to WebAssembly.
 config.resolver.assetExts.push('wasm');
 
-// Deno-only Edge Function code must never be bundled into the app.
+// Deno-only Edge Function code must never be bundled into the app: everything under
+// supabase/functions is blocked except the runtime-neutral contracts the app shares.
+// The `_shared` folder itself must stay visible, or Metro never crawls into it.
 config.resolver.blockList = [
-  /supabase[\\/]functions[\\/](?!_shared[\\/](contracts|normalize|database\.types)\.ts$).*/,
+  ...[config.resolver.blockList ?? []].flat(),
+  /supabase[\\/]functions[\\/](?!_shared(?:[\\/](?:contracts|normalize|database\.types)\.ts)?[\\/]?$).*/,
   /supabase[\\/]\.temp[\\/].*/,
 ];
 

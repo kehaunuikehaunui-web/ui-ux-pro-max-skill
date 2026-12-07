@@ -449,6 +449,13 @@
     }
   },
 
+  // Both functions check the caller's session themselves (auth.getUser) and answer CORS preflights,
+  // so the platform's JWT gate stays off: it would reject browser preflights (OPTIONS has no token).
+  "functions": {
+    "ai-gateway": { "verify_jwt": false, "import_map": "./functions/deno.json" },
+    "account": { "verify_jwt": false, "import_map": "./functions/deno.json" }
+  },
+
   "edge_runtime": {
     "enabled": true,
     // Supported request policies: `oneshot`, `per_worker`.

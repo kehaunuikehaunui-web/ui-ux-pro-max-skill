@@ -1,3 +1,4 @@
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -14,6 +15,8 @@ import { useSession } from '@/stores/session';
 import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radii, spacing } from '@/theme/tokens';
+
+import brandMark from '../../../assets/images/brand-mark.png';
 
 export default function WelcomeScreen() {
   const { t } = useTranslation();
@@ -49,7 +52,7 @@ export default function WelcomeScreen() {
       >
         <View style={styles.inner}>
           <View style={styles.logo} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            <Icon name="school" size={34} tint={colors.onHero} />
+            <Image source={brandMark} style={styles.mark} contentFit="contain" />
           </View>
           <Text variant="overline" tint={colors.onHeroMuted}>
             {t('common.appName')}
@@ -109,6 +112,7 @@ const styles = StyleSheet.create({
   hero: { paddingBottom: spacing.xxl, paddingHorizontal: spacing.lg, borderBottomLeftRadius: radii.xl, borderBottomRightRadius: radii.xl },
   inner: { width: '100%', maxWidth: layout.maxContentWidth, alignSelf: 'center', gap: spacing.md },
   logo: { width: 60, height: 60, borderRadius: radii.lg, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.16)' },
+  mark: { width: 44, height: 44 },
   body: { flex: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.xl, justifyContent: 'space-between', gap: spacing.xl },
   features: { gap: spacing.md },
   feature: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
