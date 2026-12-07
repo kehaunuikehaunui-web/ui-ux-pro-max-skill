@@ -8,6 +8,8 @@ import { Text } from './Text';
 
 type Option<T extends string> = { value: T; label: string };
 
+const HIT_SLOP = { top: spacing.xs, bottom: spacing.xs, left: spacing.xs / 2, right: spacing.xs / 2 };
+
 type Props<T extends string> = {
   options: Option<T>[];
   value: T;
@@ -29,6 +31,8 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             accessibilityRole="radio"
             accessibilityState={{ checked: selected }}
             accessibilityLabel={o.label}
+            // The track's padding and gaps belong to the nearest segment: 48 pt touch target.
+            hitSlop={HIT_SLOP}
             style={[styles.segment, selected && { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
             <Text variant="callout" color={selected ? 'text' : 'textSecondary'} align="center">
