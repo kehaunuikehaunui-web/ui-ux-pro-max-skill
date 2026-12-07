@@ -62,6 +62,11 @@ const en: TranslationShape = {
     fileTooLarge: 'File too large (maximum {{max}} MB).',
     unsupportedFile: 'Unsupported file type.',
     timeout: 'The request took too long. Please try again.',
+    featureNotAllowed: 'This feature has been turned off by a parent for this profile.',
+    aiBusy: 'The assistants are very busy. Try again in a moment.',
+    aiUnavailable: 'The AI service is temporarily unavailable. Try again later.',
+    assistantDisabled: 'This assistant is temporarily disabled by the administrator.',
+    rateLimitedChild: 'You have reached the daily message limit set by your parent.',
   },
   auth: {
     welcomeTitle: 'Learn, understand, progress.',

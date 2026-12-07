@@ -64,6 +64,11 @@ const fr = {
     fileTooLarge: 'Fichier trop volumineux (maximum {{max}} Mo).',
     unsupportedFile: 'Type de fichier non pris en charge.',
     timeout: 'La demande a pris trop de temps. Réessayez.',
+    featureNotAllowed: 'Cette fonction a été désactivée par un parent pour ce profil.',
+    aiBusy: 'Les assistants sont très sollicités. Réessayez dans un instant.',
+    aiUnavailable: 'Le service IA est momentanément indisponible. Réessayez plus tard.',
+    assistantDisabled: 'Cet assistant est momentanément désactivé par l’administrateur.',
+    rateLimitedChild: 'Tu as atteint la limite de messages fixée par ton parent pour aujourd’hui.',
   },
   auth: {
     welcomeTitle: 'Apprendre, comprendre, progresser.',

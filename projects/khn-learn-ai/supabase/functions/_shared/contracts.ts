@@ -187,15 +187,34 @@ export const CourseOutlineSchema = z.object({
 });
 export type CourseOutline = z.infer<typeof CourseOutlineSchema>;
 
+/** Expert assistant that writes the lessons of a course in a given subject (course creation agents). */
+export function expertForSubject(subjectId: SubjectId): AssistantId {
+  switch (subjectId) {
+    case 'maths':
+      return 'math';
+    case 'francais':
+    case 'langues':
+      return 'language';
+    case 'sciences':
+      return 'science';
+    case 'programmation':
+      return 'coding';
+    default:
+      return 'teacher';
+  }
+}
+
+/** One lesson written by a writer agent (lessons are written in parallel). */
+export const LessonDraftSchema = z.object({
+  title: z.string(),
+  content_markdown: z.string(),
+  key_points: z.array(z.string()),
+  duration_minutes: z.number().int(),
+});
+export type LessonDraft = z.infer<typeof LessonDraftSchema>;
+
 export const CourseDraftSchema = z.object({
-  lessons: z.array(
-    z.object({
-      title: z.string(),
-      content_markdown: z.string(),
-      key_points: z.array(z.string()),
-      duration_minutes: z.number().int(),
-    }),
-  ),
+  lessons: z.array(LessonDraftSchema),
 });
 export type CourseDraft = z.infer<typeof CourseDraftSchema>;
 
@@ -229,27 +248,19 @@ export const FlashcardsOutputSchema = z.object({
 });
 export type FlashcardsOutput = z.infer<typeof FlashcardsOutputSchema>;
 
+/** Mock exam: every question is automatically gradable (the grade is computed by the app). */
 export const ExamOutputSchema = z.object({
   title: z.string(),
   instructions: z.string(),
-  questions: z.array(
-    AiQuestionSchema.extend({
-      points: z.number(),
-      open_answer_rubric: z.string().nullable(),
-    }),
-  ),
+  questions: z.array(AiQuestionSchema.extend({ points: z.number() })),
 });
 export type ExamOutput = z.infer<typeof ExamOutputSchema>;
 
+/** Detailed correction written by AI EXAM once the (deterministic) grade is known. */
 export const ExamCorrectionOutputSchema = z.object({
-  items: z.array(
-    z.object({
-      question_index: z.number().int(),
-      awarded_points: z.number(),
-      feedback: z.string(),
-    }),
-  ),
+  items: z.array(z.object({ question_index: z.number().int(), feedback: z.string() })),
   overall_feedback: z.string(),
+  advice: z.array(z.string()),
 });
 export type ExamCorrectionOutput = z.infer<typeof ExamCorrectionOutputSchema>;
 
@@ -303,6 +314,8 @@ export type Attachment = z.infer<typeof AttachmentSchema>;
 
 const base = {
   learnerId: z.uuid(),
+  /** Language of the answers (defaults to the account's locale). */
+  locale: z.enum(['fr', 'en']).optional(),
 };
 
 export const ChatRequestSchema = z.object({
@@ -331,10 +344,12 @@ export const CoursePlanRequestSchema = z.object({
   lessonCount: z.number().int().min(2).max(6),
 });
 
+/** Writes ONE lesson of the outline: the app runs one writer agent per lesson in parallel. */
 export const CourseWriteRequestSchema = z.object({
   action: z.literal('course.write'),
   ...base,
   outline: CourseOutlineSchema,
+  lessonIndex: z.number().int().min(0).max(5),
 });
 
 export const CourseQuizRequestSchema = z.object({
@@ -360,6 +375,8 @@ export const CourseSaveRequestSchema = z.object({
   draft: CourseDraftSchema,
   quiz: QuizOutputSchema,
   review: ReviewOutputSchema,
+  /** Server signature proving that this exact content went through the reviewer agent. */
+  reviewToken: z.string().min(10).max(300),
 });
 
 export const SheetRequestSchema = z.object({
@@ -398,8 +415,21 @@ export const ExamRequestSchema = z.object({
 export const ExamCorrectRequestSchema = z.object({
   action: z.literal('exam.correct'),
   ...base,
-  exam: ExamOutputSchema,
-  answers: z.array(z.object({ questionIndex: z.number().int(), answer: z.string().max(6000) })),
+  title: z.string().min(1).max(200),
+  /** Grade already computed by the app (out of 20). */
+  grade20: z.number().min(0).max(20),
+  items: z
+    .array(
+      z.object({
+        question: z.string().min(1).max(2000),
+        expected: z.string().max(2000),
+        answer: z.string().max(2000),
+        correct: z.boolean(),
+        points: z.number().min(0).max(20),
+      }),
+    )
+    .min(1)
+    .max(30),
 });
 
 export const SummarizeRequestSchema = z.object({
@@ -444,6 +474,25 @@ export const AiRequestSchema = z.discriminatedUnion('action', [
 ]);
 export type AiRequest = z.infer<typeof AiRequestSchema>;
 export type AiAction = AiRequest['action'];
+export type AiRequestOf<A extends AiAction> = Extract<AiRequest, { action: A }>;
+
+/** JSON bodies returned by the gateway for every non-streaming action. */
+export type AiResponseMap = {
+  'course.plan': { outline: CourseOutline };
+  'course.write': { lesson: LessonDraft };
+  'course.quiz': { quiz: QuizOutput };
+  'course.review': { review: ReviewOutput; reviewToken: string };
+  'course.save': { course: Course };
+  'sheet.generate': { sheet: SheetOutput };
+  'flashcards.generate': { cards: FlashcardsOutput['cards'] };
+  'quiz.generate': { title: string; questions: Question[] };
+  'exam.generate': { title: string; instructions: string; durationMinutes: number; items: Array<{ question: Question; points: number }> };
+  'exam.correct': { correction: ExamCorrectionOutput };
+  'document.summarize': { summary: SummaryOutput };
+  translate: { translation: TranslationOutput };
+  'answer.correct': { correction: CorrectionOutput };
+};
+export type JsonAction = keyof AiResponseMap;
 
 // ---------------------------------------------------------------------------
 // Errors and streaming events
@@ -459,6 +508,7 @@ export const AI_ERROR_CODES = [
   'assistant_not_allowed',
   'feature_not_allowed',
   'rate_limited',
+  'ai_busy',
   'blocked',
   'refused',
   'invalid_output',
@@ -477,6 +527,6 @@ export type AiErrorBody = {
 export type ChatStreamEvent =
   | { type: 'meta'; conversationId: string; assistantId: AssistantId; model: string }
   | { type: 'delta'; text: string }
-  | { type: 'replace'; text: string; reason: 'moderation' }
-  | { type: 'done'; messageId: string; stopReason: string | null }
+  | { type: 'replace'; text: string; reason: 'moderation' | 'refusal' | 'empty' }
+  | { type: 'done'; messageId: string | null; stopReason: string | null; moderated: boolean }
   | { type: 'error'; error: AiErrorCode; message: string };

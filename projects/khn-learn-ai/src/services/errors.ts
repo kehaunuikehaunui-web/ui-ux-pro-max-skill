@@ -36,6 +36,12 @@ const CODE_TO_KEY = {
   sharing_unavailable: 'errors.sharingUnavailable',
   too_many_child_profiles: 'errors.tooManyChildren',
   child_age: 'learners.childAgeInvalid',
+  feature_not_allowed: 'errors.featureNotAllowed',
+  ai_busy: 'errors.aiBusy',
+  ai_unavailable: 'errors.aiUnavailable',
+  assistant_disabled: 'errors.assistantDisabled',
+  rate_limited_child: 'errors.rateLimitedChild',
+  file_too_large: 'errors.fileTooLarge',
 } as const;
 
 export function errorCode(error: unknown): string {
@@ -63,5 +69,5 @@ export function errorCode(error: unknown): string {
 export function userMessage(error: unknown, t: TFunction): string {
   const code = errorCode(error);
   const key = (CODE_TO_KEY as Record<string, string>)[code] ?? 'errors.generic';
-  return t(key as 'errors.generic');
+  return t(key as 'errors.fileTooLarge', { max: 5 });
 }
