@@ -27,6 +27,15 @@ export type StructuredCall<T> = {
   signal?: AbortSignal;
 };
 
+/**
+ * Whether a model accepts `thinking: {type: 'disabled'}` (Haiku 5.x, at the low
+ * effort used for utility calls). Opus 5.5 and Sonnet 5.5 reject it with a 400:
+ * for them the parameter is omitted and the model thinks adaptively.
+ */
+export function supportsDisabledThinking(model: string): boolean {
+  return /^claude-haiku-5(?:-|$)/.test(model);
+}
+
 export type StructuredResult<T> = { data: T; usage: LlmUsage; model: string };
 
 export type StreamCall = {
@@ -107,7 +116,7 @@ export function createAnthropicLlm(apiKey: string): Llm {
             max_tokens: call.maxTokens,
             system: call.system,
             messages: [{ role: 'user', content: call.content }],
-            ...(call.thinking === 'disabled' ? { thinking: { type: 'disabled' as const } } : {}),
+            ...(call.thinking === 'disabled' && supportsDisabledThinking(call.model) ? { thinking: { type: 'disabled' as const } } : {}),
             // Plain JSON format (no `parse`): the SDK must not throw before we inspect stop_reason.
             output_config: { effort: call.effort, format: { type: 'json_schema', schema: format.schema } },
             ...(call.userId ? { metadata: { user_id: call.userId } } : {}),

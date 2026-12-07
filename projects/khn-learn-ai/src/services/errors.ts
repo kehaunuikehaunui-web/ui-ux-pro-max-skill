@@ -44,6 +44,7 @@ const CODE_TO_KEY = {
   file_too_large: 'errors.fileTooLarge',
   camera_permission: 'errors.cameraPermission',
   course_rejected: 'errors.courseRejected',
+  cannot_demote_self: 'admin.cannotDemoteSelf',
 } as const;
 
 export function errorCode(error: unknown): string {
@@ -56,6 +57,9 @@ export function errorCode(error: unknown): string {
         : typeof error === 'object' && error !== null && typeof (error as { message?: unknown }).message === 'string'
           ? (error as { message: string }).message
           : '';
+  const dbCode = typeof error === 'object' && error !== null && typeof (error as { code?: unknown }).code === 'string' ? (error as { code: string }).code : '';
+  if (/cannot_demote_self/.test(message)) return 'cannot_demote_self';
+  if (dbCode === '42501' || /^forbidden$|permission denied|moderators_can_only_change_status/i.test(message)) return 'forbidden';
   if (/too_many_child_profiles/.test(message)) return 'too_many_child_profiles';
   if (/child_profile_must_be_minor|child_profile_too_young/.test(message)) return 'child_age';
   if (/backend_not_configured/.test(message)) return 'backend_not_configured';

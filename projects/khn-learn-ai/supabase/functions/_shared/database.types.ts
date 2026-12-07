@@ -552,6 +552,11 @@ isOneToOne: false
               "blocked": number,"day": string,"input_tokens": number,"output_tokens": number,"requests": number
             }[]
                            },
+"admin_ai_usage_by_assistant":
+{ Args: { "p_days"?: number }; Returns: {
+              "assistant_id": string,"blocked": number,"errors": number,"requests": number,"tokens": number
+            }[]
+                           },
 "admin_list_users":
 { Args: { "p_limit"?: number,"p_offset"?: number,"p_search"?: string }; Returns: {
               "created_at": string,"display_name": string,"email": string,"id": string,"last_sign_in_at": string,"learners": number,"role": string

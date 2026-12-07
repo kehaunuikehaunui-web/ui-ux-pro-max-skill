@@ -56,6 +56,7 @@ export default function AppLayout() {
         <Stack.Screen name="admin/courses" options={{ title: t('admin.courses') }} />
         <Stack.Screen name="admin/reports" options={{ title: t('admin.reports') }} />
         <Stack.Screen name="admin/assistants" options={{ title: t('admin.assistantsConfig') }} />
+        <Stack.Screen name="admin/subjects" options={{ title: t('admin.subjects') }} />
       </Stack>
       <TimeLimitGate />
     </View>
