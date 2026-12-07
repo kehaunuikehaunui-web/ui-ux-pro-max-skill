@@ -30,10 +30,10 @@ insert into public.courses (id, subject_id, title, summary, level, age_min, age_
   ('5c000002-0000-4000-8000-000000000000', 'maths', 'Le théorème de Pythagore', 'Calculer une longueur dans un triangle rectangle et démontrer qu’un triangle est (ou n’est pas) rectangle.', 'college', 13, 16, 'fr', 27, 'official', 'published', array['géométrie', 'triangle rectangle', '4e', '3e']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
   ('5c000003-0000-4000-8000-000000000000', 'francais', 'L’accord du participe passé', 'Les trois règles essentielles pour accorder le participe passé avec être, avec avoir et sans auxiliaire.', 'college', 10, 15, 'fr', 26, 'official', 'published', array['orthographe', 'grammaire', 'participe passé']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
   ('5c000004-0000-4000-8000-000000000000', 'sciences', 'La photosynthèse', 'Comment les plantes fabriquent leur matière grâce à la lumière, et pourquoi c’est vital pour toute la planète.', 'college', 11, 16, 'fr', 25, 'official', 'published', array['SVT', 'végétaux', 'énergie', 'respiration']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
-  ('5c000005-0000-4000-8000-000000000000', 'langues', 'Anglais : présent simple ou présent continu ?', 'Choisir le bon présent en anglais : habitudes et vérités générales, ou action en cours.', 'college', 11, 99, 'fr', 24, 'official', 'published', array['anglais', 'grammaire', 'temps', 'A2']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
-  ('5c000006-0000-4000-8000-000000000000', 'programmation', 'Premiers pas en Python', 'Variables, conditions et boucles : les trois briques pour écrire tes premiers programmes en Python.', 'lycee', 13, 99, 'fr', 28, 'official', 'published', array['python', 'algorithmique', 'débutant', 'SNT']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
+  ('5c000005-0000-4000-8000-000000000000', 'langues', 'Anglais : présent simple ou présent continu ?', 'Choisir le bon présent en anglais : habitudes et vérités générales, ou action en cours.', 'college', 11, 99, 'fr', 24, 'official', 'published', array['anglais', 'grammaire', 'temps', 'A2']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
+  ('5c000006-0000-4000-8000-000000000000', 'programmation', 'Premiers pas en Python', 'Variables, conditions et boucles : les trois briques pour écrire tes premiers programmes en Python.', 'lycee', 13, 99, 'fr', 28, 'official', 'published', array['python', 'algorithmique', 'débutant', 'SNT']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
   ('5c000007-0000-4000-8000-000000000000', 'methodologie', 'Apprendre à apprendre', 'Les méthodes validées par la recherche pour mémoriser durablement et rester concentré.', 'college', 10, 99, 'fr', 23, 'official', 'published', array['mémoire', 'révisions', 'concentration', 'méthode']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
-  ('5c000008-0000-4000-8000-000000000000', 'histoire-geo', 'La Révolution française (1789-1799)', 'Des États généraux au coup d’État de Bonaparte : les grandes étapes d’une décennie qui a transformé la France.', 'college', 12, 99, 'fr', 28, 'official', 'published', array['histoire', 'XVIIIe siècle', 'Révolution', '4e']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
+  ('5c000008-0000-4000-8000-000000000000', 'histoire-geo', 'La Révolution française (1789-1799)', 'Des États généraux au coup d’État de Bonaparte : les grandes étapes d’une décennie qui a transformé la France.', 'college', 12, 99, 'fr', 28, 'official', 'published', array['histoire', 'XVIIIe siècle', 'Révolution', '4e']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z'),
   ('5c000009-0000-4000-8000-000000000000', 'professionnel', 'Rédiger un e-mail professionnel efficace', 'Structure, ton et bonnes pratiques pour des e-mails clairs, lus et suivis d’effet.', 'adulte', 15, 99, 'fr', 23, 'official', 'published', array['communication', 'écrit professionnel', 'emploi']::text[], '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z')
 on conflict (id) do update set subject_id = excluded.subject_id, title = excluded.title, summary = excluded.summary,
   level = excluded.level, age_min = excluded.age_min, age_max = excluded.age_max, locale = excluded.locale,
@@ -45,71 +45,71 @@ delete from public.lessons where course_id in ('5c000001-0000-4000-8000-00000000
 insert into public.lessons (id, course_id, position, title, content, key_points, duration_minutes) values
   ('5c000001-0001-4000-8000-000000000001', '5c000001-0000-4000-8000-000000000000', 0, 'Comprendre une fraction', '## Une fraction, c’est un partage
 
-Une **fraction** s’écrit avec deux nombres séparés par un trait : par exemple **3/4** (« trois quarts »).
+Une **fraction** s’écrit avec deux nombres séparés par un trait : par exemple **3/4** (« trois quarts »).
 
 - Le nombre du bas, le **dénominateur** (ici 4), indique en combien de **parts égales** on partage l’unité.
 - Le nombre du haut, le **numérateur** (ici 3), indique **combien de parts** on prend.
 
-> Une pizza coupée en 4 parts égales : si tu en manges 3, tu as mangé 3/4 de la pizza.
+> Une pizza coupée en 4 parts égales : si tu en manges 3, tu as mangé 3/4 de la pizza.
 
 ## Fraction d’une quantité
 
 Pour prendre une fraction d’une quantité, on **divise par le dénominateur** puis on **multiplie par le numérateur**.
 
-- 3/4 de 20 : 20 ÷ 4 = 5, puis 5 × 3 = **15**.
-- 2/5 de 30 : 30 ÷ 5 = 6, puis 6 × 2 = **12**.
+- 3/4 de 20 : 20 ÷ 4 = 5, puis 5 × 3 = **15**.
+- 2/5 de 30 : 30 ÷ 5 = 6, puis 6 × 2 = **12**.
 
 ## Des fractions égales
 
-Si on multiplie (ou divise) le numérateur **et** le dénominateur par le **même nombre non nul**, on obtient une fraction **égale** :
+Si on multiplie (ou divise) le numérateur **et** le dénominateur par le **même nombre non nul**, on obtient une fraction **égale** :
 
 - 1/2 = 2/4 = 3/6 = 50/100
 - 6/9 = 2/3 (on a divisé en haut et en bas par 3)
 
-C’est la propriété la plus utile pour la suite : elle permet de simplifier et de comparer.', array['Le dénominateur indique en combien de parts égales on partage l’unité.', 'Le numérateur indique combien de parts on prend.', 'Multiplier ou diviser le numérateur et le dénominateur par un même nombre non nul donne une fraction égale.']::text[], 6),
+C’est la propriété la plus utile pour la suite : elle permet de simplifier et de comparer.', array['Le dénominateur indique en combien de parts égales on partage l’unité.', 'Le numérateur indique combien de parts on prend.', 'Multiplier ou diviser le numérateur et le dénominateur par un même nombre non nul donne une fraction égale.']::text[], 6),
   ('5c000001-0001-4000-8000-000000000002', '5c000001-0000-4000-8000-000000000000', 1, 'Simplifier et comparer', '## Simplifier une fraction
 
 Simplifier une fraction, c’est trouver une fraction **égale** avec des nombres plus petits. On divise le numérateur et le dénominateur par un **diviseur commun**.
 
-Exemple : 12/18. Les deux nombres sont divisibles par 6 :
+Exemple : 12/18. Les deux nombres sont divisibles par 6 :
 
 - 12 ÷ 6 = 2
 - 18 ÷ 6 = 3
 
-Donc **12/18 = 2/3**. On ne peut plus simplifier 2/3 : elle est **irréductible**.
+Donc **12/18 = 2/3**. On ne peut plus simplifier 2/3 : elle est **irréductible**.
 
-> Astuce : tu peux simplifier en plusieurs étapes (par 2, puis par 3…). Le résultat final sera le même.
+> Astuce : tu peux simplifier en plusieurs étapes (par 2, puis par 3…). Le résultat final sera le même.
 
 ## Comparer des fractions
 
-**Même dénominateur** : la plus grande fraction est celle qui a le plus grand numérateur. 5/7 > 3/7.
+**Même dénominateur** : la plus grande fraction est celle qui a le plus grand numérateur. 5/7 > 3/7.
 
-**Dénominateurs différents** : on les met au **même dénominateur**.
+**Dénominateurs différents** : on les met au **même dénominateur**.
 
-Comparer 2/3 et 3/5 :
+Comparer 2/3 et 3/5 :
 
 - 2/3 = 10/15 (on multiplie par 5 en haut et en bas)
 - 3/5 = 9/15 (on multiplie par 3 en haut et en bas)
 
 Comme 10/15 > 9/15, on conclut que **2/3 > 3/5**.
 
-On peut aussi calculer les valeurs décimales : 2/3 ≈ 0,667 et 3/5 = 0,6.', array['Simplifier, c’est diviser numérateur et dénominateur par un diviseur commun.', 'Une fraction est irréductible quand on ne peut plus la simplifier.', 'Pour comparer, on met les fractions au même dénominateur.']::text[], 7),
+On peut aussi calculer les valeurs décimales : 2/3 ≈ 0,667 et 3/5 = 0,6.', array['Simplifier, c’est diviser numérateur et dénominateur par un diviseur commun.', 'Une fraction est irréductible quand on ne peut plus la simplifier.', 'Pour comparer, on met les fractions au même dénominateur.']::text[], 7),
   ('5c000001-0001-4000-8000-000000000003', '5c000001-0000-4000-8000-000000000000', 2, 'Calculer avec des fractions', '## Additionner et soustraire
 
-**Même dénominateur** : on additionne (ou soustrait) les numérateurs et on **garde** le dénominateur.
+**Même dénominateur** : on additionne (ou soustrait) les numérateurs et on **garde** le dénominateur.
 
 - 2/7 + 3/7 = **5/7**
 - 5/9 − 1/9 = **4/9**
 
-**Dénominateurs différents** : on commence par mettre les fractions au même dénominateur.
+**Dénominateurs différents** : on commence par mettre les fractions au même dénominateur.
 
 1/2 + 1/3 = 3/6 + 2/6 = **5/6**
 
-> Erreur fréquente : 1/2 + 1/3 n’est **pas** 2/5. On n’additionne jamais les dénominateurs !
+> Erreur fréquente : 1/2 + 1/3 n’est **pas** 2/5. On n’additionne jamais les dénominateurs !
 
 ## Multiplier
 
-On multiplie les numérateurs entre eux et les dénominateurs entre eux :
+On multiplie les numérateurs entre eux et les dénominateurs entre eux :
 
 2/3 × 3/5 = (2 × 3)/(3 × 5) = 6/15 = **2/5** (après simplification par 3).
 
@@ -119,32 +119,32 @@ On multiplie les numérateurs entre eux et les dénominateurs entre eux :
 |---|---|
 | Addition / soustraction | même dénominateur, puis on opère sur les numérateurs |
 | Multiplication | haut × haut, bas × bas |
-| Toujours | simplifier le résultat si possible |', array['Pour additionner ou soustraire, il faut le même dénominateur.', 'On n’additionne jamais les dénominateurs entre eux.', 'Pour multiplier : numérateur × numérateur et dénominateur × dénominateur.']::text[], 8),
+| Toujours | simplifier le résultat si possible |', array['Pour additionner ou soustraire, il faut le même dénominateur.', 'On n’additionne jamais les dénominateurs entre eux.', 'Pour multiplier : numérateur × numérateur et dénominateur × dénominateur.']::text[], 8),
   ('5c000002-0001-4000-8000-000000000001', '5c000002-0000-4000-8000-000000000000', 0, 'L’énoncé du théorème', '## Le triangle rectangle
 
-Un triangle **rectangle** possède un angle droit. Le côté **opposé à l’angle droit** s’appelle l’**hypoténuse** : c’est toujours le **plus long** des trois côtés.
+Un triangle **rectangle** possède un angle droit. Le côté **opposé à l’angle droit** s’appelle l’**hypoténuse** : c’est toujours le **plus long** des trois côtés.
 
 ## Le théorème
 
 > Si un triangle ABC est rectangle en A, alors **BC² = AB² + AC²**.
 
-Autrement dit : le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.
+Autrement dit : le carré de l’hypoténuse est égal à la somme des carrés des deux autres côtés.
 
-Rappel : BC² signifie BC × BC. Par exemple 5² = 25.
+Rappel : BC² signifie BC × BC. Par exemple 5² = 25.
 
 ## Vérifions sur un exemple
 
-Dans un triangle rectangle dont les côtés de l’angle droit mesurent 3 cm et 4 cm :
+Dans un triangle rectangle dont les côtés de l’angle droit mesurent 3 cm et 4 cm :
 
 - 3² + 4² = 9 + 16 = 25
 - 25 = 5², donc l’hypoténuse mesure **5 cm**.
 
-Le triplet (3 ; 4 ; 5) est le plus célèbre des « triplets pythagoriciens ».', array['L’hypoténuse est le côté opposé à l’angle droit ; c’est le plus long côté.', 'Si ABC est rectangle en A, alors BC² = AB² + AC².']::text[], 6),
+Le triplet (3 ; 4 ; 5) est le plus célèbre des « triplets pythagoriciens ».', array['L’hypoténuse est le côté opposé à l’angle droit ; c’est le plus long côté.', 'Si ABC est rectangle en A, alors BC² = AB² + AC².']::text[], 6),
   ('5c000002-0001-4000-8000-000000000002', '5c000002-0000-4000-8000-000000000000', 1, 'Calculer une longueur', '## Calculer l’hypoténuse
 
 Triangle EFG rectangle en F, avec EF = 6 cm et FG = 8 cm.
 
-D’après le théorème de Pythagore : EG² = EF² + FG² = 36 + 64 = 100.
+D’après le théorème de Pythagore : EG² = EF² + FG² = 36 + 64 = 100.
 
 Donc EG = √100 = **10 cm**.
 
@@ -158,30 +158,30 @@ Donc AB = √144 = **12 cm**.
 
 ## Quand le résultat n’est pas entier
 
-Diagonale d’un rectangle de 4 cm sur 7 cm : d² = 16 + 49 = 65, donc d = √65 ≈ **8,1 cm** (arrondi au dixième, avec la calculatrice).
+Diagonale d’un rectangle de 4 cm sur 7 cm : d² = 16 + 49 = 65, donc d = √65 ≈ **8,1 cm** (arrondi au dixième, avec la calculatrice).
 
-> Méthode à rédiger : 1) je nomme le triangle rectangle et son angle droit ; 2) j’écris l’égalité de Pythagore ; 3) je remplace et je calcule ; 4) je conclus avec l’unité.', array['Hypoténuse : on additionne les carrés puis on prend la racine carrée.', 'Côté de l’angle droit : on soustrait les carrés puis on prend la racine carrée.']::text[], 8),
-  ('5c000002-0001-4000-8000-000000000003', '5c000002-0000-4000-8000-000000000000', 2, 'La réciproque et la contraposée', '## Prouver qu’un triangle est rectangle : la réciproque
+> Méthode à rédiger : 1) je nomme le triangle rectangle et son angle droit ; 2) j’écris l’égalité de Pythagore ; 3) je remplace et je calcule ; 4) je conclus avec l’unité.', array['Hypoténuse : on additionne les carrés puis on prend la racine carrée.', 'Côté de l’angle droit : on soustrait les carrés puis on prend la racine carrée.']::text[], 8),
+  ('5c000002-0001-4000-8000-000000000003', '5c000002-0000-4000-8000-000000000000', 2, 'La réciproque et la contraposée', '## Prouver qu’un triangle est rectangle : la réciproque
 
 > Si, dans un triangle ABC, **BC² = AB² + AC²**, alors ce triangle est **rectangle en A**.
 
-Exemple : un triangle a pour côtés 6 cm, 8 cm et 10 cm. Le plus grand côté mesure 10 cm.
+Exemple : un triangle a pour côtés 6 cm, 8 cm et 10 cm. Le plus grand côté mesure 10 cm.
 
 - 10² = 100
 - 6² + 8² = 36 + 64 = 100
 
-L’égalité est vraie : le triangle est **rectangle**.
+L’égalité est vraie : le triangle est **rectangle**.
 
-## Prouver qu’un triangle n’est pas rectangle : la contraposée
+## Prouver qu’un triangle n’est pas rectangle : la contraposée
 
 > Si **BC² ≠ AB² + AC²** (avec BC le plus grand côté), alors le triangle **n’est pas** rectangle.
 
-Exemple : côtés 5 cm, 6 cm et 8 cm.
+Exemple : côtés 5 cm, 6 cm et 8 cm.
 
 - 8² = 64
 - 5² + 6² = 25 + 36 = 61
 
-61 ≠ 64 : le triangle **n’est pas rectangle**.
+61 ≠ 64 : le triangle **n’est pas rectangle**.
 
 ## À retenir
 
@@ -189,8 +189,8 @@ Exemple : côtés 5 cm, 6 cm et 8 cm.
 |---|---|
 | calculer une longueur | le théorème |
 | montrer qu’un triangle est rectangle | la réciproque |
-| montrer qu’un triangle n’est pas rectangle | la contraposée |', array['Réciproque : si BC² = AB² + AC², alors le triangle est rectangle en A.', 'Contraposée : si l’égalité est fausse, le triangle n’est pas rectangle.', 'On teste toujours avec le plus grand côté.']::text[], 7),
-  ('5c000003-0001-4000-8000-000000000001', '5c000003-0000-4000-8000-000000000000', 0, 'Avec l’auxiliaire « être »', '## La règle
+| montrer qu’un triangle n’est pas rectangle | la contraposée |', array['Réciproque : si BC² = AB² + AC², alors le triangle est rectangle en A.', 'Contraposée : si l’égalité est fausse, le triangle n’est pas rectangle.', 'On teste toujours avec le plus grand côté.']::text[], 7),
+  ('5c000003-0001-4000-8000-000000000001', '5c000003-0000-4000-8000-000000000000', 0, 'Avec l’auxiliaire « être »', '## La règle
 
 Employé avec l’auxiliaire **être**, le participe passé s’accorde en **genre** et en **nombre** avec le **sujet**.
 
@@ -199,26 +199,26 @@ Employé avec l’auxiliaire **être**, le participe passé s’accorde en **gen
 - Les enfants sont **partis**. (masculin pluriel)
 - Mes sœurs sont **parties**. (féminin pluriel)
 
-## Comment faire ?
+## Comment faire ?
 
 1. Je repère l’auxiliaire **être** (suis, es, est, sommes, êtes, sont, était, sera…).
-2. Je cherche le **sujet** : « Qui est-ce qui est parti ? »
+2. Je cherche le **sujet** : « Qui est-ce qui est parti ? »
 3. J’accorde le participe passé avec ce sujet.
 
-> Attention aux sujets éloignés ou inversés : « Hier sont **arrivées** mes cousines. » Qui est-ce qui est arrivé ? *mes cousines* → féminin pluriel.', array['Avec être, le participe passé s’accorde en genre et en nombre avec le sujet.', 'Féminin : on ajoute -e ; pluriel : on ajoute -s.']::text[], 6),
-  ('5c000003-0001-4000-8000-000000000002', '5c000003-0000-4000-8000-000000000000', 1, 'Avec l’auxiliaire « avoir »', '## La règle
+> Attention aux sujets éloignés ou inversés : « Hier sont **arrivées** mes cousines. » Qui est-ce qui est arrivé ? *mes cousines* → féminin pluriel.', array['Avec être, le participe passé s’accorde en genre et en nombre avec le sujet.', 'Féminin : on ajoute -e ; pluriel : on ajoute -s.']::text[], 6),
+  ('5c000003-0001-4000-8000-000000000002', '5c000003-0000-4000-8000-000000000000', 1, 'Avec l’auxiliaire « avoir »', '## La règle
 
 Avec l’auxiliaire **avoir**, le participe passé **ne s’accorde jamais avec le sujet**.
 
-- Elles ont **mangé**. (pas d’accord avec « elles »)
+- Elles ont **mangé**. (pas d’accord avec « elles »)
 
 Il s’accorde avec le **complément d’objet direct (COD)** uniquement si ce COD est placé **avant** le verbe.
 
-## COD après le verbe : pas d’accord
+## COD après le verbe : pas d’accord
 
-- J’ai mangé **les pommes**. → « mangé » ne s’accorde pas.
+- J’ai mangé **les pommes**. → « mangé » ne s’accorde pas.
 
-## COD avant le verbe : accord
+## COD avant le verbe : accord
 
 - Les pommes **que** j’ai mangé**es** sont délicieuses. (que = les pommes)
 - Ces pommes, je **les** ai mangé**es**.
@@ -227,26 +227,26 @@ Il s’accorde avec le **complément d’objet direct (COD)** uniquement si ce C
 ## Méthode
 
 1. Je repère l’auxiliaire **avoir**.
-2. Je pose la question « … quoi ? » après le verbe pour trouver le COD.
-3. Le COD est-il **avant** le verbe ? Si oui, j’accorde avec lui ; sinon, je n’accorde pas.', array['Avec avoir, le participe passé ne s’accorde jamais avec le sujet.', 'Il s’accorde avec le COD seulement si celui-ci est placé avant le verbe.', 'Les COD placés avant sont souvent « que », « l’ », « la », « les ».']::text[], 8),
+2. Je pose la question « … quoi ? » après le verbe pour trouver le COD.
+3. Le COD est-il **avant** le verbe ? Si oui, j’accorde avec lui ; sinon, je n’accorde pas.', array['Avec avoir, le participe passé ne s’accorde jamais avec le sujet.', 'Il s’accorde avec le COD seulement si celui-ci est placé avant le verbe.', 'Les COD placés avant sont souvent « que », « l’ », « la », « les ».']::text[], 8),
   ('5c000003-0001-4000-8000-000000000003', '5c000003-0000-4000-8000-000000000000', 2, 'Sans auxiliaire, et les bonnes astuces', '## Employé seul, comme un adjectif
 
-Sans auxiliaire, le participe passé s’accorde avec le **nom** auquel il se rapporte, comme un adjectif :
+Sans auxiliaire, le participe passé s’accorde avec le **nom** auquel il se rapporte, comme un adjectif :
 
 - une porte **fermée**, des volets **fermés**, des fenêtres **ouvertes**.
 
-## Astuce 1 : entendre l’accord
+## Astuce 1 : entendre l’accord
 
-Remplace le verbe par un verbe du 3e groupe dont le participe s’entend au féminin, comme **prendre** (pris / prise) ou **faire** (fait / faite) :
+Remplace le verbe par un verbe du 3e groupe dont le participe s’entend au féminin, comme **prendre** (pris / prise) ou **faire** (fait / faite) :
 
-- « La lettre que j’ai écrit… » → « La lettre que j’ai **prise** » : on entend l’accord, donc on écrit **écrite**.
+- « La lettre que j’ai écrit… » → « La lettre que j’ai **prise** » : on entend l’accord, donc on écrit **écrite**.
 
-## Astuce 2 : é ou er ?
+## Astuce 2 : é ou er ?
 
-Remplace par **vendu** / **vendre** :
+Remplace par **vendu** / **vendre** :
 
-- « Il a mang… » → « il a **vendu** » → participe passé : **mangé**.
-- « Il va mang… » → « il va **vendre** » → infinitif : **manger**.
+- « Il a mang… » → « il a **vendu** » → participe passé : **mangé**.
+- « Il va mang… » → « il va **vendre** » → infinitif : **manger**.
 
 ## Récapitulatif
 
@@ -254,67 +254,67 @@ Remplace par **vendu** / **vendre** :
 |---|---|
 | avec **être** | le sujet |
 | avec **avoir** | le COD, s’il est placé avant |
-| **sans auxiliaire** | le nom |', array['Sans auxiliaire, le participe passé s’accorde comme un adjectif, avec le nom.', 'Remplacer par « pris/prise » permet d’entendre l’accord.', 'Remplacer par « vendu/vendre » permet de choisir entre -é et -er.']::text[], 6),
+| **sans auxiliaire** | le nom |', array['Sans auxiliaire, le participe passé s’accorde comme un adjectif, avec le nom.', 'Remplacer par « pris/prise » permet d’entendre l’accord.', 'Remplacer par « vendu/vendre » permet de choisir entre -é et -er.']::text[], 6),
   ('5c000004-0001-4000-8000-000000000001', '5c000004-0000-4000-8000-000000000000', 0, 'Les plantes fabriquent leur matière', '## Des êtres vivants autotrophes
 
-Contrairement aux animaux, qui doivent manger d’autres êtres vivants, les plantes vertes **fabriquent elles-mêmes** leur matière organique : on dit qu’elles sont **autotrophes**.
+Contrairement aux animaux, qui doivent manger d’autres êtres vivants, les plantes vertes **fabriquent elles-mêmes** leur matière organique : on dit qu’elles sont **autotrophes**.
 
 ## Ce dont la plante a besoin
 
-- de la **lumière** (source d’énergie) ;
-- de l’**eau** et des **sels minéraux**, puisés dans le sol par les racines ;
+- de la **lumière** (source d’énergie) ;
+- de l’**eau** et des **sels minéraux**, puisés dans le sol par les racines ;
 - du **dioxyde de carbone** (CO₂), prélevé dans l’air par de minuscules orifices des feuilles, les **stomates**.
 
-## Où cela se passe-t-il ?
+## Où cela se passe-t-il ?
 
 Surtout dans les **feuilles**, à l’intérieur de petits éléments des cellules appelés **chloroplastes**. Ils contiennent un pigment vert, la **chlorophylle**, qui capte l’énergie de la lumière.
 
-> C’est la chlorophylle qui donne leur couleur verte aux feuilles.', array['Les végétaux chlorophylliens sont autotrophes : ils produisent leur propre matière organique.', 'Ils ont besoin de lumière, d’eau, de dioxyde de carbone et de sels minéraux.', 'La photosynthèse a lieu dans les chloroplastes, grâce à la chlorophylle.']::text[], 6),
+> C’est la chlorophylle qui donne leur couleur verte aux feuilles.', array['Les végétaux chlorophylliens sont autotrophes : ils produisent leur propre matière organique.', 'Ils ont besoin de lumière, d’eau, de dioxyde de carbone et de sels minéraux.', 'La photosynthèse a lieu dans les chloroplastes, grâce à la chlorophylle.']::text[], 6),
   ('5c000004-0001-4000-8000-000000000002', '5c000004-0000-4000-8000-000000000000', 1, 'Ce que produit la photosynthèse', '## Le bilan
 
-En présence de lumière, la plante transforme du dioxyde de carbone et de l’eau en **glucose** (un sucre) et rejette du **dioxygène** (O₂) :
+En présence de lumière, la plante transforme du dioxyde de carbone et de l’eau en **glucose** (un sucre) et rejette du **dioxygène** (O₂) :
 
 ```
 6 CO₂ + 6 H₂O  →(lumière)→  C₆H₁₂O₆ + 6 O₂
 ```
 
-- **Entrées** : dioxyde de carbone + eau (+ énergie lumineuse)
-- **Sorties** : glucose + dioxygène
+- **Entrées** : dioxyde de carbone + eau (+ énergie lumineuse)
+- **Sorties** : glucose + dioxygène
 
-## Que devient le glucose ?
+## Que devient le glucose ?
 
-Le glucose est la « brique de base ». La plante l’utilise :
+Le glucose est la « brique de base ». La plante l’utilise :
 
-- comme **source d’énergie** pour vivre ;
-- pour fabriquer de l’**amidon** (réserve, par exemple dans la pomme de terre) ;
+- comme **source d’énergie** pour vivre ;
+- pour fabriquer de l’**amidon** (réserve, par exemple dans la pomme de terre) ;
 - pour fabriquer de la **cellulose** (paroi des cellules, bois).
 
 ## Une expérience classique
 
-Une plante d’aquarium (l’élodée) éclairée produit des **bulles** : c’est du dioxygène. Dans le noir, les bulles s’arrêtent : sans lumière, pas de photosynthèse.', array['6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, en présence de lumière.', 'Le glucose produit sert à fabriquer d’autres matières : amidon, cellulose…', 'La photosynthèse rejette du dioxygène.']::text[], 7),
+Une plante d’aquarium (l’élodée) éclairée produit des **bulles** : c’est du dioxygène. Dans le noir, les bulles s’arrêtent : sans lumière, pas de photosynthèse.', array['6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, en présence de lumière.', 'Le glucose produit sert à fabriquer d’autres matières : amidon, cellulose…', 'La photosynthèse rejette du dioxygène.']::text[], 7),
   ('5c000004-0001-4000-8000-000000000003', '5c000004-0000-4000-8000-000000000000', 2, 'Photosynthèse et respiration', '## Les plantes respirent aussi
 
-Comme tous les êtres vivants, les plantes **respirent**, **le jour comme la nuit** : elles consomment du dioxygène et rejettent du dioxyde de carbone.
+Comme tous les êtres vivants, les plantes **respirent**, **le jour comme la nuit** : elles consomment du dioxygène et rejettent du dioxyde de carbone.
 
-- **Le jour** : la photosynthèse est plus intense que la respiration. Au total, la plante **rejette du dioxygène**.
-- **La nuit** : sans lumière, il n’y a plus de photosynthèse ; il ne reste que la respiration.
+- **Le jour** : la photosynthèse est plus intense que la respiration. Au total, la plante **rejette du dioxygène**.
+- **La nuit** : sans lumière, il n’y a plus de photosynthèse ; il ne reste que la respiration.
 
 ## Pourquoi c’est vital pour nous
 
 1. La photosynthèse produit l’essentiel du **dioxygène** que nous respirons (avec les algues des océans).
-2. Elle est le point de départ des **chaînes alimentaires** : les herbivores mangent les plantes, les carnivores mangent les herbivores…
-3. Elle **stocke du carbone** : les forêts et les océans captent une partie du CO₂ de l’atmosphère.
+2. Elle est le point de départ des **chaînes alimentaires** : les herbivores mangent les plantes, les carnivores mangent les herbivores…
+3. Elle **stocke du carbone** : les forêts et les océans captent une partie du CO₂ de l’atmosphère.
 
-> Une plante laissée plusieurs jours dans le noir complet ne peut plus fabriquer de matière : elle finit par dépérir.', array['Les plantes respirent jour et nuit : elles consomment du dioxygène et rejettent du CO₂.', 'Le jour, la photosynthèse l’emporte sur la respiration.', 'La photosynthèse est à la base de presque toutes les chaînes alimentaires.']::text[], 6),
-  ('5c000005-0001-4000-8000-000000000001', '5c000005-0000-4000-8000-000000000000', 0, 'Le présent simple', '## Quand l’utiliser ?
+> Une plante laissée plusieurs jours dans le noir complet ne peut plus fabriquer de matière : elle finit par dépérir.', array['Les plantes respirent jour et nuit : elles consomment du dioxygène et rejettent du CO₂.', 'Le jour, la photosynthèse l’emporte sur la respiration.', 'La photosynthèse est à la base de presque toutes les chaînes alimentaires.']::text[], 6),
+  ('5c000005-0001-4000-8000-000000000001', '5c000005-0000-4000-8000-000000000000', 0, 'Le présent simple', '## Quand l’utiliser ?
 
-Le **présent simple** sert à parler :
+Le **présent simple** sert à parler :
 
-- d’**habitudes** : *I walk to school every day.*
-- de **faits généraux** : *Water boils at 100 °C.*
-- de **situations permanentes** : *She lives in Lyon.*
+- d’**habitudes** : *I walk to school every day.*
+- de **faits généraux** : *Water boils at 100 °C.*
+- de **situations permanentes** : *She lives in Lyon.*
 
-Indices fréquents : *always, usually, often, sometimes, never, every day, on Mondays*.
+Indices fréquents : *always, usually, often, sometimes, never, every day, on Mondays*.
 
 ## Formation
 
@@ -324,17 +324,17 @@ Indices fréquents : *always, usually, often, sometimes, never, every day, on Mo
 | négative | I **don’t** work / she **doesn’t** work |
 | question | **Do** you work? / **Does** she work? |
 
-> À la 3e personne du singulier (he, she, it), on ajoute **-s** au verbe… mais **pas** après *doesn’t* : *She doesn’t work* (et non *doesn’t works*).', array['Habitudes, faits généraux, vérités permanentes.', 'À la 3e personne du singulier, on ajoute -s : she works.', 'Négation et question avec do / does.']::text[], 6),
-  ('5c000005-0001-4000-8000-000000000002', '5c000005-0000-4000-8000-000000000000', 1, 'Le présent continu', '## Quand l’utiliser ?
+> À la 3e personne du singulier (he, she, it), on ajoute **-s** au verbe… mais **pas** après *doesn’t* : *She doesn’t work* (et non *doesn’t works*).', array['Habitudes, faits généraux, vérités permanentes.', 'À la 3e personne du singulier, on ajoute -s : she works.', 'Négation et question avec do / does.']::text[], 6),
+  ('5c000005-0001-4000-8000-000000000002', '5c000005-0000-4000-8000-000000000000', 1, 'Le présent continu', '## Quand l’utiliser ?
 
-Le **présent continu** (ou progressif) décrit :
+Le **présent continu** (ou progressif) décrit :
 
-- une action **en train de se dérouler** : *Look! It is raining.*
-- une situation **temporaire** : *I’m staying with my aunt this week.*
+- une action **en train de se dérouler** : *Look! It is raining.*
+- une situation **temporaire** : *I’m staying with my aunt this week.*
 
-Indices fréquents : *now, right now, at the moment, look!, listen!, today, this week*.
+Indices fréquents : *now, right now, at the moment, look!, listen!, today, this week*.
 
-## Formation : be + V-ing
+## Formation : be + V-ing
 
 | Forme | Exemple |
 |---|---|
@@ -344,9 +344,9 @@ Indices fréquents : *now, right now, at the moment, look!, listen!, today, this
 
 ## Les verbes d’état
 
-Certains verbes expriment un état, pas une action : *know, like, love, hate, want, need, believe, understand*. On les emploie normalement **au présent simple** :
+Certains verbes expriment un état, pas une action : *know, like, love, hate, want, need, believe, understand*. On les emploie normalement **au présent simple** :
 
-- ✅ *I know the answer.* — ❌ *I am knowing the answer.*', array['Action en cours au moment où l’on parle, ou situation temporaire.', 'Formation : be (am / is / are) + verbe en -ing.', 'Les verbes d’état (know, like, want…) ne s’emploient généralement pas au continu.']::text[], 6),
+- ✅ *I know the answer.* — ❌ *I am knowing the answer.*', array['Action en cours au moment où l’on parle, ou situation temporaire.', 'Formation : be (am / is / are) + verbe en -ing.', 'Les verbes d’état (know, like, want…) ne s’emploient généralement pas au continu.']::text[], 6),
   ('5c000005-0001-4000-8000-000000000003', '5c000005-0000-4000-8000-000000000000', 2, 'Bien choisir, sans fautes', '## Comparer
 
 - *I **play** tennis on Saturdays.* → habitude (présent simple)
@@ -355,19 +355,19 @@ Certains verbes expriment un état, pas une action : *know, like, love, hate, wa
 
 ## L’orthographe du -ing
 
-- La plupart des verbes : *work → working*
-- **-e** final muet supprimé : *make → making, write → writing*
-- Consonne doublée (verbe court en consonne-voyelle-consonne) : *run → running, sit → sitting, swim → swimming*
-- **-ie** devient **-y** : *lie → lying, die → dying*
+- La plupart des verbes : *work → working*
+- **-e** final muet supprimé : *make → making, write → writing*
+- Consonne doublée (verbe court en consonne-voyelle-consonne) : *run → running, sit → sitting, swim → swimming*
+- **-ie** devient **-y** : *lie → lying, die → dying*
 
 ## Erreurs fréquentes
 
 - ❌ *He don’t like coffee* → ✅ *He **doesn’t** like coffee*
 - ❌ *Does she plays?* → ✅ *Does she **play**?*
-- ❌ *I am wanting a drink* → ✅ *I **want** a drink*', array['Habitude → présent simple ; en ce moment → présent continu.', 'Orthographe du -ing : make → making, run → running, lie → lying.']::text[], 6),
+- ❌ *I am wanting a drink* → ✅ *I **want** a drink*', array['Habitude → présent simple ; en ce moment → présent continu.', 'Orthographe du -ing : make → making, run → running, lie → lying.']::text[], 6),
   ('5c000006-0001-4000-8000-000000000001', '5c000006-0000-4000-8000-000000000000', 0, 'Variables et types', '## Une variable, c’est une étiquette
 
-En Python, on crée une variable en lui **affectant** une valeur avec le signe **=** :
+En Python, on crée une variable en lui **affectant** une valeur avec le signe **=** :
 
 ```python
 prenom = "Inès"
@@ -381,7 +381,7 @@ majeur = False
 | Type | Signification | Exemple |
 |---|---|---|
 | int | nombre entier | 15 |
-| float | nombre à virgule (avec un point !) | 1.62 |
+| float | nombre à virgule (avec un point !) | 1.62 |
 | str | texte (chaîne de caractères) | "Inès" |
 | bool | vrai ou faux | True, False |
 
@@ -394,7 +394,7 @@ print(type(taille))     # affiche <class ''float''>
 print(f"{prenom} a {age} ans")
 ```
 
-> « "42" » (entre guillemets) est un **texte**, alors que 42 est un **nombre** : "42" + 1 provoque une erreur.', array['Une variable associe un nom à une valeur : age = 15.', 'Types de base : int, float, str, bool.', 'print() affiche, type() indique le type d’une valeur.']::text[], 7),
+> « "42" » (entre guillemets) est un **texte**, alors que 42 est un **nombre** : "42" + 1 provoque une erreur.', array['Une variable associe un nom à une valeur : age = 15.', 'Types de base : int, float, str, bool.', 'print() affiche, type() indique le type d’une valeur.']::text[], 7),
   ('5c000006-0001-4000-8000-000000000002', '5c000006-0000-4000-8000-000000000000', 1, 'Les conditions', '## Choisir selon une condition
 
 ```python
@@ -419,11 +419,11 @@ Ce programme affiche **Validé**.
 | < et <= | inférieur, inférieur ou égal |
 | > et >= | supérieur, supérieur ou égal |
 
-> Ne confonds pas **=** (affectation : on range une valeur) et **==** (comparaison : on teste une égalité).
+> Ne confonds pas **=** (affectation : on range une valeur) et **==** (comparaison : on teste une égalité).
 
 ## L’indentation est obligatoire
 
-Les instructions d’un bloc sont **décalées** (en général de 4 espaces). Sans indentation correcte, Python affiche une erreur *IndentationError*.', array['if / elif / else permettent de choisir quoi exécuter.', 'Comparaisons : ==, !=, <, <=, >, >=.', 'L’indentation (4 espaces) délimite les blocs : elle fait partie de la syntaxe.']::text[], 7),
+Les instructions d’un bloc sont **décalées** (en général de 4 espaces). Sans indentation correcte, Python affiche une erreur *IndentationError*.', array['if / elif / else permettent de choisir quoi exécuter.', 'Comparaisons : ==, !=, <, <=, >, >=.', 'L’indentation (4 espaces) délimite les blocs : elle fait partie de la syntaxe.']::text[], 7),
   ('5c000006-0001-4000-8000-000000000003', '5c000006-0000-4000-8000-000000000000', 2, 'Les boucles', '## La boucle for
 
 ```python
@@ -431,7 +431,7 @@ for i in range(5):
     print(i)
 ```
 
-Ce code affiche 0, 1, 2, 3, 4 : la boucle s’exécute **5 fois** et **range(5)** s’arrête **avant** 5.
+Ce code affiche 0, 1, 2, 3, 4 : la boucle s’exécute **5 fois** et **range(5)** s’arrête **avant** 5.
 
 **range(2, 6)** donne 2, 3, 4, 5 (le début est inclus, la fin exclue).
 
@@ -454,41 +454,41 @@ while compte > 0:
 print("Décollage !")
 ```
 
-> Attention aux **boucles infinies** : la condition du while doit finir par devenir fausse.', array['for i in range(n) répète n fois, avec i allant de 0 à n − 1.', 'range(a, b) va de a inclus à b exclu.', 'while répète tant qu’une condition est vraie.']::text[], 8),
+> Attention aux **boucles infinies** : la condition du while doit finir par devenir fausse.', array['for i in range(n) répète n fois, avec i allant de 0 à n − 1.', 'range(a, b) va de a inclus à b exclu.', 'while répète tant qu’une condition est vraie.']::text[], 8),
   ('5c000007-0001-4000-8000-000000000001', '5c000007-0000-4000-8000-000000000000', 0, 'Se tester plutôt que relire', '## L’illusion de la relecture
 
-Relire son cours donne une impression de facilité : le texte nous paraît **familier**. Mais reconnaître une information n’est pas la même chose que savoir la **retrouver** seul.
+Relire son cours donne une impression de facilité : le texte nous paraît **familier**. Mais reconnaître une information n’est pas la même chose que savoir la **retrouver** seul.
 
 ## La récupération active
 
 Chaque fois que tu vas **chercher une information dans ta mémoire** (sans regarder), tu la rends plus solide. Les chercheurs appellent cela l’**effet de test**.
 
-Concrètement :
+Concrètement :
 
-- ferme ton cours et **réponds à des questions** ;
-- utilise des **flashcards** (question d’un côté, réponse de l’autre) ;
-- **explique** la notion à voix haute, comme si tu l’enseignais ;
+- ferme ton cours et **réponds à des questions** ;
+- utilise des **flashcards** (question d’un côté, réponse de l’autre) ;
+- **explique** la notion à voix haute, comme si tu l’enseignais ;
 - fais les **quiz** de l’application, même si tu crois savoir.
 
-> Se tromper pendant l’entraînement n’est pas grave : c’est même utile, si tu lis ensuite la correction.', array['Récupérer une information en mémoire renforce son souvenir (effet de test).', 'Relire donne une illusion de maîtrise.', 'Questions, flashcards et quiz sont des outils de récupération active.']::text[], 5),
+> Se tromper pendant l’entraînement n’est pas grave : c’est même utile, si tu lis ensuite la correction.', array['Récupérer une information en mémoire renforce son souvenir (effet de test).', 'Relire donne une illusion de maîtrise.', 'Questions, flashcards et quiz sont des outils de récupération active.']::text[], 5),
   ('5c000007-0001-4000-8000-000000000002', '5c000007-0000-4000-8000-000000000000', 1, 'Espacer ses révisions', '## La courbe de l’oubli
 
 À la fin du XIXe siècle, le psychologue allemand **Hermann Ebbinghaus** a montré que l’on oublie **très vite** ce que l’on vient d’apprendre, puis de plus en plus lentement.
 
 ## La répétition espacée
 
-Chaque révision « remet à niveau » le souvenir et le fait durer plus longtemps. On peut donc espacer de plus en plus les révisions, par exemple :
+Chaque révision « remet à niveau » le souvenir et le fait durer plus longtemps. On peut donc espacer de plus en plus les révisions, par exemple :
 
 - le lendemain (J+1),
 - puis 3 jours plus tard,
 - puis une semaine, deux semaines, un mois…
 
-C’est exactement ce que fait la rubrique **Réviser** de KHN LEARN AI : chaque carte revient au moment où tu risques de l’oublier.
+C’est exactement ce que fait la rubrique **Réviser** de KHN LEARN AI : chaque carte revient au moment où tu risques de l’oublier.
 
-> Bachoter la veille fonctionne un peu pour le lendemain… mais presque tout est oublié une semaine plus tard.', array['On oublie vite après un apprentissage : c’est la courbe de l’oubli (Ebbinghaus).', 'Revoir à intervalles croissants consolide durablement.', 'Mieux vaut plusieurs courtes séances qu’une longue séance la veille.']::text[], 6),
+> Bachoter la veille fonctionne un peu pour le lendemain… mais presque tout est oublié une semaine plus tard.', array['On oublie vite après un apprentissage : c’est la courbe de l’oubli (Ebbinghaus).', 'Revoir à intervalles croissants consolide durablement.', 'Mieux vaut plusieurs courtes séances qu’une longue séance la veille.']::text[], 6),
   ('5c000007-0001-4000-8000-000000000003', '5c000007-0000-4000-8000-000000000000', 2, 'Organiser son travail', '## La technique Pomodoro
 
-1. Choisis **une seule tâche** précise (« faire les exercices 3 et 4 »).
+1. Choisis **une seule tâche** précise (« faire les exercices 3 et 4 »).
 2. Travaille **25 minutes** sans interruption.
 3. Fais une **pause de 5 minutes** (bouge, bois de l’eau).
 4. Après **4 sessions**, prends une **pause longue** de 15 à 30 minutes.
@@ -496,43 +496,43 @@ C’est exactement ce que fait la rubrique **Réviser** de KHN LEARN AI : chaque
 ## Protéger sa concentration
 
 - **Coupe les notifications** et éloigne le téléphone.
-- Évite le **multitâche** : passer d’une tâche à l’autre fait perdre du temps et de l’attention.
+- Évite le **multitâche** : passer d’une tâche à l’autre fait perdre du temps et de l’attention.
 - Fixe-toi un **objectif précis** pour chaque séance.
 
 ## Le sommeil, allié de la mémoire
 
-Pendant le sommeil, le cerveau **consolide** ce qui a été appris dans la journée. Réviser un peu chaque jour et bien dormir est plus efficace qu’une nuit blanche avant un examen.', array['Pomodoro : 25 minutes de travail concentré, puis 5 minutes de pause.', 'Après 4 sessions, une pause longue de 15 à 30 minutes.', 'Le multitâche nuit à la concentration ; le sommeil consolide la mémoire.']::text[], 6),
-  ('5c000008-0001-4000-8000-000000000001', '5c000008-0000-4000-8000-000000000000', 0, '1789 : la fin de l’Ancien Régime', '## Une société inégalitaire en crise
+Pendant le sommeil, le cerveau **consolide** ce qui a été appris dans la journée. Réviser un peu chaque jour et bien dormir est plus efficace qu’une nuit blanche avant un examen.', array['Pomodoro : 25 minutes de travail concentré, puis 5 minutes de pause.', 'Après 4 sessions, une pause longue de 15 à 30 minutes.', 'Le multitâche nuit à la concentration ; le sommeil consolide la mémoire.']::text[], 6),
+  ('5c000008-0001-4000-8000-000000000001', '5c000008-0000-4000-8000-000000000000', 0, '1789 : la fin de l’Ancien Régime', '## Une société inégalitaire en crise
 
-Sous l’Ancien Régime, la société est divisée en **trois ordres** : le **clergé**, la **noblesse** et le **tiers état** (plus de 95 % de la population). Les deux premiers ordres bénéficient de **privilèges**, notamment fiscaux.
+Sous l’Ancien Régime, la société est divisée en **trois ordres** : le **clergé**, la **noblesse** et le **tiers état** (plus de 95 % de la population). Les deux premiers ordres bénéficient de **privilèges**, notamment fiscaux.
 
 À la fin des années 1780, le royaume est confronté à une grave **crise financière** et à des difficultés économiques (mauvaises récoltes, pain cher).
 
 ## L’année 1789
 
-- **5 mai** : ouverture des **États généraux** à Versailles, convoqués par Louis XVI.
-- **20 juin** : **serment du Jeu de paume** ; les députés du tiers état, devenus Assemblée nationale, jurent de donner une constitution à la France.
-- **14 juillet** : **prise de la Bastille** à Paris, symbole de l’arbitraire royal.
-- **Nuit du 4 août** : l’Assemblée **abolit les privilèges**.
-- **26 août** : adoption de la **Déclaration des droits de l’homme et du citoyen** : « Les hommes naissent et demeurent libres et égaux en droits. »', array['Société d’ordres : clergé, noblesse, tiers état.', '14 juillet 1789 : prise de la Bastille.', '4 août 1789 : abolition des privilèges ; 26 août : Déclaration des droits de l’homme et du citoyen.']::text[], 8),
+- **5 mai** : ouverture des **États généraux** à Versailles, convoqués par Louis XVI.
+- **20 juin** : **serment du Jeu de paume** ; les députés du tiers état, devenus Assemblée nationale, jurent de donner une constitution à la France.
+- **14 juillet** : **prise de la Bastille** à Paris, symbole de l’arbitraire royal.
+- **Nuit du 4 août** : l’Assemblée **abolit les privilèges**.
+- **26 août** : adoption de la **Déclaration des droits de l’homme et du citoyen** : « Les hommes naissent et demeurent libres et égaux en droits. »', array['Société d’ordres : clergé, noblesse, tiers état.', '14 juillet 1789 : prise de la Bastille.', '4 août 1789 : abolition des privilèges ; 26 août : Déclaration des droits de l’homme et du citoyen.']::text[], 8),
   ('5c000008-0001-4000-8000-000000000002', '5c000008-0000-4000-8000-000000000000', 1, 'De la monarchie constitutionnelle à la République', '## Une monarchie constitutionnelle (1791-1792)
 
-La **Constitution de 1791** fait de la France une **monarchie constitutionnelle** : le roi partage le pouvoir avec une assemblée élue.
+La **Constitution de 1791** fait de la France une **monarchie constitutionnelle** : le roi partage le pouvoir avec une assemblée élue.
 
 En **juin 1791**, Louis XVI tente de fuir à l’étranger mais il est arrêté à **Varennes**. La confiance entre le roi et les révolutionnaires est rompue.
 
 ## La guerre et la chute de la monarchie
 
-- **Avril 1792** : la France déclare la guerre à l’Autriche.
-- **10 août 1792** : les Parisiens prennent le palais des Tuileries ; le roi est suspendu, la monarchie s’effondre.
-- **21-22 septembre 1792** : la nouvelle assemblée, la **Convention**, abolit la royauté ; la **République** est proclamée (début de l’an I).
+- **Avril 1792** : la France déclare la guerre à l’Autriche.
+- **10 août 1792** : les Parisiens prennent le palais des Tuileries ; le roi est suspendu, la monarchie s’effondre.
+- **21-22 septembre 1792** : la nouvelle assemblée, la **Convention**, abolit la royauté ; la **République** est proclamée (début de l’an I).
 
 ## La mort du roi
 
-Jugé par la Convention pour trahison, **Louis XVI** est guillotiné le **21 janvier 1793**.', array['1791 : première constitution écrite ; fuite du roi à Varennes.', '10 août 1792 : chute de la monarchie ; septembre 1792 : proclamation de la République.', '21 janvier 1793 : exécution de Louis XVI.']::text[], 7),
+Jugé par la Convention pour trahison, **Louis XVI** est guillotiné le **21 janvier 1793**.', array['1791 : première constitution écrite ; fuite du roi à Varennes.', '10 août 1792 : chute de la monarchie ; septembre 1792 : proclamation de la République.', '21 janvier 1793 : exécution de Louis XVI.']::text[], 7),
   ('5c000008-0001-4000-8000-000000000003', '5c000008-0000-4000-8000-000000000000', 2, 'La Terreur et la fin de la Révolution', '## La Terreur (1793-1794)
 
-Face aux guerres extérieures et aux révoltes intérieures (comme en Vendée), la Convention met en place un gouvernement d’exception. Le **Comité de salut public**, où **Robespierre** joue un rôle majeur, mène une politique de répression : c’est la **Terreur**. Des milliers de suspects sont exécutés.
+Face aux guerres extérieures et aux révoltes intérieures (comme en Vendée), la Convention met en place un gouvernement d’exception. Le **Comité de salut public**, où **Robespierre** joue un rôle majeur, mène une politique de répression : c’est la **Terreur**. Des milliers de suspects sont exécutés.
 
 Le **9 thermidor an II** (**27 juillet 1794**), Robespierre est renversé puis guillotiné.
 
@@ -542,56 +542,56 @@ Une nouvelle constitution confie le pouvoir exécutif à cinq **directeurs**. Le
 
 ## La fin de la Révolution
 
-Le **18 brumaire an VIII** (**9 novembre 1799**), le général **Napoléon Bonaparte** prend le pouvoir par un coup d’État : c’est le début du **Consulat**, et la fin de la période révolutionnaire.
+Le **18 brumaire an VIII** (**9 novembre 1799**), le général **Napoléon Bonaparte** prend le pouvoir par un coup d’État : c’est le début du **Consulat**, et la fin de la période révolutionnaire.
 
-> Héritages durables : souveraineté nationale, égalité devant la loi, droits de l’homme, abolition des privilèges.', array['1793-1794 : la Terreur, menée par le Comité de salut public (Robespierre).', '27 juillet 1794 (9 thermidor an II) : chute de Robespierre.', '1795-1799 : le Directoire ; 9 novembre 1799 (18 brumaire) : coup d’État de Bonaparte.']::text[], 7),
-  ('5c000009-0001-4000-8000-000000000001', '5c000009-0000-4000-8000-000000000000', 0, 'Une structure claire', '## L’objet : la première chose lue
+> Héritages durables : souveraineté nationale, égalité devant la loi, droits de l’homme, abolition des privilèges.', array['1793-1794 : la Terreur, menée par le Comité de salut public (Robespierre).', '27 juillet 1794 (9 thermidor an II) : chute de Robespierre.', '1795-1799 : le Directoire ; 9 novembre 1799 (18 brumaire) : coup d’État de Bonaparte.']::text[], 7),
+  ('5c000009-0001-4000-8000-000000000001', '5c000009-0000-4000-8000-000000000000', 0, 'Une structure claire', '## L’objet : la première chose lue
 
-Un bon objet permet de comprendre l’e-mail **sans l’ouvrir** :
+Un bon objet permet de comprendre l’e-mail **sans l’ouvrir** :
 
-- ❌ « Question » — ❌ « Urgent !!! »
-- ✅ « Validation du devis n° 2024-118 avant vendredi »
+- ❌ « Question » — ❌ « Urgent !!! »
+- ✅ « Validation du devis n° 2024-118 avant vendredi »
 
 ## Les éléments indispensables
 
-1. **Formule d’appel** : « Bonjour Madame Martin, »
-2. **Contexte** en une phrase : « Suite à notre réunion de mardi, … »
-3. **Message** : une idée par paragraphe court.
-4. **Action attendue** et **échéance** : « Pourriez-vous me confirmer votre accord d’ici jeudi 12 h ? »
-5. **Formule de politesse** : « Cordialement, » ou « Bien cordialement, »
-6. **Signature** : prénom, nom, fonction, coordonnées.
+1. **Formule d’appel** : « Bonjour Madame Martin, »
+2. **Contexte** en une phrase : « Suite à notre réunion de mardi, … »
+3. **Message** : une idée par paragraphe court.
+4. **Action attendue** et **échéance** : « Pourriez-vous me confirmer votre accord d’ici jeudi 12 h ? »
+5. **Formule de politesse** : « Cordialement, » ou « Bien cordialement, »
+6. **Signature** : prénom, nom, fonction, coordonnées.
 
-> Un e-mail = un sujet. Si tu as deux demandes différentes, envoie deux e-mails : ils seront plus faciles à traiter et à retrouver.', array['Un objet précis qui résume la demande.', 'Formule d’appel, message, action attendue, formule de politesse, signature.', 'Un e-mail = un sujet.']::text[], 6),
+> Un e-mail = un sujet. Si tu as deux demandes différentes, envoie deux e-mails : ils seront plus faciles à traiter et à retrouver.', array['Un objet précis qui résume la demande.', 'Formule d’appel, message, action attendue, formule de politesse, signature.', 'Un e-mail = un sujet.']::text[], 6),
   ('5c000009-0001-4000-8000-000000000002', '5c000009-0000-4000-8000-000000000000', 1, 'Le bon ton', '## Clair et courtois
 
 - Fais des **phrases courtes** et va à l’essentiel.
-- Préfère les **mots précis** aux formules vagues : « le rapport de 8 pages » plutôt que « le document ».
-- Reste **courtois**, même en cas de désaccord : l’écrit ne transmet ni le sourire ni l’intonation.
+- Préfère les **mots précis** aux formules vagues : « le rapport de 8 pages » plutôt que « le document ».
+- Reste **courtois**, même en cas de désaccord : l’écrit ne transmet ni le sourire ni l’intonation.
 
 ## Ce qu’il vaut mieux éviter
 
-- Les **MAJUSCULES** : elles sont perçues comme si l’on **criait**.
+- Les **MAJUSCULES** : elles sont perçues comme si l’on **criait**.
 - Les points d’exclamation en série, les émojis dans un contexte formel.
-- Les formules trop familières (« Salut », « Bisous », « À plus »).
+- Les formules trop familières (« Salut », « Bisous », « À plus »).
 
 ## Relire, toujours
 
-Avant d’envoyer, vérifie : le destinataire, l’objet, l’orthographe, les **pièces jointes** annoncées… et le ton. Un e-mail envoyé ne se rattrape pas.', array['Phrases courtes, vocabulaire précis, ton courtois.', 'Pas de majuscules pour insister : elles donnent l’impression de crier.', 'Toujours relire avant d’envoyer.']::text[], 5),
+Avant d’envoyer, vérifie : le destinataire, l’objet, l’orthographe, les **pièces jointes** annoncées… et le ton. Un e-mail envoyé ne se rattrape pas.', array['Phrases courtes, vocabulaire précis, ton courtois.', 'Pas de majuscules pour insister : elles donnent l’impression de crier.', 'Toujours relire avant d’envoyer.']::text[], 5),
   ('5c000009-0001-4000-8000-000000000003', '5c000009-0000-4000-8000-000000000000', 2, 'Destinataires et bonnes pratiques', '## À, Cc, Cci
 
-| Champ | Pour qui ? |
+| Champ | Pour qui ? |
 |---|---|
 | **À** | les personnes qui doivent **agir** ou répondre |
-| **Cc** (copie carbone) | les personnes à **informer** ; tout le monde voit qu’elles sont en copie |
+| **Cc** (copie carbone) | les personnes à **informer** ; tout le monde voit qu’elles sont en copie |
 | **Cci** (copie carbone invisible) | des destinataires **cachés** aux autres (utile pour un envoi groupé, afin de ne pas diffuser les adresses) |
 
-## Répondre à tous ?
+## Répondre à tous ?
 
-N’utilise « Répondre à tous » que si **chaque personne** est concernée par ta réponse.
+N’utilise « Répondre à tous » que si **chaque personne** est concernée par ta réponse.
 
 ## Exemple complet
 
-> **Objet :** Report de la réunion projet Alpha au 14 mars
+> **Objet :** Report de la réunion projet Alpha au 14 mars
 >
 > Bonjour à tous,
 >
@@ -600,84 +600,84 @@ N’utilise « Répondre à tous » que si **chaque personne** est concernée pa
 > Merci de me confirmer votre présence d’ici lundi.
 >
 > Cordialement,
-> Camille Durand — Cheffe de projet', array['À : les personnes qui doivent agir ; Cc : celles à informer ; Cci : copie cachée.', '« Répondre à tous » seulement si tous sont concernés.', 'Protéger les données personnelles et confidentielles.']::text[], 6)
+> Camille Durand — Cheffe de projet', array['À : les personnes qui doivent agir ; Cc : celles à informer ; Cci : copie cachée.', '« Répondre à tous » seulement si tous sont concernés.', 'Protéger les données personnelles et confidentielles.']::text[], 6)
 on conflict (id) do update set course_id = excluded.course_id, position = excluded.position, title = excluded.title,
   content = excluded.content, key_points = excluded.key_points, duration_minutes = excluded.duration_minutes;
 
 insert into public.questions (id, course_id, lesson_id, position, type, prompt, choices, answer, explanation, difficulty) values
-  ('5c000001-0002-4000-8000-000000000001', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans la fraction 3/7, quel nombre est le dénominateur ?', '["3","7","10","21"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Le dénominateur est le nombre du bas : il indique en combien de parts égales on partage l’unité (ici 7).', 1),
-  ('5c000001-0002-4000-8000-000000000002', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000001', 1, 'numeric', 'Combien font 3/4 de 20 ?', '[]'::jsonb, '{"kind":"numeric","value":15}'::jsonb, '20 ÷ 4 = 5, puis 5 × 3 = 15.', 1),
+  ('5c000001-0002-4000-8000-000000000001', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans la fraction 3/7, quel nombre est le dénominateur ?', '["3","7","10","21"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Le dénominateur est le nombre du bas : il indique en combien de parts égales on partage l’unité (ici 7).', 1),
+  ('5c000001-0002-4000-8000-000000000002', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000001', 1, 'numeric', 'Combien font 3/4 de 20 ?', '[]'::jsonb, '{"kind":"numeric","value":15}'::jsonb, '20 ÷ 4 = 5, puis 5 × 3 = 15.', 1),
   ('5c000001-0002-4000-8000-000000000003', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000001', 2, 'true_false', '2/4 et 1/2 sont deux fractions égales.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'En divisant le numérateur et le dénominateur de 2/4 par 2, on obtient 1/2.', 1),
-  ('5c000001-0002-4000-8000-000000000004', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 3, 'single_choice', 'Quelle est la forme irréductible de 12/18 ?', '["6/9","2/3","4/6","3/2"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '12 et 18 sont tous deux divisibles par 6 : 12/18 = 2/3, qui ne se simplifie plus. 6/9 et 4/6 sont égales mais pas irréductibles.', 2),
-  ('5c000001-0002-4000-8000-000000000005', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 4, 'multiple_choice', 'Quelles fractions sont égales à 3/4 ?', '["6/8","9/12","3/8","12/16"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,3]}'::jsonb, '6/8, 9/12 et 12/16 s’obtiennent en multipliant 3 et 4 par 2, 3 et 4. 3/8 vaut la moitié de 3/4.', 2),
-  ('5c000001-0002-4000-8000-000000000006', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 5, 'single_choice', 'Quelle est la plus grande de ces fractions ?', '["3/5","2/3","1/2","4/7"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'En valeurs décimales : 3/5 = 0,6 ; 2/3 ≈ 0,667 ; 1/2 = 0,5 ; 4/7 ≈ 0,571. La plus grande est 2/3.', 2),
-  ('5c000001-0002-4000-8000-000000000007', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000003', 6, 'numeric', 'Calcule 1/2 + 1/3. Donne le résultat sous forme de fraction (par exemple 4/7).', '[]'::jsonb, '{"kind":"numeric","value":0.8333333333333334,"tolerance":0.0005}'::jsonb, 'Même dénominateur 6 : 1/2 = 3/6 et 1/3 = 2/6, donc 3/6 + 2/6 = 5/6.', 2),
+  ('5c000001-0002-4000-8000-000000000004', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 3, 'single_choice', 'Quelle est la forme irréductible de 12/18 ?', '["6/9","2/3","4/6","3/2"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '12 et 18 sont tous deux divisibles par 6 : 12/18 = 2/3, qui ne se simplifie plus. 6/9 et 4/6 sont égales mais pas irréductibles.', 2),
+  ('5c000001-0002-4000-8000-000000000005', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 4, 'multiple_choice', 'Quelles fractions sont égales à 3/4 ?', '["6/8","9/12","3/8","12/16"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,3]}'::jsonb, '6/8, 9/12 et 12/16 s’obtiennent en multipliant 3 et 4 par 2, 3 et 4. 3/8 vaut la moitié de 3/4.', 2),
+  ('5c000001-0002-4000-8000-000000000006', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000002', 5, 'single_choice', 'Quelle est la plus grande de ces fractions ?', '["3/5","2/3","1/2","4/7"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'En valeurs décimales : 3/5 = 0,6 ; 2/3 ≈ 0,667 ; 1/2 = 0,5 ; 4/7 ≈ 0,571. La plus grande est 2/3.', 2),
+  ('5c000001-0002-4000-8000-000000000007', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000003', 6, 'numeric', 'Calcule 1/2 + 1/3. Donne le résultat sous forme de fraction (par exemple 4/7).', '[]'::jsonb, '{"kind":"numeric","value":0.8333333333333334,"tolerance":0.0005}'::jsonb, 'Même dénominateur 6 : 1/2 = 3/6 et 1/3 = 2/6, donc 3/6 + 2/6 = 5/6.', 2),
   ('5c000001-0002-4000-8000-000000000008', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000003', 7, 'numeric', 'Calcule 2/3 × 3/5. Donne une fraction simplifiée ou un nombre décimal.', '[]'::jsonb, '{"kind":"numeric","value":0.4,"tolerance":0.0005}'::jsonb, '2/3 × 3/5 = 6/15 = 2/5 = 0,4.', 2),
-  ('5c000001-0002-4000-8000-000000000009', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000003', 8, 'true_false', 'Pour additionner 1/4 et 1/6, il suffit d’additionner les numérateurs et les dénominateurs : on obtient 2/10.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'On n’additionne jamais les dénominateurs. 1/4 + 1/6 = 3/12 + 2/12 = 5/12.', 1),
-  ('5c000002-0002-4000-8000-000000000001', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans un triangle ABC rectangle en A, quel côté est l’hypoténuse ?', '["[AB]","[AC]","[BC]","Aucun des trois"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'L’hypoténuse est le côté opposé à l’angle droit. L’angle droit est en A, donc l’hypoténuse est [BC].', 1),
-  ('5c000002-0002-4000-8000-000000000002', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 1, 'true_false', 'L’hypoténuse est toujours le plus long côté d’un triangle rectangle.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Son carré est la somme des carrés des deux autres côtés : elle est donc plus longue que chacun d’eux.', 1),
-  ('5c000002-0002-4000-8000-000000000003', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 2, 'single_choice', 'Quelle égalité traduit le théorème de Pythagore pour un triangle EFG rectangle en F ?', '["EG² = EF² + FG²","EF² = EG² + FG²","FG² = EF² + EG²","EG = EF + FG"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'L’angle droit est en F : l’hypoténuse est [EG], donc EG² = EF² + FG².', 2),
-  ('5c000002-0002-4000-8000-000000000004', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 3, 'numeric', 'Les côtés de l’angle droit d’un triangle rectangle mesurent 6 cm et 8 cm. Combien mesure l’hypoténuse (en cm) ?', '[]'::jsonb, '{"kind":"numeric","value":10}'::jsonb, '6² + 8² = 36 + 64 = 100, et √100 = 10.', 1),
-  ('5c000002-0002-4000-8000-000000000005', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 4, 'numeric', 'L’hypoténuse mesure 13 cm et un côté de l’angle droit mesure 5 cm. Combien mesure l’autre côté (en cm) ?', '[]'::jsonb, '{"kind":"numeric","value":12}'::jsonb, '13² − 5² = 169 − 25 = 144, et √144 = 12.', 2),
-  ('5c000002-0002-4000-8000-000000000006', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 5, 'numeric', 'Quelle est la longueur de la diagonale d’un rectangle de 4 cm sur 7 cm ? Arrondis au dixième (en cm).', '[]'::jsonb, '{"kind":"numeric","value":8.1,"tolerance":0.05}'::jsonb, 'd² = 4² + 7² = 16 + 49 = 65, donc d = √65 ≈ 8,06, soit 8,1 cm au dixième.', 3),
+  ('5c000001-0002-4000-8000-000000000009', '5c000001-0000-4000-8000-000000000000', '5c000001-0001-4000-8000-000000000003', 8, 'true_false', 'Pour additionner 1/4 et 1/6, il suffit d’additionner les numérateurs et les dénominateurs : on obtient 2/10.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'On n’additionne jamais les dénominateurs. 1/4 + 1/6 = 3/12 + 2/12 = 5/12.', 1),
+  ('5c000002-0002-4000-8000-000000000001', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans un triangle ABC rectangle en A, quel côté est l’hypoténuse ?', '["[AB]","[AC]","[BC]","Aucun des trois"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'L’hypoténuse est le côté opposé à l’angle droit. L’angle droit est en A, donc l’hypoténuse est [BC].', 1),
+  ('5c000002-0002-4000-8000-000000000002', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 1, 'true_false', 'L’hypoténuse est toujours le plus long côté d’un triangle rectangle.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Son carré est la somme des carrés des deux autres côtés : elle est donc plus longue que chacun d’eux.', 1),
+  ('5c000002-0002-4000-8000-000000000003', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000001', 2, 'single_choice', 'Quelle égalité traduit le théorème de Pythagore pour un triangle EFG rectangle en F ?', '["EG² = EF² + FG²","EF² = EG² + FG²","FG² = EF² + EG²","EG = EF + FG"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'L’angle droit est en F : l’hypoténuse est [EG], donc EG² = EF² + FG².', 2),
+  ('5c000002-0002-4000-8000-000000000004', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 3, 'numeric', 'Les côtés de l’angle droit d’un triangle rectangle mesurent 6 cm et 8 cm. Combien mesure l’hypoténuse (en cm) ?', '[]'::jsonb, '{"kind":"numeric","value":10}'::jsonb, '6² + 8² = 36 + 64 = 100, et √100 = 10.', 1),
+  ('5c000002-0002-4000-8000-000000000005', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 4, 'numeric', 'L’hypoténuse mesure 13 cm et un côté de l’angle droit mesure 5 cm. Combien mesure l’autre côté (en cm) ?', '[]'::jsonb, '{"kind":"numeric","value":12}'::jsonb, '13² − 5² = 169 − 25 = 144, et √144 = 12.', 2),
+  ('5c000002-0002-4000-8000-000000000006', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000002', 5, 'numeric', 'Quelle est la longueur de la diagonale d’un rectangle de 4 cm sur 7 cm ? Arrondis au dixième (en cm).', '[]'::jsonb, '{"kind":"numeric","value":8.1,"tolerance":0.05}'::jsonb, 'd² = 4² + 7² = 16 + 49 = 65, donc d = √65 ≈ 8,06, soit 8,1 cm au dixième.', 3),
   ('5c000002-0002-4000-8000-000000000007', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000003', 6, 'true_false', 'Un triangle dont les côtés mesurent 5 cm, 6 cm et 8 cm est rectangle.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, '8² = 64 alors que 5² + 6² = 61. Comme 61 ≠ 64, le triangle n’est pas rectangle (contraposée).', 2),
-  ('5c000002-0002-4000-8000-000000000008', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000003', 7, 'single_choice', 'Pour démontrer qu’un triangle n’est PAS rectangle, on utilise :', '["la réciproque du théorème","la contraposée du théorème","le théorème de Thalès","la formule de l’aire"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'La contraposée dit : si l’égalité de Pythagore est fausse, alors le triangle n’est pas rectangle.', 2),
-  ('5c000003-0002-4000-8000-000000000001', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000001', 0, 'single_choice', 'Complète : « Mes sœurs sont ___ hier soir. »', '["arrivé","arrivés","arrivées","arriver"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'Avec être, on accorde avec le sujet « mes sœurs » : féminin pluriel, donc « arrivées ».', 1),
-  ('5c000003-0002-4000-8000-000000000002', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000001', 1, 'short_text', 'Corrige l’erreur dans « Ils sont venu. » Écris seulement le participe passé correct.', '[]'::jsonb, '{"kind":"short_text","accepted":["venus"],"strict":true}'::jsonb, 'Avec être, accord avec le sujet « ils » (masculin pluriel) : « venus ».', 1),
-  ('5c000003-0002-4000-8000-000000000003', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 2, 'true_false', 'Dans « Elles ont mangé des cerises », le participe passé « mangé » s’accorde avec « Elles ».', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'Avec avoir, le participe passé ne s’accorde jamais avec le sujet. Le COD « des cerises » est après le verbe : pas d’accord.', 1),
-  ('5c000003-0002-4000-8000-000000000004', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 3, 'single_choice', 'Complète : « Les lettres que j’ai ___ sont sur la table. »', '["écrit","écrite","écrits","écrites"]'::jsonb, '{"kind":"single_choice","index":3}'::jsonb, 'Le COD « que » (mis pour « les lettres ») est placé avant le verbe : accord au féminin pluriel, « écrites ».', 2),
-  ('5c000003-0002-4000-8000-000000000005', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 4, 'single_choice', 'Complète : « Cette robe, je l’ai ___ hier. »', '["acheté","achetée","achetés","acheter"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« l’ » remplace « cette robe » et se trouve avant le verbe : accord au féminin singulier.', 2),
-  ('5c000003-0002-4000-8000-000000000006', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 5, 'single_choice', 'Avec l’auxiliaire « avoir », le participe passé s’accorde avec :', '["le sujet","le COD placé avant le verbe","le COD placé après le verbe","jamais rien"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'C’est la règle de l’accord avec avoir : seulement avec un COD placé avant le verbe.', 1),
-  ('5c000003-0002-4000-8000-000000000007', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000003', 6, 'short_text', 'Écris le participe passé du verbe « prendre » au féminin singulier.', '[]'::jsonb, '{"kind":"short_text","accepted":["prise"],"strict":true}'::jsonb, 'Pris au masculin, prise au féminin : c’est le verbe idéal pour entendre l’accord.', 1),
-  ('5c000003-0002-4000-8000-000000000008', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000003', 7, 'multiple_choice', 'Quelles phrases sont correctement accordées ?', '["Les enfants sont sortis.","Les pommes que j’ai cueilli sont mûres.","Une fenêtre ouverte.","Nous avons chantées."]'::jsonb, '{"kind":"multiple_choice","indices":[0,2]}'::jsonb, '« sortis » s’accorde avec le sujet (être) ; « ouverte » avec le nom. Il faudrait « cueillies » (COD « que » avant) et « chanté » (avoir, pas de COD avant).', 3),
-  ('5c000004-0002-4000-8000-000000000001', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans quels éléments de la cellule végétale se déroule la photosynthèse ?', '["Le noyau","Les chloroplastes","Les mitochondries","La vacuole"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Les chloroplastes contiennent la chlorophylle qui capte l’énergie lumineuse.', 1),
-  ('5c000004-0002-4000-8000-000000000002', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 1, 'short_text', 'Quel pigment vert capte l’énergie de la lumière ?', '[]'::jsonb, '{"kind":"short_text","accepted":["chlorophylle","la chlorophylle"]}'::jsonb, 'La chlorophylle, présente dans les chloroplastes, donne aussi leur couleur verte aux feuilles.', 1),
-  ('5c000004-0002-4000-8000-000000000003', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 2, 'multiple_choice', 'Qu’utilise la plante pour réaliser la photosynthèse ?', '["La lumière","Le dioxyde de carbone","L’eau","Le dioxygène"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Lumière, CO₂ et eau sont les entrées. Le dioxygène est au contraire produit.', 2),
-  ('5c000004-0002-4000-8000-000000000004', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 3, 'single_choice', 'Quel gaz la photosynthèse rejette-t-elle ?', '["Le dioxygène","Le dioxyde de carbone","Le diazote","Le méthane"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Bilan : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Le dioxygène (O₂) est rejeté.', 1),
-  ('5c000004-0002-4000-8000-000000000005', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 4, 'single_choice', 'Quel sucre est directement produit par la photosynthèse ?', '["Le glucose","Le lactose","Le sel","L’urée"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Le glucose (C₆H₁₂O₆) est ensuite transformé en amidon ou en cellulose.', 1),
-  ('5c000004-0002-4000-8000-000000000006', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 5, 'numeric', 'Dans le bilan 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, combien de molécules de dioxygène sont produites ?', '[]'::jsonb, '{"kind":"numeric","value":6}'::jsonb, 'Le coefficient devant O₂ est 6.', 2),
+  ('5c000002-0002-4000-8000-000000000008', '5c000002-0000-4000-8000-000000000000', '5c000002-0001-4000-8000-000000000003', 7, 'single_choice', 'Pour démontrer qu’un triangle n’est PAS rectangle, on utilise :', '["la réciproque du théorème","la contraposée du théorème","le théorème de Thalès","la formule de l’aire"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'La contraposée dit : si l’égalité de Pythagore est fausse, alors le triangle n’est pas rectangle.', 2),
+  ('5c000003-0002-4000-8000-000000000001', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000001', 0, 'single_choice', 'Complète : « Mes sœurs sont ___ hier soir. »', '["arrivé","arrivés","arrivées","arriver"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'Avec être, on accorde avec le sujet « mes sœurs » : féminin pluriel, donc « arrivées ».', 1),
+  ('5c000003-0002-4000-8000-000000000002', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000001', 1, 'short_text', 'Corrige l’erreur dans « Ils sont venu. » Écris seulement le participe passé correct.', '[]'::jsonb, '{"kind":"short_text","accepted":["venus"],"strict":true}'::jsonb, 'Avec être, accord avec le sujet « ils » (masculin pluriel) : « venus ».', 1),
+  ('5c000003-0002-4000-8000-000000000003', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 2, 'true_false', 'Dans « Elles ont mangé des cerises », le participe passé « mangé » s’accorde avec « Elles ».', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'Avec avoir, le participe passé ne s’accorde jamais avec le sujet. Le COD « des cerises » est après le verbe : pas d’accord.', 1),
+  ('5c000003-0002-4000-8000-000000000004', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 3, 'single_choice', 'Complète : « Les lettres que j’ai ___ sont sur la table. »', '["écrit","écrite","écrits","écrites"]'::jsonb, '{"kind":"single_choice","index":3}'::jsonb, 'Le COD « que » (mis pour « les lettres ») est placé avant le verbe : accord au féminin pluriel, « écrites ».', 2),
+  ('5c000003-0002-4000-8000-000000000005', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 4, 'single_choice', 'Complète : « Cette robe, je l’ai ___ hier. »', '["acheté","achetée","achetés","acheter"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« l’ » remplace « cette robe » et se trouve avant le verbe : accord au féminin singulier.', 2),
+  ('5c000003-0002-4000-8000-000000000006', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000002', 5, 'single_choice', 'Avec l’auxiliaire « avoir », le participe passé s’accorde avec :', '["le sujet","le COD placé avant le verbe","le COD placé après le verbe","jamais rien"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'C’est la règle de l’accord avec avoir : seulement avec un COD placé avant le verbe.', 1),
+  ('5c000003-0002-4000-8000-000000000007', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000003', 6, 'short_text', 'Écris le participe passé du verbe « prendre » au féminin singulier.', '[]'::jsonb, '{"kind":"short_text","accepted":["prise"],"strict":true}'::jsonb, 'Pris au masculin, prise au féminin : c’est le verbe idéal pour entendre l’accord.', 1),
+  ('5c000003-0002-4000-8000-000000000008', '5c000003-0000-4000-8000-000000000000', '5c000003-0001-4000-8000-000000000003', 7, 'multiple_choice', 'Quelles phrases sont correctement accordées ?', '["Les enfants sont sortis.","Les pommes que j’ai cueilli sont mûres.","Une fenêtre ouverte.","Nous avons chantées."]'::jsonb, '{"kind":"multiple_choice","indices":[0,2]}'::jsonb, '« sortis » s’accorde avec le sujet (être) ; « ouverte » avec le nom. Il faudrait « cueillies » (COD « que » avant) et « chanté » (avoir, pas de COD avant).', 3),
+  ('5c000004-0002-4000-8000-000000000001', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 0, 'single_choice', 'Dans quels éléments de la cellule végétale se déroule la photosynthèse ?', '["Le noyau","Les chloroplastes","Les mitochondries","La vacuole"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Les chloroplastes contiennent la chlorophylle qui capte l’énergie lumineuse.', 1),
+  ('5c000004-0002-4000-8000-000000000002', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 1, 'short_text', 'Quel pigment vert capte l’énergie de la lumière ?', '[]'::jsonb, '{"kind":"short_text","accepted":["chlorophylle","la chlorophylle"]}'::jsonb, 'La chlorophylle, présente dans les chloroplastes, donne aussi leur couleur verte aux feuilles.', 1),
+  ('5c000004-0002-4000-8000-000000000003', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000001', 2, 'multiple_choice', 'Qu’utilise la plante pour réaliser la photosynthèse ?', '["La lumière","Le dioxyde de carbone","L’eau","Le dioxygène"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Lumière, CO₂ et eau sont les entrées. Le dioxygène est au contraire produit.', 2),
+  ('5c000004-0002-4000-8000-000000000004', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 3, 'single_choice', 'Quel gaz la photosynthèse rejette-t-elle ?', '["Le dioxygène","Le dioxyde de carbone","Le diazote","Le méthane"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Bilan : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂. Le dioxygène (O₂) est rejeté.', 1),
+  ('5c000004-0002-4000-8000-000000000005', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 4, 'single_choice', 'Quel sucre est directement produit par la photosynthèse ?', '["Le glucose","Le lactose","Le sel","L’urée"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Le glucose (C₆H₁₂O₆) est ensuite transformé en amidon ou en cellulose.', 1),
+  ('5c000004-0002-4000-8000-000000000006', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000002', 5, 'numeric', 'Dans le bilan 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂, combien de molécules de dioxygène sont produites ?', '[]'::jsonb, '{"kind":"numeric","value":6}'::jsonb, 'Le coefficient devant O₂ est 6.', 2),
   ('5c000004-0002-4000-8000-000000000007', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000003', 6, 'true_false', 'Les plantes ne respirent que la nuit.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'Elles respirent jour et nuit. Le jour, la photosynthèse, plus intense, masque la respiration.', 2),
   ('5c000004-0002-4000-8000-000000000008', '5c000004-0000-4000-8000-000000000000', '5c000004-0001-4000-8000-000000000003', 7, 'true_false', 'Une plante gardée plusieurs jours dans le noir complet ne peut pas réaliser la photosynthèse.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'La lumière est la source d’énergie indispensable à la photosynthèse.', 1),
-  ('5c000005-0002-4000-8000-000000000001', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 0, 'single_choice', 'She ___ to work every day.', '["go","goes","is going","going"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Habitude (every day) → présent simple ; 3e personne du singulier → « goes ».', 1),
-  ('5c000005-0002-4000-8000-000000000002', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 1, 'true_false', 'La phrase « He don’t like coffee » est correcte.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'À la 3e personne du singulier, on utilise « doesn’t » : He doesn’t like coffee.', 1),
-  ('5c000005-0002-4000-8000-000000000003', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 2, 'short_text', 'Complète avec un seul mot : « ___ you speak Spanish? »', '[]'::jsonb, '{"kind":"short_text","accepted":["Do"]}'::jsonb, 'Question au présent simple avec « you » → auxiliaire « Do ».', 1),
-  ('5c000005-0002-4000-8000-000000000004', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 3, 'single_choice', 'Look! It ___ .', '["rains","is raining","rain","raining"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« Look! » signale une action en cours → présent continu : is raining.', 1),
-  ('5c000005-0002-4000-8000-000000000005', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 4, 'single_choice', 'I ___ the answer.', '["know","am knowing","knows","knowing"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, '« know » est un verbe d’état : il s’emploie au présent simple.', 2),
-  ('5c000005-0002-4000-8000-000000000006', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 5, 'multiple_choice', 'Quels verbes sont des verbes d’état (rarement employés au présent continu) ?', '["know","like","run","want"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,3]}'::jsonb, 'know, like et want expriment un état. « run » est un verbe d’action.', 2),
-  ('5c000005-0002-4000-8000-000000000007', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000003', 6, 'short_text', 'Écris la forme en -ing du verbe « run ».', '[]'::jsonb, '{"kind":"short_text","accepted":["running"],"strict":true}'::jsonb, 'Verbe court terminé par consonne-voyelle-consonne : on double la consonne → running.', 2),
-  ('5c000005-0002-4000-8000-000000000008', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000003', 7, 'single_choice', 'Quelle phrase décrit une habitude ?', '["I usually walk to school.","I am walking to school now.","Look, I’m walking!","I’m walking at the moment."]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, '« usually » indique une habitude → présent simple.', 1),
-  ('5c000006-0002-4000-8000-000000000001', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 0, 'single_choice', 'Quel est le type de la valeur 3.5 en Python ?', '["int","float","str","bool"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Un nombre à virgule (écrit avec un point) est de type float.', 1),
-  ('5c000006-0002-4000-8000-000000000002', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 1, 'short_text', 'Qu’affiche l’instruction print(2 ** 3) ?', '[]'::jsonb, '{"kind":"short_text","accepted":["8"]}'::jsonb, '** est l’opérateur puissance : 2³ = 8.', 1),
-  ('5c000006-0002-4000-8000-000000000003', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 2, 'multiple_choice', 'Parmi ces valeurs, lesquelles sont de type str ?', '["\"42\"","42","''bonjour''","True"]'::jsonb, '{"kind":"multiple_choice","indices":[0,2]}'::jsonb, 'Tout ce qui est entre guillemets (simples ou doubles) est une chaîne. 42 est un int et True un bool.', 2),
-  ('5c000006-0002-4000-8000-000000000004', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000002', 3, 'single_choice', 'Quel opérateur teste l’égalité entre deux valeurs ?', '["=","==","===",":="]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '== compare ; = affecte une valeur à une variable.', 1),
+  ('5c000005-0002-4000-8000-000000000001', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 0, 'single_choice', 'She ___ to work every day.', '["go","goes","is going","going"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Habitude (every day) → présent simple ; 3e personne du singulier → « goes ».', 1),
+  ('5c000005-0002-4000-8000-000000000002', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 1, 'true_false', 'La phrase « He don’t like coffee » est correcte.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'À la 3e personne du singulier, on utilise « doesn’t » : He doesn’t like coffee.', 1),
+  ('5c000005-0002-4000-8000-000000000003', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000001', 2, 'short_text', 'Complète avec un seul mot : « ___ you speak Spanish? »', '[]'::jsonb, '{"kind":"short_text","accepted":["Do"]}'::jsonb, 'Question au présent simple avec « you » → auxiliaire « Do ».', 1),
+  ('5c000005-0002-4000-8000-000000000004', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 3, 'single_choice', 'Look! It ___ .', '["rains","is raining","rain","raining"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« Look! » signale une action en cours → présent continu : is raining.', 1),
+  ('5c000005-0002-4000-8000-000000000005', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 4, 'single_choice', 'I ___ the answer.', '["know","am knowing","knows","knowing"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, '« know » est un verbe d’état : il s’emploie au présent simple.', 2),
+  ('5c000005-0002-4000-8000-000000000006', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000002', 5, 'multiple_choice', 'Quels verbes sont des verbes d’état (rarement employés au présent continu) ?', '["know","like","run","want"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,3]}'::jsonb, 'know, like et want expriment un état. « run » est un verbe d’action.', 2),
+  ('5c000005-0002-4000-8000-000000000007', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000003', 6, 'short_text', 'Écris la forme en -ing du verbe « run ».', '[]'::jsonb, '{"kind":"short_text","accepted":["running"],"strict":true}'::jsonb, 'Verbe court terminé par consonne-voyelle-consonne : on double la consonne → running.', 2),
+  ('5c000005-0002-4000-8000-000000000008', '5c000005-0000-4000-8000-000000000000', '5c000005-0001-4000-8000-000000000003', 7, 'single_choice', 'Quelle phrase décrit une habitude ?', '["I usually walk to school.","I am walking to school now.","Look, I’m walking!","I’m walking at the moment."]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, '« usually » indique une habitude → présent simple.', 1),
+  ('5c000006-0002-4000-8000-000000000001', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 0, 'single_choice', 'Quel est le type de la valeur 3.5 en Python ?', '["int","float","str","bool"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Un nombre à virgule (écrit avec un point) est de type float.', 1),
+  ('5c000006-0002-4000-8000-000000000002', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 1, 'short_text', 'Qu’affiche l’instruction print(2 ** 3) ?', '[]'::jsonb, '{"kind":"short_text","accepted":["8"]}'::jsonb, '** est l’opérateur puissance : 2³ = 8.', 1),
+  ('5c000006-0002-4000-8000-000000000003', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000001', 2, 'multiple_choice', 'Parmi ces valeurs, lesquelles sont de type str ?', '["\"42\"","42","''bonjour''","True"]'::jsonb, '{"kind":"multiple_choice","indices":[0,2]}'::jsonb, 'Tout ce qui est entre guillemets (simples ou doubles) est une chaîne. 42 est un int et True un bool.', 2),
+  ('5c000006-0002-4000-8000-000000000004', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000002', 3, 'single_choice', 'Quel opérateur teste l’égalité entre deux valeurs ?', '["=","==","===",":="]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '== compare ; = affecte une valeur à une variable.', 1),
   ('5c000006-0002-4000-8000-000000000005', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000002', 4, 'true_false', 'En Python, l’indentation fait partie de la syntaxe.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Les blocs (if, for, while, def…) sont délimités par l’indentation.', 1),
-  ('5c000006-0002-4000-8000-000000000006', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 5, 'numeric', 'Combien de fois s’exécute le corps de la boucle « for i in range(5): » ?', '[]'::jsonb, '{"kind":"numeric","value":5}'::jsonb, 'range(5) produit 0, 1, 2, 3, 4 : cinq valeurs.', 1),
-  ('5c000006-0002-4000-8000-000000000007', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 6, 'single_choice', 'Quelles valeurs produit range(2, 6) ?', '["2, 3, 4, 5","2, 3, 4, 5, 6","3, 4, 5, 6","2 et 6"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Le début est inclus, la fin exclue.', 2),
-  ('5c000006-0002-4000-8000-000000000008', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 7, 'numeric', 'Que vaut total après ce code ? total = 0 puis, pour n dans range(1, 4) : total = total + n', '[]'::jsonb, '{"kind":"numeric","value":6}'::jsonb, 'n prend les valeurs 1, 2 et 3 : 0 + 1 + 2 + 3 = 6.', 2),
-  ('5c000007-0002-4000-8000-000000000001', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000001', 0, 'single_choice', 'Quelle méthode est la plus efficace pour mémoriser durablement ?', '["Relire plusieurs fois","Se tester régulièrement","Surligner tout le cours","Tout apprendre la veille"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Récupérer activement l’information (se tester) renforce le souvenir : c’est l’effet de test.', 1),
+  ('5c000006-0002-4000-8000-000000000006', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 5, 'numeric', 'Combien de fois s’exécute le corps de la boucle « for i in range(5): » ?', '[]'::jsonb, '{"kind":"numeric","value":5}'::jsonb, 'range(5) produit 0, 1, 2, 3, 4 : cinq valeurs.', 1),
+  ('5c000006-0002-4000-8000-000000000007', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 6, 'single_choice', 'Quelles valeurs produit range(2, 6) ?', '["2, 3, 4, 5","2, 3, 4, 5, 6","3, 4, 5, 6","2 et 6"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Le début est inclus, la fin exclue.', 2),
+  ('5c000006-0002-4000-8000-000000000008', '5c000006-0000-4000-8000-000000000000', '5c000006-0001-4000-8000-000000000003', 7, 'numeric', 'Que vaut total après ce code ? total = 0 puis, pour n dans range(1, 4) : total = total + n', '[]'::jsonb, '{"kind":"numeric","value":6}'::jsonb, 'n prend les valeurs 1, 2 et 3 : 0 + 1 + 2 + 3 = 6.', 2),
+  ('5c000007-0002-4000-8000-000000000001', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000001', 0, 'single_choice', 'Quelle méthode est la plus efficace pour mémoriser durablement ?', '["Relire plusieurs fois","Se tester régulièrement","Surligner tout le cours","Tout apprendre la veille"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Récupérer activement l’information (se tester) renforce le souvenir : c’est l’effet de test.', 1),
   ('5c000007-0002-4000-8000-000000000002', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000001', 1, 'true_false', 'Relire passivement son cours est aussi efficace que se tester.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'La relecture crée un sentiment de familiarité, mais se tester est nettement plus efficace pour retenir.', 1),
   ('5c000007-0002-4000-8000-000000000003', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000002', 2, 'true_false', 'Espacer ses révisions dans le temps aide à mieux retenir.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'C’est le principe de la répétition espacée.', 1),
-  ('5c000007-0002-4000-8000-000000000004', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000002', 3, 'single_choice', 'Qui a mis en évidence la « courbe de l’oubli » ?', '["Hermann Ebbinghaus","Jean Piaget","Marie Curie","Albert Einstein"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Hermann Ebbinghaus, psychologue allemand, a publié ses travaux sur la mémoire en 1885.', 2),
-  ('5c000007-0002-4000-8000-000000000005', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 4, 'numeric', 'Dans la technique Pomodoro classique, combien de minutes dure une session de travail ?', '[]'::jsonb, '{"kind":"numeric","value":25}'::jsonb, '25 minutes de travail, puis 5 minutes de pause.', 1),
-  ('5c000007-0002-4000-8000-000000000006', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 5, 'single_choice', 'Après 4 sessions Pomodoro, on prend :', '["une pause longue (15 à 30 minutes)","aucune pause","une pause d’une minute","une nuit de sommeil"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'La pause longue permet de récupérer avant un nouveau cycle.', 1),
-  ('5c000007-0002-4000-8000-000000000007', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 6, 'multiple_choice', 'Quelles pratiques favorisent la concentration ?', '["Couper les notifications","Faire plusieurs tâches à la fois","Se fixer un objectif précis","Faire des pauses régulières"]'::jsonb, '{"kind":"multiple_choice","indices":[0,2,3]}'::jsonb, 'Le multitâche disperse l’attention ; les trois autres pratiques la protègent.', 2),
+  ('5c000007-0002-4000-8000-000000000004', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000002', 3, 'single_choice', 'Qui a mis en évidence la « courbe de l’oubli » ?', '["Hermann Ebbinghaus","Jean Piaget","Marie Curie","Albert Einstein"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Hermann Ebbinghaus, psychologue allemand, a publié ses travaux sur la mémoire en 1885.', 2),
+  ('5c000007-0002-4000-8000-000000000005', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 4, 'numeric', 'Dans la technique Pomodoro classique, combien de minutes dure une session de travail ?', '[]'::jsonb, '{"kind":"numeric","value":25}'::jsonb, '25 minutes de travail, puis 5 minutes de pause.', 1),
+  ('5c000007-0002-4000-8000-000000000006', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 5, 'single_choice', 'Après 4 sessions Pomodoro, on prend :', '["une pause longue (15 à 30 minutes)","aucune pause","une pause d’une minute","une nuit de sommeil"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'La pause longue permet de récupérer avant un nouveau cycle.', 1),
+  ('5c000007-0002-4000-8000-000000000007', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 6, 'multiple_choice', 'Quelles pratiques favorisent la concentration ?', '["Couper les notifications","Faire plusieurs tâches à la fois","Se fixer un objectif précis","Faire des pauses régulières"]'::jsonb, '{"kind":"multiple_choice","indices":[0,2,3]}'::jsonb, 'Le multitâche disperse l’attention ; les trois autres pratiques la protègent.', 2),
   ('5c000007-0002-4000-8000-000000000008', '5c000007-0000-4000-8000-000000000000', '5c000007-0001-4000-8000-000000000003', 7, 'true_false', 'Le sommeil joue un rôle dans la consolidation de la mémoire.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Pendant le sommeil, le cerveau consolide les apprentissages de la journée.', 1),
-  ('5c000008-0002-4000-8000-000000000001', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 0, 'numeric', 'En quelle année a eu lieu la prise de la Bastille ?', '[]'::jsonb, '{"kind":"numeric","value":1789}'::jsonb, 'La Bastille est prise le 14 juillet 1789.', 1),
-  ('5c000008-0002-4000-8000-000000000002', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 1, 'multiple_choice', 'Quels étaient les trois ordres de la société d’Ancien Régime ?', '["Le clergé","La noblesse","Le tiers état","Les sans-culottes"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Clergé, noblesse et tiers état. Les sans-culottes sont des révolutionnaires parisiens, pas un ordre.', 1),
-  ('5c000008-0002-4000-8000-000000000003', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 2, 'single_choice', 'Quel texte est adopté le 26 août 1789 ?', '["Le Code civil","La Déclaration des droits de l’homme et du citoyen","La Constitution de 1958","L’édit de Nantes"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'La DDHC proclame notamment l’égalité en droits et la souveraineté de la nation.', 1),
+  ('5c000008-0002-4000-8000-000000000001', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 0, 'numeric', 'En quelle année a eu lieu la prise de la Bastille ?', '[]'::jsonb, '{"kind":"numeric","value":1789}'::jsonb, 'La Bastille est prise le 14 juillet 1789.', 1),
+  ('5c000008-0002-4000-8000-000000000002', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 1, 'multiple_choice', 'Quels étaient les trois ordres de la société d’Ancien Régime ?', '["Le clergé","La noblesse","Le tiers état","Les sans-culottes"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Clergé, noblesse et tiers état. Les sans-culottes sont des révolutionnaires parisiens, pas un ordre.', 1),
+  ('5c000008-0002-4000-8000-000000000003', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 2, 'single_choice', 'Quel texte est adopté le 26 août 1789 ?', '["Le Code civil","La Déclaration des droits de l’homme et du citoyen","La Constitution de 1958","L’édit de Nantes"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'La DDHC proclame notamment l’égalité en droits et la souveraineté de la nation.', 1),
   ('5c000008-0002-4000-8000-000000000004', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000001', 3, 'true_false', 'Pendant la nuit du 4 août 1789, l’Assemblée abolit les privilèges.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'C’est la fin juridique de la société d’ordres.', 1),
-  ('5c000008-0002-4000-8000-000000000005', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000002', 4, 'single_choice', 'Où Louis XVI est-il arrêté lors de sa fuite en juin 1791 ?', '["À Varennes","À Versailles","À Marseille","À Lyon"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'L’arrestation à Varennes ruine la confiance envers le roi.', 2),
-  ('5c000008-0002-4000-8000-000000000006', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000002', 5, 'numeric', 'En quelle année Louis XVI est-il exécuté ?', '[]'::jsonb, '{"kind":"numeric","value":1793}'::jsonb, 'Il est guillotiné le 21 janvier 1793.', 1),
+  ('5c000008-0002-4000-8000-000000000005', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000002', 4, 'single_choice', 'Où Louis XVI est-il arrêté lors de sa fuite en juin 1791 ?', '["À Varennes","À Versailles","À Marseille","À Lyon"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'L’arrestation à Varennes ruine la confiance envers le roi.', 2),
+  ('5c000008-0002-4000-8000-000000000006', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000002', 5, 'numeric', 'En quelle année Louis XVI est-il exécuté ?', '[]'::jsonb, '{"kind":"numeric","value":1793}'::jsonb, 'Il est guillotiné le 21 janvier 1793.', 1),
   ('5c000008-0002-4000-8000-000000000007', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000003', 6, 'true_false', 'La Terreur est une période de répression menée notamment par le Comité de salut public.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'De 1793 à 1794, sous l’influence de Robespierre.', 1),
-  ('5c000008-0002-4000-8000-000000000008', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000003', 7, 'single_choice', 'Qui met fin au Directoire par un coup d’État en 1799 ?', '["Robespierre","Napoléon Bonaparte","Danton","La Fayette"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Le coup d’État du 18 brumaire an VIII (9 novembre 1799) ouvre le Consulat.', 1),
-  ('5c000009-0002-4000-8000-000000000001', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 0, 'single_choice', 'Quel objet d’e-mail est le plus efficace ?', '["Question","Urgent !!!","Validation du devis n° 2024-118 avant vendredi","Bonjour"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'Il résume la demande et l’échéance : le destinataire sait quoi faire avant même d’ouvrir l’e-mail.', 1),
-  ('5c000009-0002-4000-8000-000000000002', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 1, 'multiple_choice', 'Quels éléments doivent figurer dans un e-mail professionnel ?', '["Un objet précis","Une formule d’appel","Une signature","Des émojis à chaque phrase"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Objet, formule d’appel et signature sont indispensables ; les émojis sont à éviter en contexte formel.', 1),
-  ('5c000009-0002-4000-8000-000000000003', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 2, 'true_false', 'Il vaut mieux traiter plusieurs sujets différents dans un même e-mail long.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'Un e-mail = un sujet : c’est plus facile à traiter, à transférer et à retrouver.', 1),
+  ('5c000008-0002-4000-8000-000000000008', '5c000008-0000-4000-8000-000000000000', '5c000008-0001-4000-8000-000000000003', 7, 'single_choice', 'Qui met fin au Directoire par un coup d’État en 1799 ?', '["Robespierre","Napoléon Bonaparte","Danton","La Fayette"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, 'Le coup d’État du 18 brumaire an VIII (9 novembre 1799) ouvre le Consulat.', 1),
+  ('5c000009-0002-4000-8000-000000000001', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 0, 'single_choice', 'Quel objet d’e-mail est le plus efficace ?', '["Question","Urgent !!!","Validation du devis n° 2024-118 avant vendredi","Bonjour"]'::jsonb, '{"kind":"single_choice","index":2}'::jsonb, 'Il résume la demande et l’échéance : le destinataire sait quoi faire avant même d’ouvrir l’e-mail.', 1),
+  ('5c000009-0002-4000-8000-000000000002', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 1, 'multiple_choice', 'Quels éléments doivent figurer dans un e-mail professionnel ?', '["Un objet précis","Une formule d’appel","Une signature","Des émojis à chaque phrase"]'::jsonb, '{"kind":"multiple_choice","indices":[0,1,2]}'::jsonb, 'Objet, formule d’appel et signature sont indispensables ; les émojis sont à éviter en contexte formel.', 1),
+  ('5c000009-0002-4000-8000-000000000003', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000001', 2, 'true_false', 'Il vaut mieux traiter plusieurs sujets différents dans un même e-mail long.', '[]'::jsonb, '{"kind":"true_false","value":false}'::jsonb, 'Un e-mail = un sujet : c’est plus facile à traiter, à transférer et à retrouver.', 1),
   ('5c000009-0002-4000-8000-000000000004', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000002', 3, 'true_false', 'Écrire tout en MAJUSCULES est perçu comme crier.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Les majuscules donnent une impression d’agressivité à l’écrit.', 1),
-  ('5c000009-0002-4000-8000-000000000005', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000002', 4, 'single_choice', 'Quelle formule convient pour conclure un e-mail adressé à un client ?', '["Bisous","Cordialement","À plus","Salut"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« Cordialement » (ou « Bien cordialement ») est la formule standard en contexte professionnel.', 1),
-  ('5c000009-0002-4000-8000-000000000006', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000003', 5, 'single_choice', 'À quoi sert le champ « Cci » ?', '["Mettre des destinataires en copie cachée","Ajouter une pièce jointe","Programmer l’envoi","Signer l’e-mail"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Les destinataires en Cci ne sont pas visibles des autres : utile pour protéger les adresses.', 1),
-  ('5c000009-0002-4000-8000-000000000007', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000003', 6, 'short_text', 'Quelle abréviation désigne la copie visible des autres destinataires ?', '[]'::jsonb, '{"kind":"short_text","accepted":["Cc"]}'::jsonb, 'Cc signifie « copie carbone » : tout le monde voit qui est en copie.', 2),
-  ('5c000009-0002-4000-8000-000000000008', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000002', 7, 'true_false', 'Il faut relire un e-mail (destinataires, pièces jointes, ton) avant de l’envoyer.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Un e-mail envoyé ne se rattrape pas : la relecture évite la plupart des erreurs.', 1)
+  ('5c000009-0002-4000-8000-000000000005', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000002', 4, 'single_choice', 'Quelle formule convient pour conclure un e-mail adressé à un client ?', '["Bisous","Cordialement","À plus","Salut"]'::jsonb, '{"kind":"single_choice","index":1}'::jsonb, '« Cordialement » (ou « Bien cordialement ») est la formule standard en contexte professionnel.', 1),
+  ('5c000009-0002-4000-8000-000000000006', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000003', 5, 'single_choice', 'À quoi sert le champ « Cci » ?', '["Mettre des destinataires en copie cachée","Ajouter une pièce jointe","Programmer l’envoi","Signer l’e-mail"]'::jsonb, '{"kind":"single_choice","index":0}'::jsonb, 'Les destinataires en Cci ne sont pas visibles des autres : utile pour protéger les adresses.', 1),
+  ('5c000009-0002-4000-8000-000000000007', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000003', 6, 'short_text', 'Quelle abréviation désigne la copie visible des autres destinataires ?', '[]'::jsonb, '{"kind":"short_text","accepted":["Cc"]}'::jsonb, 'Cc signifie « copie carbone » : tout le monde voit qui est en copie.', 2),
+  ('5c000009-0002-4000-8000-000000000008', '5c000009-0000-4000-8000-000000000000', '5c000009-0001-4000-8000-000000000002', 7, 'true_false', 'Il faut relire un e-mail (destinataires, pièces jointes, ton) avant de l’envoyer.', '[]'::jsonb, '{"kind":"true_false","value":true}'::jsonb, 'Un e-mail envoyé ne se rattrape pas : la relecture évite la plupart des erreurs.', 1)
 on conflict (id) do update set course_id = excluded.course_id, lesson_id = excluded.lesson_id, position = excluded.position,
   type = excluded.type, prompt = excluded.prompt, choices = excluded.choices, answer = excluded.answer,
   explanation = excluded.explanation, difficulty = excluded.difficulty;

@@ -1,3 +1,5 @@
+import { frenchSpacing } from '@/lib/typography';
+
 import en from '../locales/en';
 import fr from '../locales/fr';
 
@@ -38,6 +40,13 @@ describe('i18n catalogues', () => {
   it('have no empty strings', () => {
     const empty = [...frKeys, ...enKeys].filter(([, v]) => typeof v === 'string' && v.trim() === '');
     expect(empty.map(([k]) => k)).toEqual([]);
+  });
+
+  it('French strings keep ; : ! ? » on the line of their word (no-break spaces)', () => {
+    const loose = [...frKeys]
+      .flatMap(([k, v]) => (typeof v === 'string' ? [[k, v] as const] : v.map((s, i) => [`${k}.${i}`, s] as const)))
+      .filter(([, v]) => frenchSpacing(v) !== v);
+    expect(loose.map(([k]) => k)).toEqual([]);
   });
 
   it('keep array lengths aligned', () => {

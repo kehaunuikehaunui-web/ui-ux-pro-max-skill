@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { CourseSchema, SUBJECT_IDS } from '@shared/contracts';
 
 import { gradeQuestion } from '@/domain/quiz';
+import { frenchSpacing } from '@/lib/typography';
 
 import { STARTER_COURSES, STARTER_SUBJECTS } from '../starter';
 import { SEED_BEGIN, SEED_END, starterSeedSql } from '../starter/seed-sql';
@@ -62,6 +63,18 @@ describe('starter content', () => {
         expect({ id: q.id, correct: gradeQuestion(q, response as never).correct }).toEqual({ id: q.id, correct: true });
       }
     }
+  });
+
+  it('keeps ; : ! ? » on the line of their word outside code (no-break spaces)', () => {
+    const texts = (value: unknown): string[] =>
+      typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [];
+    const loose = STARTER_COURSES.flatMap((c) =>
+      texts(c)
+        .map((s) => s.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, ''))
+        .filter((s) => frenchSpacing(s) !== s)
+        .map((s) => `${c.title}: ${s.slice(0, 60)}`),
+    );
+    expect(loose).toEqual([]);
   });
 
   it('covers every subject with the same metadata as the database seed', () => {

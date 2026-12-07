@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 
 import { parseMarkdown, type Inline } from '@/lib/markdown';
+import { frenchSpacing } from '@/lib/typography';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fontFamily, radii, spacing } from '@/theme/tokens';
 
@@ -24,7 +25,7 @@ function Inlines({ inlines }: { inlines: Inline[] }) {
             s.code && { fontFamily: 'monospace', backgroundColor: colors.surfaceMuted, color: colors.primaryText },
           ]}
         >
-          {s.text}
+          {s.code ? s.text : frenchSpacing(s.text)}
         </RNText>
       ))}
     </>
