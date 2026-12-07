@@ -120,7 +120,8 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   card: { flexBasis: '47%', flexGrow: 1, minWidth: 150, gap: spacing.sm, minHeight: 150 },
   locked: { opacity: 0.6 },
-  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: spacing.sm },
+  // Wraps so the lock pill drops under the icon when a half-width card has no room for both.
+  cardTop: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: spacing.sm },
   agents: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   agentsButton: { marginTop: spacing.md },
   flex: { flex: 1 },
