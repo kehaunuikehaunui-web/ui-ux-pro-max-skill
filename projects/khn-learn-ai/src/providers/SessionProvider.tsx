@@ -6,6 +6,7 @@ import { getDb } from '@/db/client';
 import { GUEST_OWNER, listLearners, updateLearnerLocal } from '@/db/people';
 import { rekeyLearner } from '@/db/sync';
 import type { Learner } from '@/db/types';
+import { onReconnect } from '@/lib/network';
 import { queryClient, qk } from '@/lib/query';
 import { supabase } from '@/lib/supabase';
 import { refreshCatalogue, refreshStaleDownloads } from '@/services/catalogue';
@@ -123,7 +124,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
     [],
   );
 
-  // 3. Catalogue + background sync (start, foreground, every few minutes).
+  // 3. Catalogue + background sync (start, foreground, back online, every few minutes).
   useEffect(() => {
     if (status === 'loading') return;
     const refresh = () => {
@@ -136,11 +137,13 @@ export function SessionProvider({ children }: PropsWithChildren) {
     const sub = AppState.addEventListener('change', (state) => {
       if (state === 'active') refresh();
     });
+    const stopReconnect = onReconnect(refresh);
     const interval = setInterval(() => {
       if (AppState.currentState === 'active' && status === 'signedIn') void syncNow();
     }, SYNC_INTERVAL_MS);
     return () => {
       sub.remove();
+      stopReconnect();
       clearInterval(interval);
     };
   }, [status]);

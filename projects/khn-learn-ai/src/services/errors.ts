@@ -20,6 +20,7 @@ const CODE_TO_KEY = {
   not_found: 'errors.notFound',
   forbidden: 'errors.permissionDenied',
   rate_limited: 'errors.rateLimited',
+  email_rate_limited: 'errors.emailRateLimited',
   ai_not_configured: 'errors.aiNotConfigured',
   account_required: 'errors.aiAccountRequired',
   refused: 'errors.aiRefused',

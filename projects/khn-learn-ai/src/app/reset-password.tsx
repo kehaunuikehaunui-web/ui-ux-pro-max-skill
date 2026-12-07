@@ -55,9 +55,9 @@ export default function ResetPasswordScreen() {
       insetTop
       footer={
         done ? (
-          <Button label={t('common.continue')} size="lg" fullWidth onPress={() => router.replace('/')} />
+          <Button label={t('common.continue')} size="lg" fullWidth onPress={() => router.replace('/')} testID="reset-continue" />
         ) : (
-          <Button label={t('auth.resetPassword')} size="lg" fullWidth loading={loading} disabled={!ready} onPress={submit} />
+          <Button label={t('auth.resetPassword')} size="lg" fullWidth loading={loading} disabled={!ready} onPress={submit} testID="reset-submit" />
         )
       }
     >
@@ -79,6 +79,7 @@ export default function ResetPasswordScreen() {
           hideLabel={t('auth.hidePassword')}
           autoComplete="new-password"
           textContentType="newPassword"
+          testID="reset-password"
         />
       )}
     </Screen>

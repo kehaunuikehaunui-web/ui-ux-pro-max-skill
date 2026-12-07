@@ -45,7 +45,7 @@ export async function sendPasswordReset(email: string): Promise<void> {
   });
   // Same answer whether or not the address exists (no account enumeration).
   if (error && !/rate limit/i.test(error.message)) return;
-  if (error) throw new AppError('rate_limited');
+  if (error) throw new AppError('email_rate_limited');
 }
 
 /** Opens the recovery session carried by a password-reset link. */

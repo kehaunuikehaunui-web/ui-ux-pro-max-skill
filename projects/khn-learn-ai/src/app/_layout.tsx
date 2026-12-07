@@ -30,11 +30,30 @@ import { AppThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
-export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
-  const { t } = useTranslation();
-  console.error('[app] render error', error);
+/**
+ * expo-router renders this boundary around RootLayout, i.e. outside the
+ * providers RootLayout sets up: it brings its own, or the themed error screen
+ * would itself throw and leave a blank app.
+ */
+export function ErrorBoundary(props: ErrorBoundaryProps) {
   return (
-    <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}>
+    <SafeAreaProvider>
+      <AppThemeProvider>
+        <RenderError {...props} />
+      </AppThemeProvider>
+    </SafeAreaProvider>
+  );
+}
+
+function RenderError({ error, retry }: ErrorBoundaryProps) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  useEffect(() => {
+    console.error('[app] render error', error);
+    void SplashScreen.hideAsync().catch(() => undefined);
+  }, [error]);
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
       <ErrorState title={t('errors.generic')} message={t('errors.generic')} retryLabel={t('common.retry')} onRetry={retry} />
     </View>
   );

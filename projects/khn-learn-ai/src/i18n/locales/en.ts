@@ -50,6 +50,7 @@ const en: TranslationShape = {
     notFound: 'Item not found.',
     permissionDenied: 'You are not allowed to do this.',
     rateLimited: 'Daily limit reached. Come back tomorrow.',
+    emailRateLimited: 'Too many e-mail requests in a short time. Please try again a little later.',
     aiNotConfigured:
       'AI assistants are not enabled on this server yet: the administrator must add the Anthropic API key to the Supabase secrets.',
     aiOffline: 'AI assistants need an Internet connection.',

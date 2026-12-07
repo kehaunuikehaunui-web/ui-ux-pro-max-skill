@@ -75,6 +75,8 @@ export async function refreshCatalogue(): Promise<boolean> {
   await upsertCatalogue(db, summaries);
   await pruneCatalogue(db, summaries.filter((s) => s.source === 'official').map((s) => s.id));
   void queryClient.invalidateQueries({ queryKey: ['courses'] });
+  // An open course screen (deep link, or opened before this sync) picks up a course just published or edited.
+  void queryClient.invalidateQueries({ queryKey: ['course'] });
   void queryClient.invalidateQueries({ queryKey: ['subjects'] });
   return true;
 }

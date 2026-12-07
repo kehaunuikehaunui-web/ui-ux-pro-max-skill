@@ -32,7 +32,7 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <Screen footer={sent ? null : <Button label={t('auth.resetPassword')} size="lg" fullWidth loading={loading} onPress={submit} />}>
+    <Screen footer={sent ? null : <Button label={t('auth.resetPassword')} size="lg" fullWidth loading={loading} onPress={submit} testID="forgot-submit" />}>
       <Text variant="title1" accessibilityRole="header">
         {t('auth.resetPassword')}
       </Text>
@@ -50,6 +50,7 @@ export default function ForgotPasswordScreen() {
           keyboardType="email-address"
           icon="mail-outline"
           onSubmitEditing={submit}
+          testID="forgot-email"
         />
       )}
     </Screen>

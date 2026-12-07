@@ -52,6 +52,7 @@ const fr = {
     notFound: 'Élément introuvable.',
     permissionDenied: 'Vous n’avez pas l’autorisation d’effectuer cette action.',
     rateLimited: 'Limite quotidienne atteinte. Revenez demain.',
+    emailRateLimited: 'Trop de demandes d’e-mail en peu de temps. Réessayez un peu plus tard.',
     aiNotConfigured:
       'Les assistants IA ne sont pas encore activés sur ce serveur : l’administrateur doit ajouter la clé API Anthropic aux secrets Supabase.',
     aiOffline: 'Les assistants IA nécessitent une connexion Internet.',
