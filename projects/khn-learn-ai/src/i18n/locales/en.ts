@@ -533,7 +533,7 @@ const en: TranslationShape = {
     days_one: '{{count}} day',
     days_other: '{{count}} days',
     signIn: 'Sign in or create an account',
-    family: 'Family',
+    account: 'Account',
     learning: 'Learning',
   },
   badges: {

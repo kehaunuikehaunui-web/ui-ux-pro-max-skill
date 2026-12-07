@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { Platform, Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { useSettings } from '@/stores/settings';
@@ -32,10 +32,16 @@ export function PressableScale({
   const hapticsEnabled = useSettings((s) => s.haptics);
   const pressed = useSharedValue(0);
 
-  const animatedStyle = useAnimatedStyle(() => ({
-    opacity: 1 - pressed.value * 0.12,
-    transform: [{ scale: reduceMotion ? 1 : 1 - pressed.value * (1 - pressedScale) }],
-  }));
+  // The press feedback dims from the caller's own opacity (a disabled button stays dimmed).
+  const flatOpacity = StyleSheet.flatten(style)?.opacity;
+  const baseOpacity = typeof flatOpacity === 'number' ? flatOpacity : 1;
+  const animatedStyle = useAnimatedStyle(
+    () => ({
+      opacity: baseOpacity * (1 - pressed.value * 0.12),
+      transform: [{ scale: reduceMotion ? 1 : 1 - pressed.value * (1 - pressedScale) }],
+    }),
+    [baseOpacity, reduceMotion, pressedScale],
+  );
 
   return (
     <AnimatedPressable

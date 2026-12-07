@@ -539,7 +539,7 @@ const fr = {
     days_one: '{{count}} jour',
     days_other: '{{count}} jours',
     signIn: 'Se connecter ou créer un compte',
-    family: 'Famille',
+    account: 'Compte',
     learning: 'Apprentissage',
   },
   badges: {

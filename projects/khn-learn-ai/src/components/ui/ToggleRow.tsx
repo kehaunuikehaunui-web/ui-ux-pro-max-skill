@@ -1,4 +1,4 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { Platform, StyleSheet, Switch, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing, touchTarget } from '@/theme/tokens';
@@ -36,6 +36,8 @@ export function ToggleRow({ label, description, value, onValueChange, disabled, 
         trackColor={{ false: colors.borderStrong, true: colors.primary }}
         thumbColor={colors.surface}
         ios_backgroundColor={colors.borderStrong}
+        // react-native-web colours the "on" thumb separately (teal by default).
+        {...(Platform.OS === 'web' ? ({ activeThumbColor: colors.surface } as object) : {})}
       />
     </View>
   );

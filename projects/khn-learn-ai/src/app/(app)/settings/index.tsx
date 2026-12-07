@@ -3,7 +3,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Banner, Button, Card, Chip, ListItem, Screen, SectionHeader, SegmentedControl, Text, ToggleRow } from '@/components/ui';
 import { getDb } from '@/db/client';
@@ -147,7 +147,7 @@ export default function SettingsScreen() {
               { value: 'en', label: 'English' },
             ]}
           />
-          <ToggleRow label={t('settings.haptics')} value={haptics} onValueChange={setHaptics} />
+          {Platform.OS !== 'web' ? <ToggleRow label={t('settings.haptics')} value={haptics} onValueChange={setHaptics} /> : null}
         </View>
       </Card>
 

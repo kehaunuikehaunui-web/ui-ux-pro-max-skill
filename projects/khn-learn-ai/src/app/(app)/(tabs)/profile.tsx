@@ -104,7 +104,7 @@ export default function ProfileScreen() {
         </Card>
       ) : (
         <>
-          <SectionHeader title={t('profile.family')} />
+          <SectionHeader title={t('profile.account')} />
           <Card padding="none">
             {!isGuest ? (
               <ListItem

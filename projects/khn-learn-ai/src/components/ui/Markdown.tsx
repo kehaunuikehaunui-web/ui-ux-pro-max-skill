@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Text as RNText, View } from 'react-native';
 
 import { parseMarkdown, type Inline } from '@/lib/markdown';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -7,23 +7,25 @@ import { fontFamily, radii, spacing } from '@/theme/tokens';
 
 import { Text } from './Text';
 
+/**
+ * Plain nested spans: they inherit the size, weight and colour of the block around them
+ * (heading, quote, table header), and only add emphasis or code styling.
+ */
 function Inlines({ inlines }: { inlines: Inline[] }) {
   const { colors } = useTheme();
   return (
     <>
       {inlines.map((s, k) => (
-        <Text
+        <RNText
           key={k}
-          variant="body"
           style={[
             s.bold && { fontFamily: fontFamily.bold },
             s.italic && { fontStyle: 'italic' },
-            s.bold && s.italic && { fontFamily: fontFamily.bold, fontStyle: 'italic' },
             s.code && { fontFamily: 'monospace', backgroundColor: colors.surfaceMuted, color: colors.primaryText },
           ]}
         >
           {s.text}
-        </Text>
+        </RNText>
       ))}
     </>
   );
@@ -40,7 +42,13 @@ export function Markdown({ source, compact = false }: { source: string; compact?
         switch (b.type) {
           case 'heading':
             return (
-              <Text key={i} variant={b.level === 1 ? 'title2' : b.level === 2 ? 'title3' : 'bodyStrong'} selectable style={{ marginTop: i > 0 ? spacing.sm : 0 }}>
+              <Text
+                key={i}
+                variant={b.level === 1 ? 'title2' : b.level === 2 ? 'title3' : 'bodyStrong'}
+                accessibilityRole="header"
+                selectable
+                style={{ marginTop: i > 0 ? spacing.sm : 0 }}
+              >
                 <Inlines inlines={b.inlines} />
               </Text>
             );

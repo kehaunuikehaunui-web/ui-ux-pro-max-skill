@@ -31,7 +31,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
             accessibilityLabel={o.label}
             style={[styles.segment, selected && { backgroundColor: colors.surface, borderColor: colors.border }]}
           >
-            <Text variant="callout" color={selected ? 'text' : 'textSecondary'} numberOfLines={1}>
+            <Text variant="callout" color={selected ? 'text' : 'textSecondary'} align="center">
               {o.label}
             </Text>
           </PressableScale>
@@ -41,15 +41,18 @@ export function SegmentedControl<T extends string>({ options, value, onChange, a
   );
 }
 
+// Segments share one row when the labels fit and wrap to another row when they do not
+// (long translations, large text): a label is never truncated or cut mid-word.
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', borderRadius: radii.md, padding: spacing.xs, gap: spacing.xs },
+  track: { flexDirection: 'row', flexWrap: 'wrap', borderRadius: radii.md, padding: spacing.xs, gap: spacing.xs },
   segment: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 'auto',
     minHeight: 40,
     borderRadius: radii.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: spacing.xs,
     borderWidth: 1,
     borderColor: 'transparent',
   },

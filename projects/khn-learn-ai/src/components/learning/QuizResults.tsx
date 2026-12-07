@@ -51,11 +51,11 @@ export function QuizResults({ questions, result, reward, showGrade20, onRetry, o
 
       <View style={styles.actions}>
         {mistakes.length > 0 ? (
-          <Button label={t('quiz.reviewMistakes')} variant="secondary" icon="eye-outline" onPress={() => setShowMistakes(!showMistakes)} />
+          <Button label={t('quiz.reviewMistakes')} variant="secondary" icon="eye-outline" onPress={() => setShowMistakes(!showMistakes)} fullWidth />
         ) : null}
-        {mistakes.length > 0 && onAiCorrection ? <Button label={t('quiz.aiCorrection')} variant="soft" icon="sparkles-outline" onPress={onAiCorrection} /> : null}
-        {onRetry ? <Button label={t('quiz.retry')} variant="secondary" icon="refresh" onPress={onRetry} /> : null}
-        <Button label={t('common.done')} onPress={onDone} testID="quiz-done" />
+        {mistakes.length > 0 && onAiCorrection ? <Button label={t('quiz.aiCorrection')} variant="soft" icon="sparkles-outline" onPress={onAiCorrection} fullWidth /> : null}
+        {onRetry ? <Button label={t('quiz.retry')} variant="secondary" icon="refresh" onPress={onRetry} fullWidth /> : null}
+        <Button label={t('common.done')} onPress={onDone} testID="quiz-done" fullWidth />
       </View>
 
       {showMistakes
