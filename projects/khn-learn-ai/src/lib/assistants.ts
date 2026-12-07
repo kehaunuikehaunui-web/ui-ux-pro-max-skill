@@ -17,11 +17,40 @@ export const ASSISTANT_META: Record<AssistantId, { icon: IconName; tone: ToneKey
 };
 
 export type AssistantAccess = 'ok' | 'guest' | 'disabled' | 'ai_disabled' | 'not_allowed';
+export type ToolAccess = AssistantAccess | 'feature_disabled';
+/** Parental switches that apply to a whole feature rather than to one assistant. */
+export type ToolFeature = 'course' | 'upload';
 
 /**
- * Mirrors the gateway's checks so the app can explain *before* sending why an
- * assistant is unavailable. The server remains the authority (fail-closed).
+ * Mirrors the gateway's checks so the app can explain *before* sending why a
+ * tool is unavailable. The server remains the authority (fail-closed).
  */
+export function toolAccess(input: {
+  /** Assistants that run the tool (course creation: the agents involved). */
+  assistants: AssistantId[];
+  feature?: ToolFeature;
+  isGuest: boolean;
+  isChild: boolean;
+  controls: ParentalControls | null | undefined;
+  /** `assistants_config.enabled` per assistant; missing when unknown (offline). */
+  status?: Partial<Record<string, boolean>>;
+}): ToolAccess {
+  if (input.isGuest) return 'guest';
+  if (input.assistants.some((id) => input.status?.[id] === false)) return 'disabled';
+  if (input.isChild) {
+    const c = input.controls;
+    if (!c || !c.aiEnabled) return 'ai_disabled';
+    if (input.feature === 'course') {
+      // Course agents are governed by their own switch, not by the assistant allow-list.
+      if (!c.courseGenerationEnabled) return 'feature_disabled';
+    } else if (!input.assistants.every((id) => c.allowedAssistants.includes(id))) {
+      return 'not_allowed';
+    }
+    if (input.feature === 'upload' && !c.imageUploadEnabled) return 'feature_disabled';
+  }
+  return 'ok';
+}
+
 export function assistantAccess(input: {
   id: AssistantId;
   isGuest: boolean;
@@ -30,13 +59,13 @@ export function assistantAccess(input: {
   /** From `assistants_config`; undefined when unknown (offline). */
   enabledOnServer?: boolean;
 }): AssistantAccess {
-  if (input.isGuest) return 'guest';
-  if (input.enabledOnServer === false) return 'disabled';
-  if (input.isChild) {
-    if (!input.controls || !input.controls.aiEnabled) return 'ai_disabled';
-    if (!input.controls.allowedAssistants.includes(input.id)) return 'not_allowed';
-  }
-  return 'ok';
+  return toolAccess({
+    assistants: [input.id],
+    isGuest: input.isGuest,
+    isChild: input.isChild,
+    controls: input.controls,
+    status: input.enabledOnServer === undefined ? undefined : { [input.id]: input.enabledOnServer },
+  }) as AssistantAccess;
 }
 
 /** True when a child profile may attach files (images, PDF, text). */

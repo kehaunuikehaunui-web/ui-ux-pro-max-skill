@@ -1,7 +1,7 @@
-import type { Question } from '@shared/contracts';
+import type { Course, Question } from '@shared/contracts';
 
 import { getDb } from '@/db/client';
-import { listCourses } from '@/db/content';
+import { listCourses, saveCourse } from '@/db/content';
 import {
   addXp,
   averageQuizPercent,
@@ -33,7 +33,7 @@ import {
 } from '@/domain/gamification';
 import { computeQuizResult, type QuizResponse, type QuizResult } from '@/domain/quiz';
 import type { SrsGrade } from '@/domain/srs';
-import { invalidateLearning } from '@/lib/query';
+import { invalidateLearning, queryClient } from '@/lib/query';
 
 import { scheduleSync } from './sync';
 
@@ -81,11 +81,13 @@ export type QuizSubmission = {
   questions: Question[];
   responses: Record<string, QuizResponse | undefined>;
   durationSeconds: number;
+  /** Points per question id (mock exams). */
+  weights?: Record<string, number>;
 };
 
 export async function finishQuiz(learner: Learner, s: QuizSubmission): Promise<{ result: QuizResult; attempt: QuizAttempt; reward: Reward }> {
   const db = getDb();
-  const result = computeQuizResult(s.questions, s.responses);
+  const result = computeQuizResult(s.questions, s.responses, s.weights);
   const attempt = await recordAttempt(db, {
     learnerId: learner.id,
     courseId: s.courseId,
@@ -103,6 +105,15 @@ export async function finishQuiz(learner: Learner, s: QuizSubmission): Promise<{
   const already = s.mode === 'exam' ? 0 : await xpEarnedToday(db, learner.id, reason, ref);
   const xp = await addXp(db, learner.id, Math.max(0, target - already), reason, ref);
   return { result, attempt, reward: await afterActivity(learner, xp) };
+}
+
+/** Stores a course created by the AI agents on the device (offline access) and rewards the learner. */
+export async function storeAiCourse(learner: Learner, course: Course): Promise<Reward> {
+  const db = getDb();
+  await saveCourse(db, course);
+  const xp = await addXp(db, learner.id, XP_RULES.aiCourseCreated, 'ai_course', course.id);
+  void queryClient.invalidateQueries({ queryKey: ['courses'] });
+  return afterActivity(learner, xp);
 }
 
 export async function reviewCardWithReward(learner: Learner, card: Flashcard, grade: SrsGrade): Promise<{ card: Flashcard; xp: number }> {

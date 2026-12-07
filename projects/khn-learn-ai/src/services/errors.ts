@@ -43,6 +43,7 @@ const CODE_TO_KEY = {
   rate_limited_child: 'errors.rateLimitedChild',
   file_too_large: 'errors.fileTooLarge',
   camera_permission: 'errors.cameraPermission',
+  course_rejected: 'errors.courseRejected',
 } as const;
 
 export function errorCode(error: unknown): string {

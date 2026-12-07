@@ -32,7 +32,6 @@ export default function AssistantsScreen() {
   const accessOf = (id: AssistantId) =>
     assistantAccess({ id, isGuest, isChild: isChildMode, controls: controls.data, enabledOnServer: serverStatus.data?.[id] });
   const aiDisabledForChild = isChildMode && (!controls.data || !controls.data.aiEnabled);
-  const courseCreationAllowed = !isChildMode || (!!controls.data?.aiEnabled && controls.data.courseGenerationEnabled);
 
   const open = (id: AssistantId) => {
     if (id === 'voice') router.push('/voice');
@@ -101,7 +100,6 @@ export default function AssistantsScreen() {
           label={t('home.createCourse')}
           icon="sparkles-outline"
           onPress={() => router.push('/tools/create-course')}
-          disabled={!courseCreationAllowed}
           style={styles.agentsButton}
           testID="open-create-course"
         />

@@ -9,6 +9,8 @@ export const XP_RULES = {
   examMax: 100,
   dailyGoalBonus: 15,
   courseCompleted: 30,
+  /** Once per AI-created course (creation is already limited by the daily AI quotas). */
+  aiCourseCreated: 10,
 } as const;
 
 export const DAILY_GOAL_OPTIONS = {

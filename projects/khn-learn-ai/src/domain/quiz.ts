@@ -167,17 +167,26 @@ export type QuizResult = {
   outcomes: QuestionOutcome[];
 };
 
+/**
+ * Score of a quiz. With `weights` (points per question id, mock exams), the
+ * score and the maximum are in points; otherwise every question counts 1.
+ */
 export function computeQuizResult(
   questions: Question[],
   responses: Record<string, QuizResponse | undefined>,
+  weights?: Record<string, number>,
 ): QuizResult {
+  const weightOf = (id: string) => {
+    const w = weights?.[id];
+    return w !== undefined && Number.isFinite(w) && w > 0 ? w : 1;
+  };
   const outcomes = questions.map((q) => {
     const r = responses[q.id] ?? emptyResponse(q);
     const g = gradeQuestion(q, r);
     return { questionId: q.id, correct: g.correct, score: g.score };
   });
-  const score = Math.round(outcomes.reduce((s, o) => s + o.score, 0) * 100) / 100;
-  const maxScore = questions.length;
+  const score = Math.round(outcomes.reduce((s, o) => s + o.score * weightOf(o.questionId), 0) * 100) / 100;
+  const maxScore = Math.round(questions.reduce((s, q) => s + weightOf(q.id), 0) * 100) / 100;
   const percent = maxScore === 0 ? 0 : Math.round((score / maxScore) * 100);
   return { score, maxScore, percent, outcomes };
 }

@@ -140,6 +140,15 @@ describe('computeQuizResult', () => {
   it('handles an empty quiz', () => {
     expect(computeQuizResult([], {}).percent).toBe(0);
   });
+  it('weights questions by points (mock exams) and ignores invalid weights', () => {
+    const responses = { s: { kind: 'single_choice' as const, index: 1 }, t: { kind: 'true_false' as const, value: true } };
+    const result = computeQuizResult([single, tf], responses, { s: 6, t: 2 });
+    expect(result.score).toBe(6);
+    expect(result.maxScore).toBe(8);
+    expect(result.percent).toBe(75);
+    expect(gradeOutOf20(result.percent)).toBe(15);
+    expect(computeQuizResult([single, tf], responses, { s: -1, t: Number.NaN }).maxScore).toBe(2);
+  });
 });
 
 describe('smartOrder', () => {

@@ -1,5 +1,5 @@
 import type { Question } from '@shared/contracts';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -17,15 +17,18 @@ type Props = {
   timeLimitSeconds?: number;
   onFinish: (responses: Record<string, QuizResponse>, durationSeconds: number, reason: 'completed' | 'timeout') => void;
   onProgress?: (answered: number) => void;
+  /** Asked before a voluntary submission (exam mode); resolve false to keep answering. */
+  confirmFinish?: (answered: number, total: number) => Promise<boolean>;
 };
 
-export function QuizRunner({ questions, feedback, timeLimitSeconds, onFinish, onProgress }: Props) {
+export function QuizRunner({ questions, feedback, timeLimitSeconds, onFinish, onProgress, confirmFinish }: Props) {
   const { t } = useTranslation();
   const [index, setIndex] = useState(0);
   const [responses, setResponses] = useState<Record<string, QuizResponse>>({});
   const [checked, setChecked] = useState<Record<string, boolean>>({});
-  const startedAt = useRef(Date.now());
-  const [now, setNow] = useState(Date.now());
+  // Set when the runner mounts; elapsed time is wall-clock based so a paused app does not stop the exam timer.
+  const startedAt = useRef(0);
+  const [elapsed, setElapsed] = useState(0);
   const finished = useRef(false);
 
   const q = questions[index];
@@ -44,16 +47,21 @@ export function QuizRunner({ questions, feedback, timeLimitSeconds, onFinish, on
   useEffect(() => onProgress?.(answeredCount), [answeredCount, onProgress]);
 
   // Exam timer.
-  const remaining = timeLimitSeconds ? Math.max(0, timeLimitSeconds - Math.floor((now - startedAt.current) / 1000)) : null;
+  const remaining = timeLimitSeconds ? Math.max(0, timeLimitSeconds - elapsed) : null;
+  const onTimeout = useEffectEvent(() => finish('timeout'));
   useEffect(() => {
+    startedAt.current = Date.now();
     if (!timeLimitSeconds) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
+    const timer = setInterval(() => {
+      const seconds = Math.floor((Date.now() - startedAt.current) / 1000);
+      setElapsed(seconds);
+      if (seconds >= timeLimitSeconds) {
+        clearInterval(timer);
+        onTimeout();
+      }
+    }, 1000);
     return () => clearInterval(timer);
   }, [timeLimitSeconds]);
-  useEffect(() => {
-    if (remaining === 0) finish('timeout');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [remaining]);
 
   const setResponse = (r: QuizResponse) => {
     if (isChecked) return;
@@ -65,8 +73,9 @@ export function QuizRunner({ questions, feedback, timeLimitSeconds, onFinish, on
       setChecked((c) => ({ ...c, [q.id]: true }));
       return;
     }
-    if (last) finish('completed');
-    else setIndex(index + 1);
+    if (!last) setIndex(index + 1);
+    else if (confirmFinish) void confirmFinish(answeredCount, questions.length).then((ok) => ok && finish('completed'));
+    else finish('completed');
   };
 
   const primaryLabel =

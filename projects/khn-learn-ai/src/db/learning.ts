@@ -142,13 +142,22 @@ const mapAttempt = (r: AttemptRow): QuizAttempt => ({
   completedAt: r.completed_at,
 });
 
-export async function listAttempts(db: DB, learnerId: string, opts: { courseId?: string; limit?: number } = {}): Promise<QuizAttempt[]> {
-  const rows = opts.courseId
-    ? await db.getAllAsync<AttemptRow>(
-        'SELECT * FROM quiz_attempts WHERE learner_id = ? AND course_id = ? ORDER BY completed_at DESC LIMIT ?',
-        learnerId, opts.courseId, opts.limit ?? 50,
-      )
-    : await db.getAllAsync<AttemptRow>('SELECT * FROM quiz_attempts WHERE learner_id = ? ORDER BY completed_at DESC LIMIT ?', learnerId, opts.limit ?? 50);
+export async function listAttempts(db: DB, learnerId: string, opts: { courseId?: string; mode?: QuizMode; limit?: number } = {}): Promise<QuizAttempt[]> {
+  const where = ['learner_id = ?'];
+  const params: Array<string | number> = [learnerId];
+  if (opts.courseId) {
+    where.push('course_id = ?');
+    params.push(opts.courseId);
+  }
+  if (opts.mode) {
+    where.push('mode = ?');
+    params.push(opts.mode);
+  }
+  const rows = await db.getAllAsync<AttemptRow>(
+    `SELECT * FROM quiz_attempts WHERE ${where.join(' AND ')} ORDER BY completed_at DESC LIMIT ?`,
+    ...params,
+    opts.limit ?? 50,
+  );
   return rows.map(mapAttempt);
 }
 

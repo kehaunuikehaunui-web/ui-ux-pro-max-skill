@@ -1,10 +1,10 @@
-import type { Question } from '@shared/contracts';
+import type { Question, SummaryOutput } from '@shared/contracts';
 import type { TFunction } from 'i18next';
 
 import { getDb } from '@/db/client';
 import { createDeck, saveSheet } from '@/db/revision';
 import type { CourseDetail, Learner } from '@/db/types';
-import { buildCardsFromQuestions, buildSheetMarkdown } from '@/domain/revision-builders';
+import { buildCardsFromQuestions, buildSheetMarkdown, buildSummarySheetMarkdown } from '@/domain/revision-builders';
 import { invalidateLearning } from '@/lib/query';
 
 import { scheduleSync } from './sync';
@@ -16,6 +16,19 @@ export async function createSheetFromCourse(learner: Learner, course: CourseDeta
     title: course.title,
     content: buildSheetMarkdown(course, t('lesson.keyPoints')),
     source: 'user',
+  });
+  invalidateLearning(learner.id);
+  scheduleSync();
+  return id;
+}
+
+/** Saves an AI document summary as a revision sheet (synced like any sheet). */
+export async function createSheetFromSummary(learner: Learner, summary: SummaryOutput, t: TFunction): Promise<string> {
+  const id = await saveSheet(getDb(), {
+    learnerId: learner.id,
+    title: summary.title.trim() || t('tools.sheetTitle'),
+    content: buildSummarySheetMarkdown(summary, { summary: t('tools.summary'), keyPoints: t('tools.keyPoints'), glossary: t('tools.glossary') }),
+    source: 'ai',
   });
   invalidateLearning(learner.id);
   scheduleSync();

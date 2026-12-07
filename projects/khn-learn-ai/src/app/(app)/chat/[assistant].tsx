@@ -5,20 +5,19 @@ import { FlatList, StyleSheet, View, type NativeScrollEvent, type NativeSyntheti
 
 import { ASSISTANT_IDS, type AssistantId } from '@shared/contracts';
 
+import { AiAccessBanners } from '@/components/ai/AiAccessBanners';
 import { ChatBubble } from '@/components/ai/ChatBubble';
 import { Composer, type AttachSource } from '@/components/ai/Composer';
 import { Banner, Chip, ErrorState, IconBadge, IconButton, Pill, Screen, Skeleton, Text } from '@/components/ui';
-import { useAssistantsStatus, useControls, useCourse } from '@/hooks/queries';
+import { useCourse } from '@/hooks/queries';
 import { useChat } from '@/hooks/useChat';
-import { ASSISTANT_META, assistantAccess, uploadsAllowed, type AssistantAccess } from '@/lib/assistants';
-import { isBackendConfigured } from '@/lib/env';
-import { useOnline } from '@/lib/network';
+import { useToolAccess } from '@/hooks/useToolAccess';
+import { ASSISTANT_META } from '@/lib/assistants';
 import { speak, stopSpeaking } from '@/lib/speech';
 import { useAppSession } from '@/providers/SessionProvider';
 import { checkTotalSize, pickDocument, pickImage, type PickedAttachment } from '@/services/attachments';
 import type { ChatMessage } from '@/services/chat';
 import { userMessage } from '@/services/errors';
-import { useSettings } from '@/stores/settings';
 import { radii, spacing } from '@/theme/tokens';
 
 type Params = { assistant?: string; courseId?: string; lessonId?: string; prefill?: string; conversationId?: string };
@@ -47,12 +46,6 @@ export default function ChatScreen() {
   );
 }
 
-const ACCESS_MESSAGES = {
-  disabled: 'errors.assistantDisabled',
-  ai_disabled: 'errors.aiDisabledByParent',
-  not_allowed: 'errors.assistantNotAllowed',
-} as const satisfies Record<Exclude<AssistantAccess, 'ok' | 'guest'>, string>;
-
 function ChatView({
   assistantId,
   courseId,
@@ -67,10 +60,8 @@ function ChatView({
   conversationId?: string;
 }) {
   const { t, i18n } = useTranslation();
-  const { learner, isGuest, isChildMode } = useAppSession();
-  const online = useOnline();
-  const controls = useControls(isChildMode ? (learner?.id ?? null) : null);
-  const serverStatus = useAssistantsStatus(!isGuest && online && isBackendConfigured);
+  const { learner, isGuest } = useAppSession();
+  const tool = useToolAccess([assistantId]);
   const course = useCourse(courseId ?? '');
   const name = t(`assistants.${assistantId}.name`);
   const meta = ASSISTANT_META[assistantId];
@@ -94,15 +85,7 @@ function ChatView({
 
   useEffect(() => () => stopSpeaking(), []);
 
-  const access = assistantAccess({
-    id: assistantId,
-    isGuest,
-    isChild: isChildMode,
-    controls: controls.data,
-    enabledOnServer: serverStatus.data?.[assistantId],
-  });
-  const blocked = !isBackendConfigured || access !== 'ok' || !online;
-  const canUpload = uploadsAllowed(isChildMode, controls.data);
+  const { blocked, canUpload } = tool;
   const language = i18n.language.startsWith('en') ? 'en' : 'fr';
 
   const send = async (text: string) => {
@@ -159,17 +142,7 @@ function ChatView({
 
   const header = (
     <View style={styles.headerBlock}>
-      {!isBackendConfigured ? <Banner tone="warning" message={t('errors.notConfigured')} /> : null}
-      {isBackendConfigured && access === 'guest' ? (
-        <Banner
-          tone="info"
-          icon="person-add-outline"
-          message={t('errors.aiAccountRequired')}
-          action={{ label: t('auth.createAccount'), onPress: () => useSettings.getState().setGuestMode(false) }}
-        />
-      ) : null}
-      {access !== 'ok' && access !== 'guest' ? <Banner tone="warning" icon="lock-closed-outline" message={t(ACCESS_MESSAGES[access])} /> : null}
-      {!online && !isGuest ? <Banner tone="warning" icon="cloud-offline-outline" message={t('errors.aiOffline')} /> : null}
+      <AiAccessBanners access={tool.access} online={tool.online} configured={tool.configured} isGuest={isGuest} />
       {context ? (
         <View style={styles.context}>
           <Pill

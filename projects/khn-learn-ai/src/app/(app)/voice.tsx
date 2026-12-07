@@ -5,19 +5,16 @@ import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useShare
 
 import { LANGUAGE_CODES, type LanguageCode } from '@shared/contracts';
 
+import { AiAccessBanners } from '@/components/ai/AiAccessBanners';
 import { ChatBubble } from '@/components/ai/ChatBubble';
 import { Composer } from '@/components/ai/Composer';
 import { Banner, Card, Chip, Icon, IconBadge, IconButton, PressableScale, Screen, Text, ToggleRow } from '@/components/ui';
-import { useAssistantsStatus, useControls } from '@/hooks/queries';
 import { useChat } from '@/hooks/useChat';
-import { assistantAccess } from '@/lib/assistants';
-import { isBackendConfigured } from '@/lib/env';
-import { useOnline } from '@/lib/network';
+import { useToolAccess } from '@/hooks/useToolAccess';
 import { SPEECH_LOCALES, isSpeechRecognitionAvailable, speak, speechRecognition, stopSpeaking } from '@/lib/speech';
 import { useAppSession } from '@/providers/SessionProvider';
 import type { ChatMessage } from '@/services/chat';
 import { userMessage } from '@/services/errors';
-import { useSettings } from '@/stores/settings';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/tokens';
 
@@ -60,10 +57,8 @@ function MicButton({ listening, disabled, onPress, label }: { listening: boolean
 export default function VoiceScreen() {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
-  const { learner, isGuest, isChildMode } = useAppSession();
-  const online = useOnline();
-  const controls = useControls(isChildMode ? (learner?.id ?? null) : null);
-  const serverStatus = useAssistantsStatus(!isGuest && online && isBackendConfigured);
+  const { learner, isGuest } = useAppSession();
+  const tool = useToolAccess(['voice']);
   const uiLanguage: LanguageCode = i18n.language.startsWith('en') ? 'en' : 'fr';
 
   const [practice, setPractice] = useState<LanguageCode>(uiLanguage);
@@ -83,8 +78,7 @@ export default function VoiceScreen() {
   const context = useMemo(() => ({ practiceLanguage: practice }), [practice]);
   const chat = useChat({ learnerId: learner?.id ?? null, assistantId: 'voice', context });
 
-  const access = assistantAccess({ id: 'voice', isGuest, isChild: isChildMode, controls: controls.data, enabledOnServer: serverStatus.data?.voice });
-  const blocked = !isBackendConfigured || access !== 'ok' || !online;
+  const { blocked } = tool;
   const lastAssistant = chat.messages.findLast((m) => m.role === 'assistant');
 
   const submit = async (text: string) => {
@@ -193,19 +187,7 @@ export default function VoiceScreen() {
 
   const header = (
     <View style={styles.headerBlock}>
-      {!isBackendConfigured ? <Banner tone="warning" message={t('errors.notConfigured')} /> : null}
-      {isBackendConfigured && access === 'guest' ? (
-        <Banner
-          tone="info"
-          icon="person-add-outline"
-          message={t('errors.aiAccountRequired')}
-          action={{ label: t('auth.createAccount'), onPress: () => useSettings.getState().setGuestMode(false) }}
-        />
-      ) : null}
-      {access === 'disabled' ? <Banner tone="warning" message={t('errors.assistantDisabled')} /> : null}
-      {access === 'ai_disabled' ? <Banner tone="warning" message={t('errors.aiDisabledByParent')} /> : null}
-      {access === 'not_allowed' ? <Banner tone="warning" message={t('errors.assistantNotAllowed')} /> : null}
-      {!online && !isGuest ? <Banner tone="warning" icon="cloud-offline-outline" message={t('errors.aiOffline')} /> : null}
+      <AiAccessBanners access={tool.access} online={tool.online} configured={tool.configured} isGuest={isGuest} />
       {!sttAvailable ? <Banner tone="info" icon="mic-off-outline" message={t('voice.notAvailable')} /> : null}
       <Text variant="callout" color="textSecondary">
         {t('voice.practiceLanguage')}

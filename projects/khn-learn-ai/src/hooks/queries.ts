@@ -34,6 +34,10 @@ export const useQuestions = (courseId: string, lessonId?: string | null) =>
 export const useAttempts = (learnerId: string, courseId?: string) =>
   useQuery({ queryKey: qk.attempts(learnerId, courseId), queryFn: () => listAttempts(getDb(), learnerId, { courseId, limit: 100 }) });
 
+/** Past mock exams (most recent first). */
+export const useExamAttempts = (learnerId: string) =>
+  useQuery({ queryKey: [...qk.attempts(learnerId), 'exam'], queryFn: () => listAttempts(getDb(), learnerId, { mode: 'exam', limit: 20 }) });
+
 export const useBadges = (learnerId: string) =>
   useQuery({ queryKey: qk.badges(learnerId), queryFn: () => listBadges(getDb(), learnerId) });
 
