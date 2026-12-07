@@ -1,56 +1,72 @@
-# Welcome to your Expo app 👋
+# KHN LEARN AI
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application mobile éducative (Android, iOS, et web en complément) pour tous les âges : cours scolaires et
+professionnels, quiz, examens blancs, révision, et huit assistants IA spécialisés qui travaillent
+ensemble. Interface en français par défaut (anglais inclus), thèmes clair et sombre, fonctionnement
+hors ligne, profils enfants protégés par un contrôle parental.
 
-## Get started
+![Aperçu, thème clair](docs/screenshots/overview-light.png)
+![Aperçu, thème sombre](docs/screenshots/overview-dark.png)
 
-1. Install dependencies
+## Ce que fait l'application
 
-   ```bash
-   npm install
-   ```
+| Domaine | Fonctionnalités |
+|---|---|
+| Comptes | Inscription / connexion e-mail, réinitialisation du mot de passe, mode local sans compte, suppression de compte |
+| Profils | Profil personnel + profils enfants (sans e-mail), contrôle parental par code, mode enfant |
+| Apprentissage | Bibliothèque (9 cours inclus, hors ligne), leçons, quiz (5 types de questions), quiz intelligent (erreurs en priorité), progression, XP, séries, badges, objectif quotidien, rappel quotidien |
+| Révision | Fiches de révision, cartes mémoire à répétition espacée, historique des examens |
+| IA | AI TEACHER, AI MATH, AI LANGUAGE, AI SCIENCE, AI CODING, AI EXAM, AI CREATOR, AI VOICE ; chat en streaming, voix, analyse d'images et de PDF, création de cours par 4 agents, résumé de documents, traduction pédagogique, examen blanc chronométré et corrigé, correction détaillée, mémoire pédagogique visible et effaçable |
+| Administration | Statistiques, utilisateurs et rôles, publication des cours officiels, signalements, réglages des assistants (modèle, effort, quotas), matières, journal d'audit |
 
-2. Start the app
+## Démarrage rapide
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Prérequis : Node.js 22+, npm.
 
 ```bash
-npm run reset-project
+cd projects/khn-learn-ai
+npm install
+npx expo start          # puis : a (Android), i (iOS), w (web)
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Sans configuration, l'application démarre en **mode local** : cours inclus, quiz, révision et
+progression fonctionnent sur l'appareil ; les comptes et l'IA demandent un serveur. Pour le mode
+complet (Supabase + passerelle IA), suivre [docs/SETUP.md](docs/SETUP.md).
 
-### Other setup steps
+Certaines fonctions natives (reconnaissance vocale, notifications) demandent un *development build*
+(`npx expo run:android` / `npx expo run:ios`, ou `eas build --profile development`) : elles ne sont pas
+incluses dans Expo Go.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Vérifications
 
-## Learn more
+```bash
+npm run check             # TypeScript + ESLint + Jest
+npm run functions:check   # types des Edge Functions (Deno)
+npm run functions:test    # tests de la passerelle IA et du compte (Deno)
+npm run db:test:local     # migrations + seed + tests pgTAP sur un PostgreSQL local
+npx expo export --platform android --platform ios --platform web   # bundles de production
+npm run e2e:local         # parcours connectés contre Supabase local (Docker + Playwright)
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Détails et résultats : [docs/TESTING.md](docs/TESTING.md). Le workflow
+`.github/workflows/khn-learn-ai.yml` exécute ces vérifications, sauf le scénario de bout en bout, à
+chaque pull request et à chaque push sur `main`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Documentation
 
-## Join the community
+| Document | Contenu |
+|---|---|
+| [docs/STATUS.md](docs/STATUS.md) | État du projet : terminé, testé, reste à faire, hypothèses |
+| [docs/SETUP.md](docs/SETUP.md) | Installation, Supabase local et hébergé, secrets, premier administrateur |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Organisation du code, flux de données, choix techniques |
+| [docs/AI.md](docs/AI.md) | Passerelle IA, assistants, agents, quotas, modération, mémoire, IA locale |
+| [docs/SECURITY.md](docs/SECURITY.md) | Modèle de sécurité, RLS, protection des enfants, secrets |
+| [docs/OFFLINE.md](docs/OFFLINE.md) | Stockage SQLite, contenus hors ligne, synchronisation |
+| [docs/TESTING.md](docs/TESTING.md) | Suites de tests, banc PostgreSQL local, QA dans le navigateur |
+| [docs/RELEASE.md](docs/RELEASE.md) | Builds EAS, publication Google Play et App Store |
 
-Join our community of developers creating universal apps.
+## Pile technique
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Expo SDK 58 (React Native 0.88, React 19, Expo Router, React Compiler), TypeScript strict,
+TanStack Query, Zustand, expo-sqlite, i18next ; Supabase (PostgreSQL, Auth, RLS, Edge Functions Deno) ;
+API Claude via le SDK Anthropic, uniquement côté serveur.

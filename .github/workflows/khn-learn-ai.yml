@@ -1,0 +1,100 @@
+name: KHN LEARN AI
+
+on:
+  pull_request:
+    paths:
+      - 'projects/khn-learn-ai/**'
+      - '.github/workflows/khn-learn-ai.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/khn-learn-ai/**'
+      - '.github/workflows/khn-learn-ai.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: khn-learn-ai-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: projects/khn-learn-ai
+
+jobs:
+  app:
+    name: App (types, lint, tests, bundles)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/khn-learn-ai/package-lock.json
+
+      - run: npm ci
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npx eslint . --max-warnings 0
+
+      - name: Jest
+        run: npx jest --ci
+
+      - name: Production bundles (Android, iOS, web)
+        run: npx expo export --platform android --platform ios --platform web --output-dir dist
+        env:
+          CI: '1'
+
+      - name: No secret or server-only code in the bundles
+        run: |
+          if grep -rlaE '@anthropic-ai/sdk|ANTHROPIC_API_KEY|SUPABASE_SERVICE_ROLE|service_role|sk-ant-' dist; then
+            echo "::error::Server-only code or a secret reached a client bundle"
+            exit 1
+          fi
+
+  functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/khn-learn-ai/package-lock.json
+
+      # Deno comes from the project's devDependencies (same version as locally).
+      - run: npm ci
+
+      - name: Type check
+        run: npm run functions:check
+
+      - name: Tests
+        run: npm run functions:test
+
+  database:
+    name: Database (migrations, seed, pgTAP)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: PostgreSQL 16 with pgTAP
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 postgresql-16-pgtap
+          sudo systemctl start postgresql.service
+          sudo -u postgres createuser --superuser "$USER"
+
+      - name: Migrations, seed and pgTAP suites
+        run: bash scripts/test-db-local.sh
