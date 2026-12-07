@@ -5,10 +5,11 @@ Mise à jour : 7 décembre 2026.
 **En bref.** L'application est complète côté code : 40 écrans, backend Supabase (22 tables sous RLS),
 passerelle IA à 8 assistants, mode hors ligne, contrôle parental, administration. Tout ce qui peut
 s'exécuter sans compte externe a été vérifié : tests automatisés, parcours dans un navigateur, et
-parcours connectés de bout en bout contre une pile Supabase locale (comptes, profils enfants,
-synchronisation, administration, export et suppression de compte). Restent à vérifier avec vos
-accès : les réponses réelles de l'IA (clé Anthropic), le projet Supabase hébergé (e-mails compris),
-les builds natifs signés et la publication.
+28 vérifications de bout en bout contre une pile Supabase locale complète (comptes et mot de passe
+oublié, profils enfants et limite de temps, synchronisation et hors ligne, téléchargement de cours,
+les 6 écrans d'administration, export et suppression de compte). Restent à vérifier avec vos accès :
+les réponses réelles de l'IA (clé Anthropic), le projet Supabase hébergé (envoi réel des e-mails
+compris), les builds natifs signés et la publication.
 
 ## Fonctionnalités
 
@@ -20,27 +21,26 @@ implémenté et testé avec des doubles (faux modèle, faux serveur), pas exécu
 | Domaine | Fonctionnalité | État |
 |---|---|---|
 | Comptes | Inscription, connexion (refus d'un mauvais mot de passe), déconnexion, mode local sans compte | Vérifié : E2E + pgTAP |
-| | Mot de passe oublié (envoi de l'e-mail) | Codé (e-mails non testés : confirmation désactivée en local) |
+| | Mot de passe oublié : e-mail, lien, nouveau mot de passe | Vérifié : E2E (e-mail capté par Mailpit en local) + Jest (limites d'envoi) ; SMTP de production à fournir |
 | | Suppression du compte, export RGPD | Vérifié : E2E (données effacées en base, audit anonymisé) |
 | Profils | Profil personnel, profils enfants (3–17 ans, 6 max), changement de profil | Vérifié : E2E + pgTAP |
 | Enfants | Contrôle parental serveur, code parent, mode enfant (assistant et création de cours bloqués) | Vérifié : E2E + pgTAP + Deno |
-| | Limite de temps quotidienne | Codé |
+| | Limite de temps quotidienne | Vérifié : E2E (horloge simulée : écran de fin après 15 min, levé par le code parent) |
 | Apprentissage | 9 cours embarqués, leçons Markdown, lecture audio, progression | Vérifié (parcours complet clair/sombre) |
 | | Quiz 5 types, correction détaillée, quiz intelligent (erreurs d'abord) | Vérifié |
 | | XP, niveaux, séries, badges, objectif quotidien, rappel quotidien local | Vérifié (Jest, parcours) ; rappel : Codé (notification sur appareil) |
 | Révision | Révision espacée, fiches et cartes depuis un cours | Vérifié |
 | | Historique des examens blancs | Codé (les examens demandent l'IA) |
-| Hors ligne | SQLite local, cours embarqués, progression hors ligne | Vérifié (navigateur, Jest) |
-| | Synchronisation : envoi (leçon, quiz, XP) et restauration après reconnexion | Vérifié : E2E + pgTAP |
-| | Téléchargement d'un cours du serveur pour le hors ligne | Codé |
+| Hors ligne | SQLite local, cours embarqués, progression hors ligne | Vérifié : E2E (leçon terminée sans réseau) + Jest |
+| | Synchronisation : envoi (leçon, quiz, XP), envoi dès le retour du réseau, restauration à la connexion | Vérifié : E2E + pgTAP |
+| | Téléchargement d'un cours du serveur pour le hors ligne | Vérifié : E2E (cours publié, téléchargé, relu sans réseau) |
 | IA | Passerelle : authentification, profil, contrôle parental, quotas, message « IA non configurée » | Vérifié : E2E (sans clé) + 35 tests Deno |
 | | 8 assistants, chat en streaming, pièces jointes (image, PDF, texte) | Codé (faux modèle en Deno, flux SSE en Jest) |
 | | Création de cours par 4 agents, résumé, traduction, examen blanc corrigé, correction de réponse | Codé |
 | | Modération entrée/sortie, protection des mineurs, mémoire pédagogique | Codé |
 | | Assistant vocal (dictée + synthèse vocale) | Codé (demande un build natif) |
 | | IA locale hors ligne | Absent (choix argumenté dans [AI.md](AI.md)) |
-| Admin | Accès par rôle, statistiques, utilisateurs, réglage d'un assistant avec journal d'audit | Vérifié : E2E + 25 tests pgTAP |
-| | Changement de rôle, cours, signalements, matières (écrans) | Vérifié côté serveur (pgTAP) ; écrans : Codé |
+| Admin | Accès par rôle, statistiques, utilisateurs et rôles, assistants, matières, publication des cours, signalements, journal d'audit | Vérifié : E2E (6 écrans) + 25 tests pgTAP |
 | Interface | Thèmes clair/sombre, 4 tailles de texte, accessibilité, téléphone, tablette, paysage | Vérifié (navigateur) |
 | Langues | Français par défaut, anglais complet | Vérifié (parité testée) |
 | Qualité | TypeScript strict, ESLint 0 avertissement, CI GitHub Actions | Vérifié localement ; CI : s'exécutera à la première pull request (ou au premier push sur `main`) |
@@ -91,7 +91,8 @@ Par ordre de priorité :
 - Quotas par défaut : 30 messages par jour pour un enfant, 100 par assistant et par profil
   (EXAM 40, CREATOR 20), 200 requêtes et 2 millions de jetons par compte et par jour.
 - Pas de publicité, pas de suivi tiers, données hébergées en UE.
-- La version web sert d'aperçu et de démonstration ; les cibles sont Android et iOS.
+- La version web sert d'aperçu et de démonstration (hors ligne limité aux écrans déjà ouverts) ;
+  les cibles sont Android et iOS.
 
 ## Questions ouvertes
 

@@ -30,10 +30,13 @@ Prérequis : Docker en marche. La CLI Supabase et Deno sont des dépendances npm
 (`npx supabase`, `npx deno`).
 
 ```bash
-npm run db:start                     # supabase start : Postgres, Auth, API, Studio, Edge runtime
+npm run db:start                     # supabase start : Postgres, Auth, API, Studio, Edge runtime, Mailpit
 npm run db:reset                     # migrations + seed (matières, assistants, 9 cours officiels)
 npx supabase status                  # affiche API URL et anon key
 ```
+
+En local, aucun e-mail ne part : ils sont captés par Mailpit (`http://127.0.0.1:54324`), où l'on
+ouvre par exemple le lien « mot de passe oublié ».
 
 Créer `.env.local` (ignoré par git) à partir de `.env.example` :
 

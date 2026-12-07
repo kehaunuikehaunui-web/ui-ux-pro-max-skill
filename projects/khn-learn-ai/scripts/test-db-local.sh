@@ -13,7 +13,7 @@ dropdb --if-exists "$db"
 createdb "$db"
 psql -X -q -d "$db" -c "alter database \"$db\" set search_path = \"\$user\", public, extensions"
 
-psql_db -f supabase/tests/local/supabase_shim.sql
+psql_db -f scripts/db/supabase_shim.sql
 for file in supabase/migrations/*.sql; do
   echo "# migration $(basename "$file")"
   psql_db -f "$file"

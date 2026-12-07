@@ -6,13 +6,13 @@ Résultats de la dernière exécution complète (7 décembre 2026, dans le conte
 |---|---|---|
 | TypeScript strict | `npm run typecheck` | 0 erreur |
 | ESLint (config Expo + règles React Compiler) | `npx eslint . --max-warnings 0` | 0 erreur, 0 avertissement |
-| Tests unitaires et composants (Jest) | `npx jest` | 222 tests, 21 suites, tous réussis |
+| Tests unitaires et composants (Jest) | `npx jest` | 228 tests, 23 suites, tous réussis |
 | Types des Edge Functions (Deno) | `npm run functions:check` | OK |
 | Tests des Edge Functions (Deno) | `npm run functions:test` | 35 tests réussis |
-| Base de données (pgTAP, PostgreSQL 16) | `npm run db:test:local` | 78 assertions réussies (53 + 25) |
+| Base de données (pgTAP) | `npm run db:test:local` (PostgreSQL 16) et `npm run db:test` (Supabase local, `pg_prove`) | 78 assertions réussies (53 + 25) sur les deux |
 | Bundles de production | `npx expo export --platform android --platform ios --platform web` | 3 plateformes exportées |
 | Absence de secrets dans les bundles | voir la CI | aucune occurrence |
-| Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 20 vérifications réussies, 3 exécutions consécutives |
+| Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 28 vérifications réussies, 3 exécutions consécutives |
 
 ## Ce que couvrent les suites
 
@@ -23,9 +23,11 @@ Résultats de la dernière exécution complète (7 décembre 2026, dans le conte
   (blocages progressifs), constructeurs de fiches et de cartes, statistiques d'administration.
 - Services : chat en streaming (événements SSE, remplacement après modération, erreurs), agents de
   création de cours (ordre, rédacteurs en parallèle, relance d'une erreur transitoire, arrêt sur
-  blocage de sécurité ou cours refusé par le relecteur), pièces jointes (taille, types).
+  blocage de sécurité ou cours refusé par le relecteur), pièces jointes (taille, types), demande de
+  réinitialisation du mot de passe (limite d'e-mails signalée, aucune révélation de compte).
 - Bibliothèques : analyseur Markdown, découpage pour la synthèse vocale, flux SSE, typographie
-  française, catalogue des assistants, normalisation des questions générées.
+  française, catalogue des assistants, normalisation des questions générées, détection du retour du
+  réseau.
 - Contenus : les 9 cours respectent le contrat partagé et les limites de la base, chaque question a
   une réponse correcte, le seed SQL est identique au contenu embarqué.
 - i18n : mêmes clés et mêmes variables en français et en anglais, aucune chaîne vide, espaces
@@ -49,7 +51,7 @@ signalements).
 ## Base de données sans Docker
 
 `scripts/test-db-local.sh` applique migrations, seed et tests sur un PostgreSQL ordinaire avec
-pgTAP, grâce à `supabase/tests/local/supabase_shim.sql` qui reproduit le schéma `auth` et les rôles
+pgTAP, grâce à `scripts/db/supabase_shim.sql` qui reproduit le schéma `auth` et les rôles
 de Supabase. Connexion par les variables `PG*` habituelles.
 
 ```bash
@@ -74,47 +76,86 @@ administration (accès refusé sans rôle). Tailles testées : 375×667, 390×84
 ## Bout en bout avec Supabase local
 
 `scripts/e2e-local.mjs` construit l'export web avec l'URL et la clé publique de la pile locale,
-le sert, puis pilote Chromium sur un téléphone de 390×844 et contrôle chaque étape dans la base
-avec la clé de service locale. Il crée un compte jetable (e-mail unique), le promeut
-administrateur puis le supprime, et refuse toute URL d'API qui n'est pas locale.
+le sert sur `http://127.0.0.1:8082`, puis pilote Chromium sur un téléphone de 390×844 et contrôle
+chaque étape dans la base avec la clé de service locale. Il crée un compte jetable (e-mail unique),
+un second compte et un cours de test en brouillon, promeut le premier compte administrateur, puis
+efface toutes ces données à la fin, même en cas d'échec. Il refuse toute URL d'API qui n'est pas
+locale.
 
 ```bash
-npx supabase start
-npx supabase functions serve          # dans un second terminal
-npm run e2e:local                     # npm run e2e:local -- --skip-build : réutilise le dernier export
+npx supabase start     # base, Auth, API, runtime Edge (sert les deux fonctions), serveur de mails Mailpit
+npm run e2e:local      # npm run e2e:local -- --skip-build : réutilise le dernier export
 ```
 
-Les 20 vérifications : inscription (compte, profil « member », apprenant créés côté serveur),
-onboarding, leçon et quiz synchronisés dans Postgres, profil enfant avec contrôles par défaut
-protecteurs, code parent puis réglage enregistré côté serveur, mode enfant (AI CREATOR verrouillé,
-création de cours bloquée), passerelle IA atteinte en mode enfant et adulte, sortie du mode enfant
-(mauvais code refusé), console d'administration invisible pour un membre puis visible après
-promotion, statistiques, réglage d'assistant enregistré et journalisé, déconnexion (session retirée
-de l'appareil), connexion (mauvais mot de passe refusé, XP et profil enfant restaurés depuis le
-serveur, code parent à recréer), export JSON, suppression du compte (utilisateur et données effacés,
-journal d'audit anonymisé), aucune erreur JavaScript.
+Les 28 vérifications :
+
+- **Compte** : inscription (compte, profil « member », apprenant créés côté serveur), onboarding,
+  déconnexion (session retirée de l'appareil), connexion (mauvais mot de passe refusé, XP et profil
+  enfant restaurés depuis le serveur), export JSON, mot de passe oublié (e-mail reçu par Mailpit,
+  lien ouvert, nouveau mot de passe accepté par le serveur), suppression du compte (utilisateur et
+  données effacés, journal d'audit anonymisé).
+- **Apprentissage et hors ligne** : leçon et quiz synchronisés dans Postgres ; leçon terminée sans
+  réseau, absente du serveur tant que le réseau est coupé, envoyée dès son retour ; cours publié par
+  l'administration, téléchargé, puis relu sans réseau après rechargement de la page (contenu lu dans
+  SQLite).
+- **Enfants** : profil enfant avec contrôles par défaut protecteurs, code parent puis réglage
+  enregistré côté serveur, mode enfant (AI CREATOR verrouillé, création de cours bloquée), sortie du
+  mode enfant (mauvais code refusé), code parent effacé à la déconnexion, limite de temps de 15 min
+  (horloge de la page avancée de 16 min : écran de fin, levé par le code parent).
+- **IA** : passerelle atteinte en mode enfant et adulte.
+- **Administration** : console invisible pour un membre puis visible après promotion, statistiques,
+  réglage d'assistant, matière renommée puis rétablie, rôle d'un autre compte changé, cours publié,
+  signalement envoyé depuis un cours puis traité ; chaque modification est vérifiée dans le journal
+  d'audit.
+- Aucune erreur JavaScript dans la page (en cas d'échec, les dernières erreurs de la console sont
+  affichées).
 
 Sans `ANTHROPIC_API_KEY` dans l'environnement des fonctions, les étapes IA attendent le message
-« IA non configurée » ; avec une clé, lancer `E2E_EXPECT_AI=on npm run e2e:local`.
+« IA non configurée ». Avec une clé : servir les fonctions avec
+`npx supabase functions serve --env-file supabase/functions/.env.local` puis lancer
+`E2E_EXPECT_AI=on npm run e2e:local` (non exécuté ici, faute de clé).
 
-Conditions de l'exécution du 7 décembre 2026 : images Docker officielles de Supabase pour
-PostgreSQL 17, Auth (GoTrue), PostgREST et Kong. L'image du runtime Edge n'a pas pu être
-téléchargée dans le conteneur (limite de Docker Hub) : les deux fonctions ont tourné directement
-avec Deno 2.9.6 derrière un petit proxy local, et l'app a été construite avec
-`E2E_APP_SUPABASE_URL` pointant sur ce proxy. Le code des fonctions est le même ; le runtime Edge
-lui-même n'a pas été exercé.
+Points à connaître :
+
+- Le port 8082 doit être libre : le lien de réinitialisation du mot de passe revient vers lui
+  (`http://127.0.0.1:8082/**` figure dans les URL de redirection de `supabase/config.jsonc`).
+- En local, Auth ne limite pas le nombre d'e-mails par heure (`auth.rate_limit.email_sent` ne
+  s'applique qu'avec un SMTP configuré) ; seul le délai entre deux e-mails à la même adresse
+  (`max_frequency`, 1 s) s'applique. Sur un projet hébergé, la limite horaire s'applique : l'écran
+  « Mot de passe oublié » affiche alors « Trop de demandes d'e-mail », tandis que le délai par adresse
+  reçoit la même réponse qu'un envoi réussi, pour ne pas révéler qu'un compte existe (testé par Jest
+  avec les messages exacts du serveur Auth).
+- Sur le web, chaque écran est un module chargé à la demande : hors ligne, seuls les écrans déjà
+  ouverts s'affichent, et à condition que l'hébergeur serve les fichiers versionnés avec un cache
+  long, ce que fait le serveur de test. Les apps Android et iOS embarquent tout leur code.
+
+Conditions de l'exécution du 7 décembre 2026 : images Docker utilisées par la CLI Supabase 3.5
+(PostgreSQL 17, Auth v2.199, PostgREST, Kong, runtime Edge v1.80.0, Mailpit). Le proxy TLS du
+conteneur de développement empêchait le runtime Edge de télécharger les paquets npm des fonctions :
+son cache a été prérempli avec le cache Deno de la machine hôte (mêmes paquets). Sur un poste
+normal, `supabase start` les télécharge lui-même.
+
+### Défauts trouvés et corrigés grâce à ce scénario
+
+- Une erreur d'affichage dans n'importe quel écran donnait une page blanche : l'écran d'erreur
+  racine, rendu hors des fournisseurs de l'app, plantait à son tour. Il apporte désormais son thème.
+- Une progression faite hors ligne n'était envoyée qu'à la synchronisation suivante (jusqu'à
+  5 min) : elle part maintenant dès le retour du réseau.
+- Un écran de cours ouvert avant la synchronisation du catalogue (lien direct vers un cours tout
+  juste publié) restait sur « Cours introuvable » : il se met à jour après la synchronisation.
+- La limite horaire d'envoi d'e-mails d'Auth affichait le message du quota IA (« Limite quotidienne
+  atteinte. Revenez demain. ») : message dédié.
+- `supabase test db` exécutait aussi le shim prévu pour PostgreSQL sans Supabase et échouait : le
+  shim a quitté `supabase/tests`.
 
 ## Non vérifié ici
 
 - Appels réels à l'API Claude (pas de clé `ANTHROPIC_API_KEY` dans cet environnement) : qualité
   des réponses, streaming réel, modération par le modèle, agents de création de cours.
-- Projet Supabase hébergé : déploiement des fonctions, runtime Edge, e-mails de confirmation et de
-  réinitialisation du mot de passe (désactivés en local).
+- Projet Supabase hébergé : déploiement des fonctions, envoi d'e-mails par un vrai SMTP (en local,
+  les e-mails sont captés par Mailpit ; la confirmation d'inscription y est désactivée).
 - Builds natifs signés et exécution sur appareils Android et iOS : trousseau, SQLite natif,
-  reconnaissance vocale, notifications, retour haptique, appareil photo.
-- Limite de temps quotidienne des profils enfants, téléchargement d'un cours du serveur pour le
-  hors ligne, écrans d'administration des cours, signalements, matières et rôles (règles serveur
-  testées par pgTAP).
+  reconnaissance vocale, notifications, retour haptique, appareil photo, vraie coupure réseau.
 
 ## Intégration continue
 
