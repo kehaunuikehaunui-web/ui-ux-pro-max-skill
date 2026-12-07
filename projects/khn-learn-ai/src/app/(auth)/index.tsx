@@ -21,7 +21,7 @@ export default function WelcomeScreen() {
   const insets = useSafeAreaInsets();
   const [starting, setStarting] = useState(false);
 
-  const features: Array<{ icon: IconName; label: string }> = [
+  const features: { icon: IconName; label: string }[] = [
     { icon: 'sparkles', label: t('auth.featureTutors') },
     { icon: 'cloud-offline', label: t('auth.featureOffline') },
     { icon: 'shield-checkmark', label: t('auth.featureFamily') },

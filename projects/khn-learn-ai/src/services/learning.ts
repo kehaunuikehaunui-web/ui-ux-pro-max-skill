@@ -62,7 +62,7 @@ async function afterActivity(learner: Learner, xp: number): Promise<Reward> {
 
 export async function finishLesson(
   learner: Learner,
-  course: { id: string; lessons: Array<{ id: string }> },
+  course: { id: string; lessons: { id: string }[] },
   lessonId: string,
 ): Promise<Reward & { courseCompleted: boolean }> {
   const db = getDb();
@@ -135,7 +135,7 @@ export type Dashboard = {
   level: LevelInfo;
   streak: StreakInfo;
   dueCards: number;
-  week: Array<{ day: string; xp: number }>;
+  week: { day: string; xp: number }[];
   resume: CourseWithProgress | null;
   recommended: CourseWithProgress[];
   inProgress: CourseWithProgress[];
@@ -149,7 +149,7 @@ export type ProfileStats = {
   quizzesCompleted: number;
   coursesCompleted: number;
   averagePercent: number | null;
-  badges: Array<{ badgeId: BadgeId; earnedAt: string }>;
+  badges: { badgeId: BadgeId; earnedAt: string }[];
 };
 
 export async function loadProfileStats(learnerId: string): Promise<ProfileStats> {

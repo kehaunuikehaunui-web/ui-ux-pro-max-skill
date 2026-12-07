@@ -35,7 +35,7 @@ function attachmentNote(meta: AttachmentMeta[], locale: 'fr' | 'en'): string {
  * messages within a character budget.
  */
 export function buildHistory(messages: HistoryMessage[], locale: 'fr' | 'en', maxChars = HISTORY_MAX_CHARS): ChatTurn[] {
-  const turns: Array<{ role: 'user' | 'assistant'; content: string }> = [];
+  const turns: { role: 'user' | 'assistant'; content: string }[] = [];
   for (const m of messages) {
     const text = `${m.role === 'user' ? attachmentNote(m.attachments, locale) : ''}${m.content}`.trim();
     if (!text) continue;

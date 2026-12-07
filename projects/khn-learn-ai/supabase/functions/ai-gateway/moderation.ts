@@ -63,9 +63,9 @@ export type ModerationInput = {
   isMinor: boolean;
   age: number;
   text: string;
-  images?: Array<{ mediaType: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'; data: string }>;
+  images?: { mediaType: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'; data: string }[];
   /** Base64 PDF documents (checked for minors). */
-  documents?: Array<{ data: string }>;
+  documents?: { data: string }[];
 };
 
 /** Moderation needs a bounded excerpt only: long texts are sampled at both ends. */

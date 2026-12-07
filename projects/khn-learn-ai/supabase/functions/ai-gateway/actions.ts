@@ -285,7 +285,7 @@ const examGenerate: Run<'exam.generate'> = async (req, ctx, deps, meter, signal)
     schema: ExamOutputSchema,
     baseTokens: 12_000,
   });
-  const kept: Array<{ question: Question; points: number }> = [];
+  const kept: { question: Question; points: number }[] = [];
   for (const q of raw.questions.slice(0, req.questionCount)) {
     const question = normalizeAiQuestion({ ...q, lesson_index: null }, { id: uuid(), position: kept.length });
     if (question) kept.push({ question, points: q.points });

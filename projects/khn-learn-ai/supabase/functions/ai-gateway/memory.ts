@@ -30,11 +30,11 @@ function normalize(s: string): string {
 
 /** Drops empty, too long, duplicated or sensitive-looking items. */
 export function filterMemoryItems(
-  items: Array<{ kind: MemoryKind; content: string }>,
+  items: { kind: MemoryKind; content: string }[],
   existing: MemoryItem[],
-): Array<{ kind: MemoryKind; content: string }> {
+): { kind: MemoryKind; content: string }[] {
   const seen = new Set(existing.map((m) => normalize(m.content)));
-  const out: Array<{ kind: MemoryKind; content: string }> = [];
+  const out: { kind: MemoryKind; content: string }[] = [];
   for (const item of items.slice(0, 2)) {
     const content = item.content.replace(/\s+/g, ' ').trim();
     if (content.length < 8 || content.length > 160 || SENSITIVE.test(content)) continue;

@@ -88,7 +88,7 @@ export interface Store {
   logModeration(row: ModerationLog): Promise<void>;
   listMemory(learnerId: string, limit: number): Promise<MemoryItem[]>;
   countMemory(learnerId: string): Promise<number>;
-  insertMemory(learnerId: string, items: Array<{ kind: MemoryKind; content: string }>): Promise<void>;
+  insertMemory(learnerId: string, items: { kind: MemoryKind; content: string }[]): Promise<void>;
   getConversation(id: string): Promise<ConversationInfo | null>;
   createConversation(input: { learnerId: string; assistantId: AssistantId; title: string }): Promise<ConversationInfo>;
   touchConversation(id: string): Promise<void>;

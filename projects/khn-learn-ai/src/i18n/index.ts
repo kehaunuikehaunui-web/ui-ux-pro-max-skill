@@ -1,3 +1,4 @@
+/* eslint-disable import/no-named-as-default-member -- i18next documents calling the default instance's methods. */
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 

@@ -111,12 +111,17 @@ export function SessionProvider({ children }: PropsWithChildren) {
     })();
   }, [status, userId]);
 
-  useEffect(() => {
-    if (status === 'signedOut') {
-      bootstrapping.current = null;
-      setAccountReady(null);
-    }
-  }, [status]);
+  // Signing out forgets the bootstrap, so the next sign-in (same account included) runs it again.
+  useEffect(
+    () =>
+      useSession.subscribe((state, prev) => {
+        if (state.status === 'signedOut' && prev.status !== 'signedOut') {
+          bootstrapping.current = null;
+          setAccountReady(null);
+        }
+      }),
+    [],
+  );
 
   // 3. Catalogue + background sync (start, foreground, every few minutes).
   useEffect(() => {

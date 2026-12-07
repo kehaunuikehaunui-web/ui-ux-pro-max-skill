@@ -60,7 +60,7 @@ const mapCard = (r: CardRow): Flashcard => ({
 
 export async function createDeck(
   db: DB,
-  d: { learnerId: string; title: string; subjectId?: string | null; courseId?: string | null; source: Deck['source']; cards: Array<{ front: string; back: string }> },
+  d: { learnerId: string; title: string; subjectId?: string | null; courseId?: string | null; source: Deck['source']; cards: { front: string; back: string }[] },
 ): Promise<string> {
   const id = newId();
   const now = new Date();

@@ -144,7 +144,7 @@ const mapAttempt = (r: AttemptRow): QuizAttempt => ({
 
 export async function listAttempts(db: DB, learnerId: string, opts: { courseId?: string; mode?: QuizMode; limit?: number } = {}): Promise<QuizAttempt[]> {
   const where = ['learner_id = ?'];
-  const params: Array<string | number> = [learnerId];
+  const params: (string | number)[] = [learnerId];
   if (opts.courseId) {
     where.push('course_id = ?');
     params.push(opts.courseId);
@@ -213,7 +213,7 @@ export async function getXpOverview(db: DB, learnerId: string): Promise<XpOvervi
   return { total, today, byDay, activityDays: rows.filter((r) => r.n > 0).map((r) => r.day) };
 }
 
-export async function listBadges(db: DB, learnerId: string): Promise<Array<{ badgeId: BadgeId; earnedAt: string }>> {
+export async function listBadges(db: DB, learnerId: string): Promise<{ badgeId: BadgeId; earnedAt: string }[]> {
   const rows = await db.getAllAsync<{ badge_id: string; earned_at: string }>(
     'SELECT badge_id, earned_at FROM learner_badges WHERE learner_id = ? ORDER BY earned_at',
     learnerId,

@@ -21,7 +21,7 @@ import { scheduleSync } from '@/services/sync';
 import { radii, spacing } from '@/theme/tokens';
 
 const MESSAGE_LIMITS = [10, 20, 30, 50, 100];
-const MINUTE_LIMITS: Array<number | null> = [null, 15, 30, 45, 60, 90, 120];
+const MINUTE_LIMITS: (number | null)[] = [null, 15, 30, 45, 60, 90, 120];
 
 export default function ParentalScreen() {
   const { learnerId } = useLocalSearchParams<{ learnerId: string }>();

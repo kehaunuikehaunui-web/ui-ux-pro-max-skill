@@ -486,7 +486,7 @@ export type AiResponseMap = {
   'sheet.generate': { sheet: SheetOutput };
   'flashcards.generate': { cards: FlashcardsOutput['cards'] };
   'quiz.generate': { title: string; questions: Question[] };
-  'exam.generate': { title: string; instructions: string; durationMinutes: number; items: Array<{ question: Question; points: number }> };
+  'exam.generate': { title: string; instructions: string; durationMinutes: number; items: { question: Question; points: number }[] };
   'exam.correct': { correction: ExamCorrectionOutput };
   'document.summarize': { summary: SummaryOutput };
   translate: { translation: TranslationOutput };

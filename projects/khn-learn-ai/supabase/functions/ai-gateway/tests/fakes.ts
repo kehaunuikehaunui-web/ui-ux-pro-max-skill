@@ -66,12 +66,12 @@ export class FakeStore implements Store {
     ],
   ]);
   assistants = new Map<string, AssistantConfig>();
-  usage: Array<UsageLog & { createdAt: string }> = [];
+  usage: (UsageLog & { createdAt: string })[] = [];
   moderation: ModerationLog[] = [];
-  memory: Array<MemoryItem & { learnerId: string }> = [];
+  memory: (MemoryItem & { learnerId: string })[] = [];
   conversations: ConversationInfo[] = [];
-  messages: Array<{ id: string; conversationId: string; role: 'user' | 'assistant'; content: string; attachments: AttachmentMeta[]; moderated: boolean; model: string | null }> = [];
-  courses: Array<{ course: Course; ownerId: string; ownerLearnerId: string; locale: string }> = [];
+  messages: { id: string; conversationId: string; role: 'user' | 'assistant'; content: string; attachments: AttachmentMeta[]; moderated: boolean; model: string | null }[] = [];
+  courses: { course: Course; ownerId: string; ownerLearnerId: string; locale: string }[] = [];
 
   getUser(token: string) {
     return Promise.resolve(token === TOKEN ? { id: OWNER } : null);
@@ -109,7 +109,7 @@ export class FakeStore implements Store {
   countMemory(learnerId: string) {
     return Promise.resolve(this.memory.filter((m) => m.learnerId === learnerId).length);
   }
-  insertMemory(learnerId: string, items: Array<{ kind: MemoryItem['kind']; content: string }>) {
+  insertMemory(learnerId: string, items: { kind: MemoryItem['kind']; content: string }[]) {
     for (const i of items) this.memory.push({ id: crypto.randomUUID(), learnerId, ...i });
     return Promise.resolve();
   }
@@ -176,7 +176,7 @@ export type FakeLlmOptions = {
 };
 
 export class FakeLlm implements Llm {
-  structuredCalls: Array<StructuredCall<unknown>> = [];
+  structuredCalls: StructuredCall<unknown>[] = [];
   streamCalls: StreamCall[] = [];
   constructor(private readonly opts: FakeLlmOptions = {}) {}
 

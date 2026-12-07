@@ -28,8 +28,8 @@ type SummaryRow = {
   owner_learner_id: string | null;
   version: number;
   updated_at: string;
-  lessons: Array<{ count: number }>;
-  questions: Array<{ count: number }>;
+  lessons: { count: number }[];
+  questions: { count: number }[];
 };
 
 /**
@@ -54,7 +54,7 @@ export async function refreshCatalogue(): Promise<boolean> {
   const { data, error } = await query;
   if (error) throw error;
   const rows = data as unknown as SummaryRow[];
-  const summaries: Array<Omit<CourseSummary, 'downloaded' | 'bundled'>> = rows.map((r) => ({
+  const summaries: Omit<CourseSummary, 'downloaded' | 'bundled'>[] = rows.map((r) => ({
     id: r.id,
     subjectId: r.subject_id as CourseSummary['subjectId'],
     title: r.title,
@@ -90,8 +90,8 @@ export async function downloadCourse(courseId: string): Promise<Course> {
     .single();
   if (error) throw error.code === 'PGRST116' ? new AppError('not_found') : error;
   const row = data as unknown as Record<string, unknown> & {
-    lessons: Array<Record<string, unknown>>;
-    questions: Array<Record<string, unknown>>;
+    lessons: Record<string, unknown>[];
+    questions: Record<string, unknown>[];
   };
   const parsed = CourseSchema.safeParse({
     id: row.id,

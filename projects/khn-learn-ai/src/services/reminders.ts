@@ -1,4 +1,6 @@
 import * as Notifications from 'expo-notifications';
+// Named import: eslint-plugin-import cannot follow this enum through the namespace re-export.
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 /** Daily study reminder: a local notification, no server and no push token involved. */
@@ -25,7 +27,7 @@ export async function hasReminderPermission(): Promise<boolean> {
 export async function scheduleDailyReminder(hour: number, minute: number, texts: ReminderTexts): Promise<void> {
   if (!remindersSupported) return;
   if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CHANNEL_ID, { name: texts.channelName, importance: Notifications.AndroidImportance.DEFAULT });
+    await Notifications.setNotificationChannelAsync(CHANNEL_ID, { name: texts.channelName, importance: AndroidImportance.DEFAULT });
   }
   await cancelDailyReminder();
   await Notifications.scheduleNotificationAsync({

@@ -195,7 +195,7 @@ export type QuestionHistory = Record<string, { attempts: number; wrong: number; 
 
 /** Aggregates per-question history from previous attempts' outcomes. */
 export function buildHistory(
-  attempts: Array<{ completedAt: string; outcomes: QuestionOutcome[] }>,
+  attempts: { completedAt: string; outcomes: QuestionOutcome[] }[],
 ): QuestionHistory {
   const history: QuestionHistory = {};
   for (const attempt of attempts) {

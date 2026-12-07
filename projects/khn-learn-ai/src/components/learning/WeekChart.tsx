@@ -7,7 +7,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing } from '@/theme/tokens';
 
 /** 7-day XP bars. The whole chart is one accessible summary (values listed). */
-export function WeekChart({ week, goal }: { week: Array<{ day: string; xp: number }>; goal: number }) {
+export function WeekChart({ week, goal }: { week: { day: string; xp: number }[]; goal: number }) {
   const { colors } = useTheme();
   const { i18n } = useTranslation();
   const max = Math.max(goal, ...week.map((d) => d.xp), 1);

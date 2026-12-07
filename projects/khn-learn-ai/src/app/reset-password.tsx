@@ -14,17 +14,15 @@ import { userMessage } from '@/services/errors';
 export default function ResetPasswordScreen() {
   const { t } = useTranslation();
   const url = Linking.useURL();
-  const [ready, setReady] = useState<boolean | null>(null);
+  // Without a backend there is no recovery session to open.
+  const [ready, setReady] = useState<boolean | null>(() => (supabase ? null : false));
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!supabase) {
-      setReady(false);
-      return;
-    }
+    if (!supabase) return;
     if (Platform.OS === 'web') {
       // supabase-js reads the tokens from the URL itself (detectSessionInUrl).
       void supabase.auth.getSession().then(({ data }) => setReady(!!data.session));

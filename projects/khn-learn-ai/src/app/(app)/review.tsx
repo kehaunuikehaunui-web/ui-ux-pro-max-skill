@@ -13,7 +13,7 @@ import { useLearner } from '@/providers/SessionProvider';
 import { finishReviewSession, reviewCardWithReward, type Reward } from '@/services/learning';
 import { radii, spacing } from '@/theme/tokens';
 
-const GRADES: Array<{ grade: SrsGrade; variant: 'danger' | 'secondary' | 'primary' | 'accent' }> = [
+const GRADES: { grade: SrsGrade; variant: 'danger' | 'secondary' | 'primary' | 'accent' }[] = [
   { grade: 'again', variant: 'danger' },
   { grade: 'hard', variant: 'secondary' },
   { grade: 'good', variant: 'primary' },

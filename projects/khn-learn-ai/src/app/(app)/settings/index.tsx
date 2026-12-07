@@ -22,7 +22,7 @@ import { useSession } from '@/stores/session';
 import { useSettings, type TextSize, type ThemePreference } from '@/stores/settings';
 import { spacing } from '@/theme/tokens';
 
-const REMINDER_TIMES: Array<[number, number]> = [
+const REMINDER_TIMES: [number, number][] = [
   [7, 30],
   [12, 30],
   [17, 0],

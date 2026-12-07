@@ -141,7 +141,7 @@ export async function saveCourse(db: DB, course: Course, opts: { bundled?: boole
 }
 
 /** Catalogue entries known from the server (content not downloaded yet). */
-export async function upsertCatalogue(db: DB, courses: Array<Omit<CourseSummary, 'downloaded' | 'bundled'>>): Promise<void> {
+export async function upsertCatalogue(db: DB, courses: Omit<CourseSummary, 'downloaded' | 'bundled'>[]): Promise<void> {
   for (const c of courses) {
     await db.runAsync(
       `INSERT INTO courses (id, subject_id, title, summary, level, age_min, age_max, locale, duration_minutes, source, tags,

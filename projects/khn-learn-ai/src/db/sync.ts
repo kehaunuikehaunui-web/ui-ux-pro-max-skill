@@ -21,7 +21,7 @@ export type PushPayload = {
   learner_memory: Row[];
 };
 
-const TABLES: Array<{ name: keyof PushPayload; json?: string[]; bools?: string[]; key: string[] }> = [
+const TABLES: { name: keyof PushPayload; json?: string[]; bools?: string[]; key: string[] }[] = [
   { name: 'course_progress', json: ['completed_lessons'], key: ['learner_id', 'course_id'] },
   { name: 'quiz_attempts', json: ['outcomes'], key: ['id'] },
   { name: 'xp_events', key: ['id'] },

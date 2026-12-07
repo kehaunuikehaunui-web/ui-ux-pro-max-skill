@@ -1,5 +1,5 @@
 import { SCHOOL_LEVELS, type SchoolLevel } from '@shared/contracts';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -34,16 +34,14 @@ export default function OnboardingScreen() {
   const [name, setName] = useState(learner?.displayName ?? '');
   const [birthYear, setBirthYear] = useState('');
   const [who, setWho] = useState<Who>('me');
-  const [level, setLevel] = useState<SchoolLevel>(learner?.level ?? 'college');
+  // The learner's level, else one suggested from the age, until the user picks one.
+  const [chosenLevel, setLevel] = useState<SchoolLevel | null>(null);
+  const level: SchoolLevel =
+    chosenLevel ?? learner?.level ?? (learner && learner.birthYear > 0 ? defaultLevelForAge(ageFromBirthYear(learner.birthYear)) : 'college');
   const [goals, setGoals] = useState<Goal[]>([]);
   const [daily, setDaily] = useState<DailyGoalKey>('regular');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-
-  // Suggest a level from the age once the profile is known.
-  useEffect(() => {
-    if (learner && learner.birthYear > 0) setLevel(learner.level ?? defaultLevelForAge(ageFromBirthYear(learner.birthYear)));
-  }, [learner]);
 
   const canContinue = useMemo(() => {
     if (step === 'identity') {

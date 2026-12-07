@@ -76,7 +76,7 @@ async function runSync(): Promise<SyncResult> {
       if (size === 0) break;
       const { data, error } = await supabase.rpc('sync_push', { p_changes: payload as never });
       if (error) throw error;
-      const result = data as { applied: number; rejected: Array<{ table: string; key: string; error: string }> };
+      const result = data as { applied: number; rejected: { table: string; key: string; error: string }[] };
       if (result.rejected.length) console.warn('[sync] rows rejected by the server', result.rejected);
       // Rejections are deterministic (constraints, ownership): retrying would loop forever.
       await markClean(db, payload);

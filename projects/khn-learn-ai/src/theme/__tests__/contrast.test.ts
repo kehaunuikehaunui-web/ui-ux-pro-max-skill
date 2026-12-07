@@ -2,7 +2,7 @@ import { contrastRatio, parseHex } from '../contrast';
 import { themes, tones, type ColorRoles, type ThemeName } from '../themes';
 
 /** [foreground, background] role pairs actually used for text (WCAG AA 4.5:1). */
-const TEXT_PAIRS: Array<[keyof ColorRoles, keyof ColorRoles]> = [
+const TEXT_PAIRS: [keyof ColorRoles, keyof ColorRoles][] = [
   ['text', 'background'],
   ['text', 'surface'],
   ['text', 'surfaceMuted'],
@@ -33,7 +33,7 @@ const TEXT_PAIRS: Array<[keyof ColorRoles, keyof ColorRoles]> = [
 ];
 
 /** Non-text UI components (input borders, focus, icons): WCAG 1.4.11, 3:1. */
-const UI_PAIRS: Array<[keyof ColorRoles, keyof ColorRoles]> = [
+const UI_PAIRS: [keyof ColorRoles, keyof ColorRoles][] = [
   ['borderStrong', 'surface'],
   ['borderStrong', 'background'],
   ['primary', 'surface'],
