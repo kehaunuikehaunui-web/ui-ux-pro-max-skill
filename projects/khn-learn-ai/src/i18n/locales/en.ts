@@ -107,6 +107,8 @@ const en: TranslationShape = {
       'You must be 15 or older to create an account. Ask a parent to create a child profile for you.',
     mustAcceptTerms: 'You must accept the terms to continue.',
     signUpFailed: 'Could not create the account. Check the information entered.',
+    emailDeliveryUnavailable:
+      'The server does not send e-mails to this address yet (e-mail delivery still to be set up). Please try again later.',
   },
   onboarding: {
     title: 'Welcome to KHN LEARN AI',

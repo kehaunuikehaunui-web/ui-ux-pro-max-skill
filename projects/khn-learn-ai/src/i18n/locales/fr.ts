@@ -113,6 +113,8 @@ const fr = {
       'Vous devez avoir 15 ans ou plus pour créer un compte. Demandez à un parent de créer un profil enfant pour vous.',
     mustAcceptTerms: 'Vous devez accepter les conditions pour continuer.',
     signUpFailed: 'Impossible de créer le compte. Vérifiez les informations saisies.',
+    emailDeliveryUnavailable:
+      'Le serveur n’envoie pas encore d’e-mails à cette adresse (envoi d’e-mails à configurer). Réessayez plus tard.',
   },
   onboarding: {
     title: 'Bienvenue dans KHN LEARN AI',

@@ -6,7 +6,7 @@ Résultats de la dernière exécution complète (8 décembre 2026, dans le conte
 |---|---|---|
 | TypeScript strict | `npm run typecheck` | 0 erreur |
 | ESLint (config Expo + règles React Compiler) | `npx eslint . --max-warnings 0` | 0 erreur, 0 avertissement |
-| Tests unitaires et composants (Jest) | `npx jest` | 228 tests, 23 suites, tous réussis |
+| Tests unitaires et composants (Jest) | `npx jest` | 232 tests, 23 suites, tous réussis |
 | Types des Edge Functions (Deno) | `npm run functions:check` | OK |
 | Tests des Edge Functions (Deno) | `npm run functions:test` | 44 tests réussis |
 | Base de données (pgTAP) | `npm run db:test:local` (PostgreSQL 16) et `npm run db:test` (Supabase local, `pg_prove`) | 78 assertions réussies (53 + 25) sur les deux |
@@ -25,7 +25,9 @@ Résultats de la dernière exécution complète (8 décembre 2026, dans le conte
 8 décembre 2026, ensuite : `ai-gateway` et `account` acceptent les nouvelles clés API Supabase
 (clé secrète de `SUPABASE_SECRET_KEYS`, sinon clé legacy `service_role`) et le build refuse une clé
 serveur comme clé publique. Toutes les vérifications du tableau ont été rejouées après ce
-changement.
+changement. Puis messages d'inscription propres aux refus d'e-mail du serveur (adresse hors de
+l'équipe sans SMTP personnalisé, limite d'e-mails, adresse refusée) : typecheck, ESLint, Jest,
+export et recherche de secrets rejoués.
 
 ## Ce que couvrent les suites
 
@@ -37,7 +39,9 @@ changement.
 - Services : chat en streaming (événements SSE, remplacement après modération, erreurs), agents de
   création de cours (ordre, rédacteurs en parallèle, relance d'une erreur transitoire, arrêt sur
   blocage de sécurité ou cours refusé par le relecteur), pièces jointes (taille, types), demande de
-  réinitialisation du mot de passe (limite d'e-mails signalée, aucune révélation de compte).
+  réinitialisation du mot de passe (limite d'e-mails signalée, aucune révélation de compte),
+  inscription (confirmation demandée ; adresse hors de l'équipe sans SMTP personnalisé, limite
+  d'e-mails et adresse refusée signalées chacune par leur message).
 - Bibliothèques : analyseur Markdown, découpage pour la synthèse vocale, flux SSE, typographie
   française, catalogue des assistants, normalisation des questions générées, détection du retour du
   réseau.

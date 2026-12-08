@@ -27,6 +27,11 @@ export async function signUp(input: SignUpInput): Promise<{ needsConfirmation: b
   });
   if (error) {
     if (/account_holder_too_young|database error saving new user/i.test(error.message)) throw new AppError('account_holder_too_young');
+    // Without custom SMTP, a hosted project only e-mails its organization's team members, a few
+    // times per hour: any other address cannot receive the confirmation e-mail.
+    if (error.code === 'email_address_not_authorized') throw new AppError('email_delivery_unavailable', error.message);
+    if (error.code === 'over_email_send_rate_limit') throw new AppError('email_rate_limited', error.message);
+    if (error.code === 'email_address_invalid') throw new AppError('email_invalid', error.message);
     throw new AppError('sign_up_failed', error.message);
   }
   return { needsConfirmation: !data.session };

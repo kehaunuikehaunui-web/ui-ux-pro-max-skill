@@ -70,7 +70,8 @@ Procédures : [SETUP.md](SETUP.md) (Supabase, secrets, premier administrateur) e
 Par ordre de priorité :
 
 1. **Finaliser le projet hébergé** : secret `ANTHROPIC_API_KEY`, réglages Auth (URL de redirection,
-   mots de passe, confirmation d'e-mail), SMTP, premier administrateur ; puis relier l'application
+   mots de passe, confirmation d'e-mail), SMTP (sans lui, seules les adresses des membres de
+   l'équipe Supabase peuvent s'inscrire), premier administrateur ; puis relier l'application
    (`EXPO_PUBLIC_SUPABASE_URL`, clé publishable) et tester une inscription réelle depuis l'app.
    Facultatif ensuite : désactiver les clés legacy, aux conditions de SETUP.md §3.
 2. **Valider l'IA avec une vraie clé** : latence, qualité pédagogique par âge, coût par action,

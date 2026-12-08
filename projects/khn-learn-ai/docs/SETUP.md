@@ -136,10 +136,16 @@ officiels. Il peut être rejoué sans risque (`on conflict`).
   la mise en production.
 - **Mots de passe** : 10 caractères minimum, minuscules, majuscules et chiffres (même règle que
   l'application, `src/domain/validation.ts`).
-- **Confirmation d'e-mail** : à activer en production (désactivée en local pour les tests) ;
-  après l'inscription, l'application demande de confirmer l'adresse avant la connexion.
-- **SMTP** : configurer un SMTP personnalisé avant la production (le SMTP par défaut de Supabase
-  est limité à quelques messages par heure).
+- **Confirmation d'e-mail** : activée par défaut sur un projet hébergé, à laisser activée
+  (désactivée en local pour les tests) ; après l'inscription, l'application demande de confirmer
+  l'adresse avant la connexion.
+- **SMTP** : sans SMTP personnalisé, Supabase n'envoie les e-mails d'Auth qu'aux adresses des
+  membres de l'équipe de l'organisation, et seulement quelques-uns par heure. Toute autre adresse
+  est refusée à l'inscription (`email_address_not_authorized` ; l'application affiche « Le serveur
+  n'envoie pas encore d'e-mails à cette adresse ») et ne reçoit pas le lien de réinitialisation.
+  Avant d'ouvrir l'inscription : créer un compte chez un fournisseur d'e-mails compatible SMTP
+  (Brevo, Resend, Postmark, AWS SES…), puis saisir hôte, port, utilisateur, mot de passe et
+  adresse d'expédition dans la page SMTP des réglages *Authentication* du tableau de bord.
 
 `npx supabase config push` peut appliquer ces réglages depuis `config.jsonc`, mais ce fichier contient
 des URL de développement (`exp://**`, `localhost`) : vérifier d'abord avec `npx supabase config diff`.
