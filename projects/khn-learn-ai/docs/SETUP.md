@@ -83,7 +83,7 @@ Variables optionnelles de la passerelle :
 Choisir une région de l'Union européenne (données d'élèves, RGPD).
 
 **Projet déjà créé (8 décembre 2026).** Un projet existe sur le compte du propriétaire : région
-`eu-west-3` (Paris), offre gratuite. Il contient les 5 migrations, avec un historique aligné sur les
+`eu-west-3` (Paris), offre gratuite. Il contient les 6 migrations, avec un historique aligné sur les
 fichiers de `supabase/migrations` (un `db push` n'appliquera que les migrations nouvelles), les
 données initiales et les fonctions `ai-gateway` et `account`. Sa référence, son URL et ses clés
 restent hors de ce dépôt public : tableau de bord Supabase, *Settings* > *API Keys*.

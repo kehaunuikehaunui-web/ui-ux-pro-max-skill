@@ -55,11 +55,13 @@ projects/khn-learn-ai/
 │   ├── stores/              Zustand : réglages, session, examen en cours
 │   └── theme/               Jetons (couleurs, typographie, espacements), thèmes clair/sombre
 ├── supabase/
-│   ├── migrations/          Schéma, sécurité (RLS, privilèges), RPC, console d'administration
+│   ├── migrations/          Schéma, sécurité (RLS, privilèges), RPC, console d'administration,
+│   │                        correctifs des alertes Supabase (search_path, index, politiques)
 │   ├── functions/           ai-gateway, account, _shared (contrats, HTTP, normalisation)
 │   ├── tests/database/      Tests pgTAP (sécurité, administration)
 │   └── seed.sql             Matières, configuration des assistants, cours officiels
-└── scripts/                 Tests base de données, génération du seed et des icônes
+└── scripts/                 Tests base de données (dont matrice d'accès RLS), génération du seed
+                             et des icônes
 ```
 
 ## Navigation

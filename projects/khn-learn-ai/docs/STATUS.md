@@ -47,7 +47,7 @@ implémenté et testé avec des doubles (faux modèle, faux serveur), pas exécu
 | Interface | Thèmes clair/sombre, 4 tailles de texte, accessibilité, téléphone, tablette, paysage | Vérifié (navigateur) |
 | Langues | Français par défaut, anglais complet | Vérifié (parité testée) |
 | Qualité | TypeScript strict, ESLint 0 avertissement, CI GitHub Actions | Vérifié localement ; CI : s'exécutera à la première pull request (ou au premier push sur `main`) |
-| Déploiement | Projet Supabase hébergé (UE) : migrations, données initiales, fonctions `ai-gateway` et `account` | Vérifié depuis la base : schéma et données identiques au dépôt, RLS en lecture anonyme et avec deux comptes de test (transaction annulée), code des fonctions identique ; appels HTTP non testés |
+| Déploiement | Projet Supabase hébergé (UE) : migrations, données initiales, fonctions `ai-gateway` et `account` | Vérifié depuis la base : schéma et données identiques au dépôt, RLS en lecture anonyme, avec deux comptes de test et par la matrice d'accès à 5 profils (transactions annulées), alertes de performance corrigées, code des fonctions identique ; appels HTTP non testés |
 
 Détail des tests et de leurs résultats : [TESTING.md](TESTING.md).
 
@@ -84,11 +84,9 @@ Par ordre de priorité :
    `scripts/e2e-local.mjs` couvre les parcours connectés, pas les comportements natifs).
 7. **Suivi des erreurs en production** : aucun service tiers intégré (choix de confidentialité) ;
    à décider.
-8. **Performance de la base** : le conseiller Supabase signale 15 clés étrangères sans index et 5
-   doubles politiques permissives ; sans effet au volume actuel, à traiter avant la montée en charge.
-9. **Nouvelles clés API Supabase** : les fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY`,
+8. **Nouvelles clés API Supabase** : les fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY`,
    active sur le projet ; les migrer vers `SUPABASE_SECRET_KEYS` avant de désactiver les clés legacy.
-10. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
+9. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
    au-delà du français et de l'anglais, numéros d'aide hors de France.
 
 ## Hypothèses retenues

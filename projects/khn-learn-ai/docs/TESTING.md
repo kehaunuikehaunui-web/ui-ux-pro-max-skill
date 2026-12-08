@@ -14,8 +14,10 @@ Résultats de la dernière exécution complète (7 décembre 2026, dans le conte
 | Absence de secrets dans les bundles | voir la CI | aucune occurrence |
 | Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 28 vérifications réussies, 3 exécutions consécutives |
 
-8 décembre 2026 : migration `20261208000100_lint_search_path.sql` ajoutée ; pgTAP rejoué avec elle
-sur PostgreSQL 16 : 78 assertions réussies. Vérifications du projet hébergé :
+8 décembre 2026 : migrations `20261208000100_lint_search_path.sql` et
+`20261208000200_perf_indexes_policies.sql` ajoutées ; pgTAP rejoué avec elles sur PostgreSQL 16 :
+78 assertions réussies ; matrice d'accès identique avant et après (voir
+[Matrice d'accès](#matrice-daccès-rls)). Vérifications du projet hébergé :
 [Projet Supabase hébergé](#projet-supabase-hébergé).
 
 ## Ce que couvrent les suites
@@ -65,6 +67,21 @@ npm run db:test:local
 ```
 
 Avec Docker et la CLI Supabase : `npm run db:test` (exécute `supabase test db`).
+
+### Matrice d'accès (RLS)
+
+`scripts/db/rls-matrix.sql` vérifie qu'un changement de politiques ou de privilèges ne change pas
+les droits. Dans une transaction annulée, il crée deux membres, un modérateur et un administrateur,
+des cours privés, signalés et en brouillon, puis relève pour l'anonyme et chaque compte ce qu'il voit
+(16 lectures) et l'issue de 46 écritures sur `courses`, `lessons`, `questions` et `subjects`
+(lignes touchées ou code d'erreur), chacune annulée : 310 résultats. Il se termine toujours par
+`ERROR: MATRIX md5=<empreinte> <résultats>`. Même empreinte avant et après un changement = mêmes
+droits. Référence actuelle (migrations jusqu'à `20261208000200`, seed du dépôt) :
+`d874294caa478371c0115dceb367e39d`.
+
+```bash
+psql -d khn_learn_test -f scripts/db/rls-matrix.sql   # après npm run db:test:local
+```
 
 ## QA de l'application
 
@@ -160,11 +177,12 @@ possible depuis cet environnement (voir la section suivante).
 
 | Vérification | Méthode | Résultat |
 |---|---|---|
-| Schéma identique au dépôt | Empreintes (fonctions, privilèges des rôles `anon` et `authenticated`, RLS, politiques, colonnes, contraintes, index, déclencheurs) comparées à une base PostgreSQL 16 construite depuis les fichiers du dépôt | 10 empreintes identiques, avant la migration `20261208000100` appliquée ensuite des deux côtés |
+| Schéma identique au dépôt | Empreintes (fonctions, privilèges des rôles `anon` et `authenticated`, RLS, politiques, colonnes, contraintes, index, déclencheurs) comparées à une base PostgreSQL 16 construite depuis les fichiers du dépôt | 10 empreintes identiques (contrôle refait après les 6 migrations) |
 | Données initiales | Empreintes md5 des lignes (matières, assistants, cours, leçons, questions) et nombre d'espaces insécables | 6 empreintes identiques (449 espaces insécables conservées) |
-| Historique des migrations | `supabase_migrations.schema_migrations` | 5 versions, mêmes numéros que les fichiers |
+| Historique des migrations | `supabase_migrations.schema_migrations` | 6 versions, mêmes numéros que les fichiers |
 | Alertes de sécurité Supabase | Conseiller de sécurité | `search_path` non fixé sur `min_account_age` : corrigé par `20261208000100` ; restent 12 alertes assumées, de deux types (ci-dessous) |
-| Alertes de performance Supabase | Conseiller de performance | 15 clés étrangères sans index (INFO) ; 20 index encore jamais utilisés (INFO, attendu sur une base vide) ; 5 doubles politiques permissives (WARN : insertion et mise à jour de `courses`, lecture de `lessons`, `questions` et `subjects`). Non traitées : sans effet au volume actuel, à reprendre avant la montée en charge |
+| Alertes de performance Supabase | Conseiller de performance | Avant `20261208000200` : 15 clés étrangères sans index, 5 doubles politiques permissives (insertion et mise à jour de `courses`, lecture de `lessons`, `questions` et `subjects`). Après : aucune. Reste « index jamais utilisé » (INFO), attendu sans trafic réel |
+| Droits inchangés par `20261208000200` | [Matrice d'accès](#matrice-daccès-rls), transaction annulée | Même empreinte sur les bases locales avant et après, et sur le projet hébergé avant et après ; aucune donnée restante |
 | Lecture anonyme | Rôle `anon`, mêmes règles que l'API REST | 4 tables lisibles (8 matières, 9 cours, 27 leçons, 73 questions), 18 refusées ; identique à la base de référence |
 | Comptes, RLS, contrôle parental | Deux comptes de test dans une transaction annulée | Résultats ci-dessous ; aucune donnée restante (0 compte, 0 profil) |
 | Code des fonctions | Code stocké relu via l'API de gestion, comparé octet par octet | `account` : 4 fichiers sur 4 identiques ; `ai-gateway` : 19 sur 19 identiques (les 2 fichiers ne contenant que des types ne sont pas embarqués, sans effet à l'exécution) |
