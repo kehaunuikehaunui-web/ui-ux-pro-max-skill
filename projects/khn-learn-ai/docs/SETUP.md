@@ -82,6 +82,17 @@ Variables optionnelles de la passerelle :
 
 Choisir une région de l'Union européenne (données d'élèves, RGPD).
 
+**Projet déjà créé (8 décembre 2026).** Un projet existe sur le compte du propriétaire : région
+`eu-west-3` (Paris), offre gratuite. Il contient les 5 migrations, avec un historique aligné sur les
+fichiers de `supabase/migrations` (un `db push` n'appliquera que les migrations nouvelles), les
+données initiales et les fonctions `ai-gateway` et `account`. Sa référence, son URL et ses clés
+restent hors de ce dépôt public : tableau de bord Supabase, *Settings* > *API Keys*.
+Vérifications faites : [TESTING.md](TESTING.md#projet-supabase-hébergé). Restent à régler dans le
+tableau de bord : le secret `ANTHROPIC_API_KEY`, les réglages Auth, le SMTP et le premier
+administrateur (ci-dessous).
+
+Pour un nouveau projet, ou pour redéployer depuis un ordinateur :
+
 ```bash
 npx supabase login
 npx supabase link --project-ref <ref-du-projet>
@@ -90,6 +101,15 @@ npx supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
 npx supabase functions deploy ai-gateway
 npx supabase functions deploy account
 ```
+
+Sans ordinateur, le secret se règle dans le tableau de bord : *Edge Functions* > *Secrets*, nom
+`ANTHROPIC_API_KEY` (Supabase n'exige pas de redéploiement). Tant qu'il manque, la passerelle répond
+`503 ai_not_configured` et l'application affiche que l'IA n'est pas configurée.
+
+Clés API : le projet expose une clé publishable et la clé legacy `anon` ; les clés legacy y sont
+donc actives. Les deux fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY` : ne pas
+désactiver les clés legacy (*Settings* > *API Keys*) avant d'avoir migré les fonctions vers
+`SUPABASE_SECRET_KEYS`.
 
 `supabase/config.jsonc` déclare les deux fonctions avec `verify_jwt: false` : elles vérifient
 elles-mêmes le jeton (`auth.getUser`) et répondent aux requêtes CORS `OPTIONS`

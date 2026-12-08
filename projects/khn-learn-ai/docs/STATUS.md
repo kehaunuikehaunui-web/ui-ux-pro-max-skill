@@ -1,15 +1,18 @@
 # État du projet
 
-Mise à jour : 7 décembre 2026.
+Mise à jour : 8 décembre 2026.
 
 **En bref.** L'application est complète côté code : 40 écrans, backend Supabase (22 tables sous RLS),
 passerelle IA à 8 assistants, mode hors ligne, contrôle parental, administration. Tout ce qui peut
 s'exécuter sans compte externe a été vérifié : tests automatisés, parcours dans un navigateur, et
 28 vérifications de bout en bout contre une pile Supabase locale complète (comptes et mot de passe
 oublié, profils enfants et limite de temps, synchronisation et hors ligne, téléchargement de cours,
-les 6 écrans d'administration, export et suppression de compte). Restent à vérifier avec vos accès :
-les réponses réelles de l'IA (clé Anthropic), le projet Supabase hébergé (envoi réel des e-mails
-compris), les builds natifs signés et la publication.
+les 6 écrans d'administration, export et suppression de compte). Le projet Supabase hébergé (UE,
+Paris) est créé : schéma, données initiales et les deux fonctions y sont déployés, puis vérifiés
+depuis la base et le code stocké ; aucun appel HTTP réel n'a pu le tester depuis cet environnement
+(accès réseau non accordé). Restent à faire avec vos accès : clé Anthropic (secret du projet
+hébergé) puis validation des réponses réelles de l'IA, réglages Auth et SMTP du projet hébergé,
+builds natifs signés et publication.
 
 ## Fonctionnalités
 
@@ -44,6 +47,7 @@ implémenté et testé avec des doubles (faux modèle, faux serveur), pas exécu
 | Interface | Thèmes clair/sombre, 4 tailles de texte, accessibilité, téléphone, tablette, paysage | Vérifié (navigateur) |
 | Langues | Français par défaut, anglais complet | Vérifié (parité testée) |
 | Qualité | TypeScript strict, ESLint 0 avertissement, CI GitHub Actions | Vérifié localement ; CI : s'exécutera à la première pull request (ou au premier push sur `main`) |
+| Déploiement | Projet Supabase hébergé (UE) : migrations, données initiales, fonctions `ai-gateway` et `account` | Vérifié depuis la base : schéma et données identiques au dépôt, RLS en lecture anonyme et avec deux comptes de test (transaction annulée), code des fonctions identique ; appels HTTP non testés |
 
 Détail des tests et de leurs résultats : [TESTING.md](TESTING.md).
 
@@ -51,8 +55,8 @@ Détail des tests et de leurs résultats : [TESTING.md](TESTING.md).
 
 | Élément | Où l'obtenir | Ce qu'il débloque |
 |---|---|---|
-| Clé `ANTHROPIC_API_KEY` | console.anthropic.com | Les 8 assistants et tous les outils IA |
-| Projet Supabase (région UE) | supabase.com | Comptes, synchronisation, contrôle parental serveur, administration |
+| Clé `ANTHROPIC_API_KEY` | console.anthropic.com, puis secret des Edge Functions du projet | Les 8 assistants et tous les outils IA |
+| Réglages du projet Supabase hébergé (projet déjà créé) | Tableau de bord Supabase, voir [SETUP.md](SETUP.md) | Inscription et e-mails en production, premier administrateur |
 | SMTP (ex. fournisseur d'e-mails transactionnels) | Au choix | E-mails d'inscription et de mot de passe en production |
 | Compte Expo | expo.dev | Builds Android/iOS dans le cloud |
 | Google Play Console / Apple Developer | play.google.com/console, developer.apple.com | Publication |
@@ -65,19 +69,26 @@ Procédures : [SETUP.md](SETUP.md) (Supabase, secrets, premier administrateur) e
 
 Par ordre de priorité :
 
-1. **Valider l'IA avec une vraie clé** : latence, qualité pédagogique par âge, coût par action,
+1. **Finaliser le projet hébergé** : secret `ANTHROPIC_API_KEY`, réglages Auth (URL de redirection,
+   mots de passe, confirmation d'e-mail), SMTP, premier administrateur ; puis relier l'application
+   (`EXPO_PUBLIC_SUPABASE_URL`, clé publishable) et tester une inscription réelle depuis l'app.
+2. **Valider l'IA avec une vraie clé** : latence, qualité pédagogique par âge, coût par action,
    comportement réel de la modération ; ajuster prompts, efforts et quotas.
-2. **Builds natifs et appareils réels** : voix, notifications, appareil photo, trousseau, retour
+3. **Builds natifs et appareils réels** : voix, notifications, appareil photo, trousseau, retour
    haptique, TalkBack et VoiceOver, hors ligne réel puis resynchronisation.
-3. **Mises à jour à distance** : installer `expo-updates` (configuration déjà prête, voir RELEASE.md).
-4. **Contenu** : 9 cours de démonstration seulement ; un catalogue officiel couvrant les programmes
+4. **Mises à jour à distance** : installer `expo-updates` (configuration déjà prête, voir RELEASE.md).
+5. **Contenu** : 9 cours de démonstration seulement ; un catalogue officiel couvrant les programmes
    demande une production et une relecture pédagogique humaines (les outils d'administration et de
    création par IA sont prêts).
-5. **Tests de bout en bout natifs** (Maestro ou Detox) : non mis en place (le scénario web
+6. **Tests de bout en bout natifs** (Maestro ou Detox) : non mis en place (le scénario web
    `scripts/e2e-local.mjs` couvre les parcours connectés, pas les comportements natifs).
-6. **Suivi des erreurs en production** : aucun service tiers intégré (choix de confidentialité) ;
+7. **Suivi des erreurs en production** : aucun service tiers intégré (choix de confidentialité) ;
    à décider.
-7. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
+8. **Performance de la base** : le conseiller Supabase signale 15 clés étrangères sans index et 5
+   doubles politiques permissives ; sans effet au volume actuel, à traiter avant la montée en charge.
+9. **Nouvelles clés API Supabase** : les fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY`,
+   active sur le projet ; les migrer vers `SUPABASE_SECRET_KEYS` avant de désactiver les clés legacy.
+10. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
    au-delà du français et de l'anglais, numéros d'aide hors de France.
 
 ## Hypothèses retenues
@@ -96,13 +107,10 @@ Par ordre de priorité :
 
 ## Questions ouvertes
 
-1. Voulez-vous que je crée et configure le projet Supabase hébergé (migrations, seed, fonctions,
-   réglages Auth) avec le connecteur Supabase disponible dans cette session ? Cela crée une
-   ressource sur votre compte et peut être facturé selon votre offre.
-2. Pays visés au-delà de la France ? (âge minimal, numéros d'aide, programmes scolaires)
-3. Modèle économique : gratuit, abonnement, licences pour écoles ? Il conditionne les quotas IA et
+1. Pays visés au-delà de la France ? (âge minimal, numéros d'aide, programmes scolaires)
+2. Modèle économique : gratuit, abonnement, licences pour écoles ? Il conditionne les quotas IA et
    l'éventuel paiement intégré.
-4. Identité de l'éditeur (raison sociale, e-mail de support, domaine) pour les stores et les
+3. Identité de l'éditeur (raison sociale, e-mail de support, domaine) pour les stores et les
    documents légaux ; les identifiants `com.khn.learnai` vous conviennent-ils ?
-5. Public visé sur les stores : public général avec profils enfants gérés par les parents
+4. Public visé sur les stores : public général avec profils enfants gérés par les parents
    (configuration actuelle) ou catégorie Enfants / programme Familles, plus contraignants ?

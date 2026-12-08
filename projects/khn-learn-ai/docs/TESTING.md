@@ -14,6 +14,10 @@ Résultats de la dernière exécution complète (7 décembre 2026, dans le conte
 | Absence de secrets dans les bundles | voir la CI | aucune occurrence |
 | Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 28 vérifications réussies, 3 exécutions consécutives |
 
+8 décembre 2026 : migration `20261208000100_lint_search_path.sql` ajoutée ; pgTAP rejoué avec elle
+sur PostgreSQL 16 : 78 assertions réussies. Vérifications du projet hébergé :
+[Projet Supabase hébergé](#projet-supabase-hébergé).
+
 ## Ce que couvrent les suites
 
 **Jest** (`src/**/__tests__`)
@@ -148,12 +152,49 @@ normal, `supabase start` les télécharge lui-même.
 - `supabase test db` exécutait aussi le shim prévu pour PostgreSQL sans Supabase et échouait : le
   shim a quitté `supabase/tests`.
 
+## Projet Supabase hébergé
+
+Déployé le 8 décembre 2026 avec le connecteur Supabase (région `eu-west-3`). Toutes les
+vérifications ci-dessous passent par la base ou l'API de gestion : aucun appel HTTP au projet n'a été
+possible depuis cet environnement (voir la section suivante).
+
+| Vérification | Méthode | Résultat |
+|---|---|---|
+| Schéma identique au dépôt | Empreintes (fonctions, privilèges des rôles `anon` et `authenticated`, RLS, politiques, colonnes, contraintes, index, déclencheurs) comparées à une base PostgreSQL 16 construite depuis les fichiers du dépôt | 10 empreintes identiques, avant la migration `20261208000100` appliquée ensuite des deux côtés |
+| Données initiales | Empreintes md5 des lignes (matières, assistants, cours, leçons, questions) et nombre d'espaces insécables | 6 empreintes identiques (449 espaces insécables conservées) |
+| Historique des migrations | `supabase_migrations.schema_migrations` | 5 versions, mêmes numéros que les fichiers |
+| Alertes de sécurité Supabase | Conseiller de sécurité | `search_path` non fixé sur `min_account_age` : corrigé par `20261208000100` ; restent 12 alertes assumées, de deux types (ci-dessous) |
+| Alertes de performance Supabase | Conseiller de performance | 15 clés étrangères sans index (INFO) ; 20 index encore jamais utilisés (INFO, attendu sur une base vide) ; 5 doubles politiques permissives (WARN : insertion et mise à jour de `courses`, lecture de `lessons`, `questions` et `subjects`). Non traitées : sans effet au volume actuel, à reprendre avant la montée en charge |
+| Lecture anonyme | Rôle `anon`, mêmes règles que l'API REST | 4 tables lisibles (8 matières, 9 cours, 27 leçons, 73 questions), 18 refusées ; identique à la base de référence |
+| Comptes, RLS, contrôle parental | Deux comptes de test dans une transaction annulée | Résultats ci-dessous ; aucune donnée restante (0 compte, 0 profil) |
+| Code des fonctions | Code stocké relu via l'API de gestion, comparé octet par octet | `account` : 4 fichiers sur 4 identiques ; `ai-gateway` : 19 sur 19 identiques (les 2 fichiers ne contenant que des types ne sont pas embarqués, sans effet à l'exécution) |
+
+Transaction de test (annulée) :
+
+- inscription : profil créé ; profil « self » créé quand l'année de naissance est fournie ;
+  titulaire de moins de 15 ans refusé (`account_holder_too_young`) ;
+- profil enfant : contrôle parental créé automatiquement ; profil enfant majeur refusé
+  (`child_profile_must_be_minor`) ;
+- auto-promotion administrateur refusée (`permission denied for table profiles`), `is_admin()` faux,
+  `admin_stats()` refusé (`forbidden`), `sync_pull()` répond ;
+- un second compte ne voit ni les profils d'apprenant ni le contrôle parental du premier (0 ligne),
+  ne peut pas créer de profil chez lui (refus RLS) et ne modifie aucune de ses lignes (0 ligne).
+
+Alertes assumées : `0028` (3 fonctions `SECURITY DEFINER` exécutables par `anon`) et `0029` (9
+exécutables par `authenticated`). `is_admin`, `is_staff`, `is_reported_course` et `owns_learner`
+sont appelées par les politiques RLS, doivent rester exécutables et renvoient `false` sans session ;
+les 5 fonctions `admin_*` commencent par vérifier le rôle administrateur et répondent `forbidden`
+sinon (code relu ; testé ci-dessus pour `admin_stats`, et par pgTAP pour `admin_stats`,
+`admin_set_role` et `admin_ai_usage_by_assistant`).
+
 ## Non vérifié ici
 
 - Appels réels à l'API Claude (pas de clé `ANTHROPIC_API_KEY` dans cet environnement) : qualité
   des réponses, streaming réel, modération par le modèle, agents de création de cours.
-- Projet Supabase hébergé : déploiement des fonctions, envoi d'e-mails par un vrai SMTP (en local,
-  les e-mails sont captés par Mailpit ; la confirmation d'inscription y est désactivée).
+- Projet Supabase hébergé : appels HTTP réels (API REST, Auth, fonctions), l'accès réseau à son hôte
+  n'ayant pas été accordé à cet environnement ; envoi d'e-mails par un vrai SMTP (en local, les
+  e-mails sont captés par Mailpit ; la confirmation d'inscription y est désactivée) ; réglages Auth
+  du tableau de bord. Contrôle simple : relier l'application au projet (SETUP.md) et s'inscrire.
 - Builds natifs signés et exécution sur appareils Android et iOS : trousseau, SQLite natif,
   reconnaissance vocale, notifications, retour haptique, appareil photo, vraie coupure réseau.
 
