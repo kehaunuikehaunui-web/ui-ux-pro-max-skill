@@ -25,8 +25,9 @@ Principes :
 
 - **Local d'abord.** Toute progression s'écrit dans SQLite puis se synchronise. L'application reste
   utilisable sans réseau et sans compte.
-- **Aucun secret côté client.** L'application ne connaît que l'URL Supabase et la clé anonyme ;
-  la clé IA et la clé service role n'existent que dans les Edge Functions.
+- **Aucun secret côté client.** L'application ne connaît que l'URL Supabase et la clé publique
+  (publishable ou anon) ; la clé IA et la clé serveur Supabase (clé secrète, ou clé legacy service
+  role) n'existent que dans les Edge Functions.
 - **Le serveur décide.** Contrôle parental, quotas, rôles et visibilité des contenus sont appliqués
   par PostgreSQL (RLS, triggers, privilèges par colonne) et par la passerelle IA ; l'application
   ne fait qu'en refléter l'état.
@@ -57,11 +58,11 @@ projects/khn-learn-ai/
 ├── supabase/
 │   ├── migrations/          Schéma, sécurité (RLS, privilèges), RPC, console d'administration,
 │   │                        correctifs des alertes Supabase (search_path, index, politiques)
-│   ├── functions/           ai-gateway, account, _shared (contrats, HTTP, normalisation)
+│   ├── functions/           ai-gateway, account, _shared (contrats, HTTP, normalisation, clé serveur)
 │   ├── tests/database/      Tests pgTAP (sécurité, administration)
 │   └── seed.sql             Matières, configuration des assistants, cours officiels
 └── scripts/                 Tests base de données (dont matrice d'accès RLS), génération du seed
-                             et des icônes
+                             et des icônes, E2E local, clés serveur des fonctions
 ```
 
 ## Navigation

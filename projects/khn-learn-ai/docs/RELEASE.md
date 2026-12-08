@@ -30,18 +30,20 @@ const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '<projectId>';
 ## 2. Variables d'environnement des builds
 
 Chaque profil de `eas.json` utilise l'environnement EAS du même nom (`development`, `preview`,
-`production`). Y déclarer l'URL et la clé anonyme Supabase, publiques, en visibilité `plaintext` :
+`production`). Y déclarer l'URL et la clé publique Supabase (publishable, ou `anon`), en visibilité
+`plaintext` :
 
 ```bash
 for env in development preview production; do
   npx eas-cli@latest env:set --name EXPO_PUBLIC_SUPABASE_URL --value https://<ref>.supabase.co \
     --environment $env --visibility plaintext --scope project --non-interactive
-  npx eas-cli@latest env:set --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <clé-anon> \
+  npx eas-cli@latest env:set --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <clé-publishable> \
     --environment $env --visibility plaintext --scope project --non-interactive
 done
 ```
 
-Aucun secret ne doit être déclaré ici : la clé IA reste dans les secrets Supabase.
+Aucun secret ne doit être déclaré ici : la clé IA reste dans les secrets Supabase. Le build échoue si
+`EXPO_PUBLIC_SUPABASE_ANON_KEY` contient une clé secrète ou `service_role`.
 
 ## 3. Profils de build
 

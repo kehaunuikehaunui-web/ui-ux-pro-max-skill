@@ -17,7 +17,7 @@ if (!config.anthropicApiKey) {
 }
 
 const handler = createHandler({
-  store: createSupabaseStore(config.supabaseUrl, config.serviceRoleKey),
+  store: createSupabaseStore(config.supabaseUrl, config.serverKey),
   llm: config.anthropicApiKey ? createAnthropicLlm(config.anthropicApiKey) : null,
   config,
   background: (task) => {

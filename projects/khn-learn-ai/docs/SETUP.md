@@ -71,12 +71,14 @@ Variables optionnelles de la passerelle :
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | aucune | Sans elle, les actions IA répondent `ai_not_configured` (l'app l'affiche clairement) |
-| `AI_SIGNING_SECRET` | clé service role | Secret HMAC des jetons de relecture des cours générés |
+| `AI_SIGNING_SECRET` | clé serveur Supabase | Secret HMAC des jetons de relecture des cours générés. Un secret dédié est préférable : changer de clé serveur invalide les jetons en cours (valables 2 h) |
 | `AI_OWNER_DAILY_REQUESTS` | 200 | Requêtes IA par compte (tous profils) sur 24 h glissantes |
 | `AI_OWNER_DAILY_TOKENS` | 2 000 000 | Jetons (entrée + sortie) par compte sur 24 h glissantes |
 | `AI_UTILITY_MODEL` | `claude-haiku-5-5` | Modèle de la modération et de la mémoire pédagogique |
 
-`SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont injectées par la plateforme.
+`SUPABASE_URL` et la clé serveur sont injectées par la plateforme. Les fonctions prennent la clé
+secrète par défaut de `SUPABASE_SECRET_KEYS` et, à défaut, la clé legacy `SUPABASE_SERVICE_ROLE_KEY`
+(la seule que fournit le runtime Edge local). Sans l'une ou l'autre, elles refusent de démarrer.
 
 ## 3. Projet Supabase hébergé
 
@@ -107,9 +109,15 @@ Sans ordinateur, le secret se règle dans le tableau de bord : *Edge Functions* 
 `503 ai_not_configured` et l'application affiche que l'IA n'est pas configurée.
 
 Clés API : le projet expose une clé publishable et la clé legacy `anon` ; les clés legacy y sont
-donc actives. Les deux fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY` : ne pas
-désactiver les clés legacy (*Settings* > *API Keys*) avant d'avoir migré les fonctions vers
-`SUPABASE_SECRET_KEYS`.
+donc actives. Les fonctions acceptent les deux formats de clé serveur (ci-dessus). Avant de
+désactiver les clés legacy (*Settings* > *API Keys*), deux conditions :
+
+1. une clé secrète figure dans *Settings* > *API Keys* (sinon les fonctions ne démarrent plus) ;
+2. la version publiée de l'application a été construite avec la clé publishable dans
+   `EXPO_PUBLIC_SUPABASE_ANON_KEY` : une version construite avec la clé `anon` ne joindrait plus le
+   serveur.
+
+Le build (`app.config.ts`) refuse une clé secrète ou `service_role` dans cette variable.
 
 `supabase/config.jsonc` déclare les deux fonctions avec `verify_jwt: false` : elles vérifient
 elles-mêmes le jeton (`auth.getUser`) et répondent aux requêtes CORS `OPTIONS`

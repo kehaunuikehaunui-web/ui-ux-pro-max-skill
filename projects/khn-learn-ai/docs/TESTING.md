@@ -1,6 +1,6 @@
 # Tests et vérifications
 
-Résultats de la dernière exécution complète (7 décembre 2026, dans le conteneur de développement) :
+Résultats de la dernière exécution complète (8 décembre 2026, dans le conteneur de développement) :
 
 | Vérification | Commande | Résultat |
 |---|---|---|
@@ -8,17 +8,24 @@ Résultats de la dernière exécution complète (7 décembre 2026, dans le conte
 | ESLint (config Expo + règles React Compiler) | `npx eslint . --max-warnings 0` | 0 erreur, 0 avertissement |
 | Tests unitaires et composants (Jest) | `npx jest` | 228 tests, 23 suites, tous réussis |
 | Types des Edge Functions (Deno) | `npm run functions:check` | OK |
-| Tests des Edge Functions (Deno) | `npm run functions:test` | 35 tests réussis |
+| Tests des Edge Functions (Deno) | `npm run functions:test` | 44 tests réussis |
 | Base de données (pgTAP) | `npm run db:test:local` (PostgreSQL 16) et `npm run db:test` (Supabase local, `pg_prove`) | 78 assertions réussies (53 + 25) sur les deux |
 | Bundles de production | `npx expo export --platform android --platform ios --platform web` | 3 plateformes exportées |
-| Absence de secrets dans les bundles | voir la CI | aucune occurrence |
-| Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 28 vérifications réussies, 3 exécutions consécutives |
+| Absence de secrets dans les bundles | recherche de la CI sur l'export | aucune occurrence |
+| Clé serveur refusée comme clé publique | `EXPO_PUBLIC_SUPABASE_ANON_KEY=<valeur> npx expo config --type public` | 8 valeurs : 5 refusées (clé secrète `sb_secret_…`, JWT `service_role` minimal ou complet, avec ou sans espaces autour), 3 acceptées (clé publishable, JWT `anon`, aucune clé) ; `npx expo export` arrêté avec une clé secrète |
+| Clés serveur des fonctions (Supabase local) | `npm run functions:keys:local` | 12 vérifications réussies ([détail](#clés-serveur-des-fonctions)) |
+| Parcours connectés de bout en bout (Supabase local) | `npm run e2e:local` | 28 vérifications réussies (3 exécutions consécutives le 7 décembre, 1 le 8 après le changement des clés) |
 
 8 décembre 2026 : migrations `20261208000100_lint_search_path.sql` et
 `20261208000200_perf_indexes_policies.sql` ajoutées ; pgTAP rejoué avec elles sur PostgreSQL 16 :
 78 assertions réussies ; matrice d'accès identique avant et après (voir
 [Matrice d'accès](#matrice-daccès-rls)). Vérifications du projet hébergé :
 [Projet Supabase hébergé](#projet-supabase-hébergé).
+
+8 décembre 2026, ensuite : `ai-gateway` et `account` acceptent les nouvelles clés API Supabase
+(clé secrète de `SUPABASE_SECRET_KEYS`, sinon clé legacy `service_role`) et le build refuse une clé
+serveur comme clé publique. Toutes les vérifications du tableau ont été rejouées après ce
+changement.
 
 ## Ce que couvrent les suites
 
@@ -46,7 +53,9 @@ faux stockage (authentification, tailles, validation, appartenance du profil, co
 quotas, modération d'entrée et de sortie, message de soutien, mémoire, agents de cours, jeton de
 relecture, refus remplaçant une réponse partielle), le nettoyage des sorties, les prompts (mineurs,
 voix, pratique des langues, numéros d'aide), l'adaptateur du SDK Anthropic (réflexion désactivée
-seulement pour les modèles qui l'acceptent) et la fonction `account`.
+seulement pour les modèles qui l'acceptent), la fonction `account`, le choix de la clé serveur
+(clé secrète avant la clé legacy, valeurs inutilisables écartées, aucune clé : refus de démarrer)
+et la clé de signature des jetons de relecture (`AI_SIGNING_SECRET`, sinon la clé serveur).
 
 **pgTAP** (`supabase/tests/database`) : RLS sur toutes les tables, création du profil à
 l'inscription, refus des comptes de moins de 15 ans, isolation entre comptes, profils enfants
@@ -169,11 +178,30 @@ normal, `supabase start` les télécharge lui-même.
 - `supabase test db` exécutait aussi le shim prévu pour PostgreSQL sans Supabase et échouait : le
   shim a quitté `supabase/tests`.
 
+## Clés serveur des fonctions
+
+Les deux fonctions prennent la clé secrète `default` de `SUPABASE_SECRET_KEYS`, sinon la clé legacy
+`SUPABASE_SERVICE_ROLE_KEY`, et refusent de démarrer sans l'une ou l'autre. Le runtime Edge local
+ne fournit que les clés legacy : `npm run e2e:local` ne couvre donc que ce chemin.
+`scripts/functions-keys-local.mjs` lance chaque fonction avec Deno, branchée sur la pile locale,
+avec exactement les variables serveur de chaque cas, sans clé Anthropic :
+
+| Variables serveur | Attendu |
+|---|---|
+| `SUPABASE_SECRET_KEYS` avec la clé secrète de la pile, sans clé legacy (projet dont les clés legacy sont désactivées) | `ai-gateway` : appelant authentifié, profil, apprenant, contrôles et quotas lus, arrêt à `503 ai_not_configured` ; jeton inconnu refusé (`401`). `account` : suppression acceptée (`200`), compte et profil d'apprenant effacés |
+| `SUPABASE_SERVICE_ROLE_KEY` seule | mêmes 4 vérifications |
+| Témoin : clé secrète invalide | `ai-gateway` en échec (`500`) ; `account` : suppression refusée, compte intact |
+| Aucune clé | les deux fonctions refusent de démarrer |
+
+Chaque cas utilise un compte jetable, supprimé à la fin. Le script refuse toute URL d'API non
+locale. Prérequis : `npx supabase start` (le runtime Edge peut être exclu).
+
 ## Projet Supabase hébergé
 
-Déployé le 8 décembre 2026 avec le connecteur Supabase (région `eu-west-3`). Toutes les
-vérifications ci-dessous passent par la base ou l'API de gestion : aucun appel HTTP au projet n'a été
-possible depuis cet environnement (voir la section suivante).
+Déployé le 8 décembre 2026 avec le connecteur Supabase (région `eu-west-3`) ; fonctions redéployées
+le même jour (version 2) pour les nouvelles clés API. Toutes les vérifications ci-dessous passent
+par la base ou l'API de gestion : aucun appel HTTP au projet n'a été possible depuis cet
+environnement (voir [Non vérifié ici](#non-vérifié-ici)).
 
 | Vérification | Méthode | Résultat |
 |---|---|---|
@@ -185,7 +213,7 @@ possible depuis cet environnement (voir la section suivante).
 | Droits inchangés par `20261208000200` | [Matrice d'accès](#matrice-daccès-rls), transaction annulée | Même empreinte sur les bases locales avant et après, et sur le projet hébergé avant et après ; aucune donnée restante |
 | Lecture anonyme | Rôle `anon`, mêmes règles que l'API REST | 4 tables lisibles (8 matières, 9 cours, 27 leçons, 73 questions), 18 refusées ; identique à la base de référence |
 | Comptes, RLS, contrôle parental | Deux comptes de test dans une transaction annulée | Résultats ci-dessous ; aucune donnée restante (0 compte, 0 profil) |
-| Code des fonctions | Code stocké relu via l'API de gestion, comparé octet par octet | `account` : 4 fichiers sur 4 identiques ; `ai-gateway` : 19 sur 19 identiques (les 2 fichiers ne contenant que des types ne sont pas embarqués, sans effet à l'exécution) |
+| Code des fonctions (version 2) | Code stocké relu via l'API de gestion, comparé octet par octet | `account` : 5 fichiers sur 5 identiques ; `ai-gateway` : 20 sur 20 identiques (les 2 fichiers ne contenant que des types ne sont pas embarqués, sans effet à l'exécution) |
 
 Transaction de test (annulée) :
 
@@ -213,6 +241,10 @@ sinon (code relu ; testé ci-dessus pour `admin_stats`, et par pgTAP pour `admin
   n'ayant pas été accordé à cet environnement ; envoi d'e-mails par un vrai SMTP (en local, les
   e-mails sont captés par Mailpit ; la confirmation d'inscription y est désactivée) ; réglages Auth
   du tableau de bord. Contrôle simple : relier l'application au projet (SETUP.md) et s'inscrire.
+- Fonctions hébergées avec la clé secrète : présence d'une clé secrète `default` dans
+  `SUPABASE_SECRET_KEYS` sur le projet et son usage par les fonctions déployées. Ce chemin n'est
+  vérifié qu'en local (`npm run functions:keys:local`). Avant de désactiver les clés legacy : les
+  conditions de [SETUP.md §3](SETUP.md#3-projet-supabase-hébergé).
 - Builds natifs signés et exécution sur appareils Android et iOS : trousseau, SQLite natif,
   reconnaissance vocale, notifications, retour haptique, appareil photo, vraie coupure réseau.
 
@@ -220,5 +252,6 @@ sinon (code relu ; testé ci-dessus pour `admin_stats`, et par pgTAP pour `admin
 
 `.github/workflows/khn-learn-ai.yml` (à la racine du dépôt) se lance à chaque pull request et à
 chaque push sur `main` touchant `projects/khn-learn-ai/` : typecheck, ESLint, Jest, export des
-bundles et recherche de secrets, vérification et tests Deno, puis migrations + seed + pgTAP sur
-PostgreSQL 16. Le scénario de bout en bout n'y figure pas : il demande Docker et la pile Supabase.
+bundles et recherche de secrets, refus d'une clé secrète comme clé publique, vérification et tests
+Deno, puis migrations + seed + pgTAP sur PostgreSQL 16. Le scénario de bout en bout et
+`functions:keys:local` n'y figurent pas : ils demandent Docker et la pile Supabase.

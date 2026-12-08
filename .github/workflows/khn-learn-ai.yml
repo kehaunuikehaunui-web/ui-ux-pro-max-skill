@@ -55,10 +55,20 @@ jobs:
 
       - name: No secret or server-only code in the bundles
         run: |
-          if grep -rlaE '@anthropic-ai/sdk|ANTHROPIC_API_KEY|SUPABASE_SERVICE_ROLE|service_role|sk-ant-' dist; then
+          if grep -rlaE '@anthropic-ai/sdk|ANTHROPIC_API_KEY|SUPABASE_SERVICE_ROLE|SUPABASE_SECRET_KEYS|service_role|sk-ant-' dist; then
             echo "::error::Server-only code or a secret reached a client bundle"
             exit 1
           fi
+
+      # The bundles cannot be scanned for "sb_secret_": supabase-js contains that prefix (key-format
+      # check). app.config.ts refuses a server key in the public variable instead; check that it does.
+      - name: The build refuses a server key as the public key
+        run: |
+          if out=$(EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_secret_ci_check npx expo config --type public 2>&1); then
+            echo "::error::app.config.ts accepted a secret key in EXPO_PUBLIC_SUPABASE_ANON_KEY"
+            exit 1
+          fi
+          echo "$out" | grep -q 'contains a server key' || { echo "$out"; echo "::error::unexpected failure"; exit 1; }
 
   functions:
     name: Edge Functions (Deno)

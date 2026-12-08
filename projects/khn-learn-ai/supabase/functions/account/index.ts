@@ -3,14 +3,17 @@
  *   supabase functions deploy account
  */
 import { createClient } from '@supabase/supabase-js';
+import { resolveServerKey } from '@shared/keys.ts';
 
 import { createAccountHandler } from './handler.ts';
 
 const url = Deno.env.get('SUPABASE_URL');
-const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-if (!url || !serviceRoleKey) throw new Error('SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not available to the function');
+const serverKey = resolveServerKey((name) => Deno.env.get(name));
+if (!url || !serverKey) {
+  throw new Error('SUPABASE_URL / SUPABASE_SECRET_KEYS (or SUPABASE_SERVICE_ROLE_KEY) are not available to the function');
+}
 
-const admin = createClient(url, serviceRoleKey, { auth: { persistSession: false, autoRefreshToken: false } });
+const admin = createClient(url, serverKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
 Deno.serve(
   createAccountHandler({

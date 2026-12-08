@@ -8,6 +8,26 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 const IS_DEV = process.env.APP_VARIANT === 'development';
 const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID;
 
+/** `role` claim of a JWT, without verifying it (only used to recognize a legacy service_role key). */
+function jwtRole(token: string): unknown {
+  const payload = token.split('.')[1];
+  if (!payload) return undefined;
+  try {
+    return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))?.role;
+  } catch {
+    return undefined;
+  }
+}
+
+// EXPO_PUBLIC_* values are inlined in the bundle: stop the build (export, EAS) if the public key
+// slot holds a server key, i.e. a secret key (sb_secret_…) or the legacy service_role JWT.
+const publicKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
+if (publicKey.startsWith('sb_secret_') || jwtRole(publicKey) === 'service_role') {
+  throw new Error(
+    'EXPO_PUBLIC_SUPABASE_ANON_KEY contains a server key (secret or service_role): use the publishable or anon key.',
+  );
+}
+
 const BRAND = '#4F46E5';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({

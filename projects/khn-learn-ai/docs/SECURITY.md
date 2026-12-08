@@ -8,12 +8,16 @@ et les Edge Functions les appliquent.
 | Secret | Où il vit | Jamais |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Secrets des Edge Functions (`supabase secrets set`) | Dans l'app, le dépôt, `.env.local` de l'app |
-| Clé service role Supabase | Injectée par la plateforme dans les Edge Functions | Idem |
+| Clé serveur Supabase : clé secrète (`SUPABASE_SECRET_KEYS`) ou clé legacy service role | Injectée par la plateforme dans les Edge Functions | Idem |
 | `AI_SIGNING_SECRET` (optionnel) | Secrets des Edge Functions | Idem |
 
-L'application ne contient que `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_SUPABASE_ANON_KEY`,
-publiques par nature et limitées par RLS. La CI exporte les bundles Android, iOS et web et échoue si
-l'un d'eux contient le SDK Anthropic, une clé `sk-ant-`, `ANTHROPIC_API_KEY` ou `service_role`.
+L'application ne contient que `EXPO_PUBLIC_SUPABASE_URL` et `EXPO_PUBLIC_SUPABASE_ANON_KEY` (clé
+publishable ou `anon`), publiques par nature et limitées par RLS. `app.config.ts` arrête le build si
+cette variable contient une clé secrète (`sb_secret_…`) ou un JWT `service_role`. La CI exporte les
+bundles Android, iOS et web et échoue si l'un d'eux contient le SDK Anthropic, une clé `sk-ant-`,
+`ANTHROPIC_API_KEY`, `SUPABASE_SECRET_KEYS` ou `service_role` ; elle vérifie aussi que le build
+refuse une clé secrète. Le préfixe `sb_secret_` seul ne peut pas être cherché dans les bundles :
+supabase-js le contient (reconnaissance du format des clés).
 `.env*.local` est ignoré par git ; `app.config.ts` et `src/lib/env.ts` rappellent la règle.
 
 ## Authentification

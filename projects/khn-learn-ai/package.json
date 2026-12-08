@@ -81,6 +81,7 @@
     "db:test": "bash scripts/test-db.sh",
     "db:test:local": "bash scripts/test-db-local.sh",
     "e2e:local": "node scripts/e2e-local.mjs",
+    "functions:keys:local": "node scripts/functions-keys-local.mjs",
     "functions:check": "deno check --config supabase/functions/deno.json supabase/functions/ai-gateway/index.ts supabase/functions/account/index.ts",
     "functions:test": "deno test --config supabase/functions/deno.json --allow-env --allow-net --allow-read supabase/functions",
     "export:web": "expo export --platform web",

@@ -1,7 +1,8 @@
 /**
- * Store implementation on Supabase with the service role. RLS is bypassed
- * here, so every method is narrow and the handler checks ownership itself
- * (learner.owner_id === authenticated user) before any read or write.
+ * Store implementation on Supabase with the server key (secret key or legacy
+ * service_role key). RLS is bypassed here, so every method is narrow and the
+ * handler checks ownership itself (learner.owner_id === authenticated user)
+ * before any read or write.
  */
 import { createClient } from '@supabase/supabase-js';
 import type { AssistantId, Course } from '@shared/contracts.ts';
@@ -15,8 +16,8 @@ function dbError(context: string, error: { message: string; code?: string }): Er
 
 const now = () => new Date().toISOString();
 
-export function createSupabaseStore(url: string, serviceRoleKey: string): Store {
-  const db = createClient<Database>(url, serviceRoleKey, {
+export function createSupabaseStore(url: string, serverKey: string): Store {
+  const db = createClient<Database>(url, serverKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 

@@ -37,7 +37,7 @@ implémenté et testé avec des doubles (faux modèle, faux serveur), pas exécu
 | Hors ligne | SQLite local, cours embarqués, progression hors ligne | Vérifié : E2E (leçon terminée sans réseau) + Jest |
 | | Synchronisation : envoi (leçon, quiz, XP), envoi dès le retour du réseau, restauration à la connexion | Vérifié : E2E + pgTAP |
 | | Téléchargement d'un cours du serveur pour le hors ligne | Vérifié : E2E (cours publié, téléchargé, relu sans réseau) |
-| IA | Passerelle : authentification, profil, contrôle parental, quotas, message « IA non configurée » | Vérifié : E2E (sans clé) + 35 tests Deno |
+| IA | Passerelle : authentification, profil, contrôle parental, quotas, message « IA non configurée » | Vérifié : E2E (sans clé) + 44 tests Deno |
 | | 8 assistants, chat en streaming, pièces jointes (image, PDF, texte) | Codé (faux modèle en Deno, flux SSE en Jest) |
 | | Création de cours par 4 agents, résumé, traduction, examen blanc corrigé, correction de réponse | Codé |
 | | Modération entrée/sortie, protection des mineurs, mémoire pédagogique | Codé |
@@ -72,6 +72,7 @@ Par ordre de priorité :
 1. **Finaliser le projet hébergé** : secret `ANTHROPIC_API_KEY`, réglages Auth (URL de redirection,
    mots de passe, confirmation d'e-mail), SMTP, premier administrateur ; puis relier l'application
    (`EXPO_PUBLIC_SUPABASE_URL`, clé publishable) et tester une inscription réelle depuis l'app.
+   Facultatif ensuite : désactiver les clés legacy, aux conditions de SETUP.md §3.
 2. **Valider l'IA avec une vraie clé** : latence, qualité pédagogique par âge, coût par action,
    comportement réel de la modération ; ajuster prompts, efforts et quotas.
 3. **Builds natifs et appareils réels** : voix, notifications, appareil photo, trousseau, retour
@@ -84,9 +85,7 @@ Par ordre de priorité :
    `scripts/e2e-local.mjs` couvre les parcours connectés, pas les comportements natifs).
 7. **Suivi des erreurs en production** : aucun service tiers intégré (choix de confidentialité) ;
    à décider.
-8. **Nouvelles clés API Supabase** : les fonctions lisent la clé legacy `SUPABASE_SERVICE_ROLE_KEY`,
-   active sur le projet ; les migrer vers `SUPABASE_SECRET_KEYS` avant de désactiver les clés legacy.
-9. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
+8. Hors périmètre actuel : paiement ou abonnement, notifications push serveur, IA locale, langues
    au-delà du français et de l'anglais, numéros d'aide hors de France.
 
 ## Hypothèses retenues
